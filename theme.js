@@ -1,0 +1,8 @@
+(() => {
+ const key='squareforce-theme',system=matchMedia('(prefers-color-scheme: dark)');let choice;
+ try{choice=localStorage.getItem(key);}catch{}
+ const valid=value=>value==='light'||value==='dark';
+ function apply(){const dark=valid(choice)?choice==='dark':system.matches;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light';for(const button of document.querySelectorAll('.theme-toggle')){button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');button.title=button.getAttribute('aria-label');button.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>';}}
+ apply();system.addEventListener('change',()=>{if(!valid(choice))apply();});window.addEventListener('storage',e=>{if(e.key===key||e.key===null){try{choice=localStorage.getItem(key);}catch{choice=null;}apply();}});
+ document.addEventListener('DOMContentLoaded',()=>{apply();for(const button of document.querySelectorAll('.theme-toggle'))button.onclick=()=>{choice=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,choice);}catch{}apply();};const current=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';for(const link of document.querySelectorAll('.sf-header nav a'))if((new URL(link.href).pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/')===current)link.setAttribute('aria-current','page');});
+})();
