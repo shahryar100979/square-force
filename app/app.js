@@ -5,6 +5,7 @@ import { startAccount, account } from './account.js';
 import { applyTheme } from './settings-store.js';
 import { LearnHome, PhasePage } from './learn.js';
 import { ready as gamesReady, syncProfiles } from './games.js';
+import { welcomeDue } from './welcome.js';
 import './sync.js';
 
 const TABS = [
@@ -55,6 +56,7 @@ const Import = lazy('./library.js', 'ImportPage');
 const Storage = lazy('./library.js', 'StoragePage');
 const Settings = lazy('./settings.js', 'SettingsPage');
 const Pro = lazy('./pro.js', 'ProPage');
+const Welcome = lazy('./welcome.js', 'WelcomePage');
 
 function page({ parts, query }) {
   const [tab, a, b] = parts;
@@ -87,6 +89,7 @@ function page({ parts, query }) {
       return html`<${Library} />`;
     case 'settings': return html`<${Settings} page=${a} key=${a ?? ''} />`;
     case 'pro': return html`<${Pro} />`;
+    case 'welcome': return html`<${Welcome} />`;
     default: return html`<${LearnHome} />`;
   }
 }
@@ -96,9 +99,10 @@ function Shell() {
   const tab = TABS.some(t => t.id === current.parts[0]) ? current.parts[0] : current.parts[0] === 'pro' ? 'settings' : 'learn';
   // A board page uses the whole screen on a phone; the tab bar returns on the tab's home page.
   const narrow = useMedia('(max-width: 899px)');
-  const focused = current.parts.length > 1 && narrow;
+  const welcome = current.parts[0] === 'welcome';
+  const focused = (current.parts.length > 1 && narrow) || welcome;
   useEffect(() => { document.title = (TABS.find(t => t.id === tab)?.title ?? 'Learn') + ' · Square Force'; }, [tab]);
-  return html`<div class=${'shell' + (focused ? ' focused' : '')}>
+  return html`<div class=${'shell' + (focused ? ' focused' : '') + (welcome ? ' welcoming' : '')}>
     <nav class="tabbar" aria-label="Main">
       <a class="brand" href="#/learn"><img src="assets/icon.png" alt="" width="28" height="28" />Square Force</a>
       ${TABS.map(t => html`<a href=${'#/' + t.id} aria-current=${tab === t.id ? 'page' : null}>${t.icon}<span>${t.title}</span></a>`)}
@@ -112,7 +116,9 @@ function Shell() {
 
 applyTheme();
 import('./music.js').then(m => m.startMusic());
-if (!location.hash) history.replaceState(null, '', '#/learn');
+// A browser new to Square Force starts with the welcome; it decides before anything is saved.
+if (welcomeDue()) go('/welcome', true);
+else if (!location.hash) history.replaceState(null, '', '#/learn');
 render(html`<${Shell} />`, document.getElementById('app'));
 startAccount();
 gamesReady.then(() => syncProfiles());

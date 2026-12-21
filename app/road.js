@@ -4,6 +4,7 @@ import { html, useState, useMemo, useData, useStore, cx, plural } from './lib.js
 import { Thumb } from './board.js';
 import { TitleBar, icons, chevron } from './ui.js';
 import { courses } from './progress.js';
+import { persisted } from './storage.js';
 import { pro } from './account.js';
 import { games } from './games.js';
 import { topOpenings } from './learn.js';
@@ -22,6 +23,11 @@ export function playerRating(list) {
   return pick ? (pick.color === 'w' ? pick.whiteElo : pick.blackElo) : null;
 }
 export const goalFor = rating => (rating && rating >= 1900 ? (Math.floor(rating / 100) + 2) * 100 : 2000);
+/** Goals a Pro player can pick instead: a few hundred above their rating, up to 2400. */
+const goalsFor = rating => { const from = Math.max(1200, (Math.floor((rating ?? 1000) / 200) + 1) * 200); const out = []; for (let g = from; g <= Math.max(from, 2400); g += 200) out.push(g); return out; };
+const MINUTES = [10, 20, 30];
+const stepsPerDay = minutes => (minutes <= 10 ? 2 : minutes <= 20 ? 3 : 4);
+const planChoice = persisted('roadPlan', { goal: 0, minutes: 20 });
 
 export function RoadPage({ parts }) {
   const [a, b, c] = parts;
@@ -80,7 +86,11 @@ function Tile({ title, done: count, total, href, browse }) {
 
 /** Today's steps, from the player's games and practice. A free player opens the first; the full plan is part of Pro. */
 function PlanCard({ traps, outplay, skills, value, list, isPro }) {
-  const rating = playerRating(list), goal = goalFor(rating), gap = rating ? goal - rating : 1000;
+  const choice = useStore(planChoice);
+  const rating = playerRating(list);
+  // The player's own goal while it is ahead of them, else the one that follows the rating.
+  const goal = isPro && choice.goal > (rating ?? 0) ? choice.goal : goalFor(rating), gap = rating ? goal - rating : 1000;
+  const minutes = MINUTES.includes(choice.minutes) ? choice.minutes : 20;
   const played = topOpenings(list);
   const steps = {};
   for (const o of played) {
@@ -97,10 +107,16 @@ function PlanCard({ traps, outplay, skills, value, list, isPro }) {
   const started = traps.lessons.find(l => l.exercises.some(id => done(value, id)) && l.exercises.some(id => !done(value, id)));
   if (started) steps.again = { id: 'again-' + started.id, title: started.title, reason: 'You started this one. Finish it', href: `#/learn/road/trap/${started.id}/${started.exercises.findIndex(id => !done(value, id))}`, fen: started.previewFEN, side: started.side };
   const order = gap >= 600 ? ['trap', 'skill', 'opening', 'again'] : gap >= 300 ? ['trap', 'opening', 'skill', 'again'] : ['opening', 'skill', 'trap', 'again'];
-  const today = order.map(k => steps[k]).filter(Boolean).slice(0, 3);
+  const today = order.map(k => steps[k]).filter(Boolean).slice(0, stepsPerDay(isPro ? minutes : 20));
+  const goals = [goalFor(rating), ...goalsFor(rating).filter(g => g !== goalFor(rating))];
   return html`<div class="card pad section">
     <h2 style="font-size:18px;margin-bottom:4px">Your plan</h2>
-    <p class="small muted">${rating ? `${rating} now · ` : ''}Goal ${goal}</p>
+    <p class="small muted plan-line">${rating ? `${rating} now · ` : ''}${isPro
+      ? html`<select class="inline-pick" aria-label="Goal" value=${goal === goalFor(rating) ? 0 : goal} onChange=${e => planChoice.patch({ goal: +e.target.value })}>
+          ${goals.map((g, i) => html`<option value=${i === 0 ? 0 : g}>Goal ${g}</option>`)}</select>
+        · <select class="inline-pick" aria-label="Time a day" value=${minutes} onChange=${e => planChoice.patch({ minutes: +e.target.value })}>
+          ${MINUTES.map(m => html`<option value=${m}>${m} min a day</option>`)}</select>`
+      : `Goal ${goal} · 20 min a day`}</p>
     <div class="list" style="margin-top:6px">${today.map((step, i) => {
       const locked = !isPro && i > 0;
       return html`<a href=${locked ? '#/pro' : step.href}>

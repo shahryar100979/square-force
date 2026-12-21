@@ -701,3 +701,21 @@ html[data-theme=dark] .radar-rim { stroke: #3a4554; }
 .course-head .spread, .list-count { display: flex; align-items: center; gap: 8px; }
 .course-head .grow { min-width: 0; flex: 1; }
 .course-head .seal { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; color: var(--good); }
+.inline-pick { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; padding: 0; cursor: pointer; }
+
+/* First-run welcome. */
+.shell.welcoming .tabbar { display: none; }
+.welcome { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 24px 18px 12px; box-sizing: border-box; }
+.welcome-body { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 22px; margin: auto 0; position: relative; }
+.welcome-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.welcome-head h1 { margin: 0; font-size: 28px; }
+.welcome-head p { margin: 0; }
+.coach-face.big { width: 96px; height: 96px; font-size: 52px; }
+.welcome-answers { display: flex; flex-direction: column; gap: 12px; }
+.welcome-answer { display: flex; align-items: center; gap: 14px; padding: 12px; text-align: left; border: 0; font: inherit; color: var(--text); cursor: pointer; width: 100%; }
+.welcome-answer .grow { display: flex; flex-direction: column; gap: 2px; }
+.piece-tile { width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center; font-size: 34px; background: var(--card-2); border: 1px solid var(--line); flex: none; }
+.welcome-back { position: absolute; left: -8px; top: -8px; border: 0; background: transparent; }
+.welcome-examples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.welcome-examples > div { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.welcome-examples .thumb { width: 100%; }
