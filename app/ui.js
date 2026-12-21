@@ -111,5 +111,8 @@ export const icons = {
   feedbackOff: svg(html`<path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M12 7.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3L8.7 10l2.3-.3z"/>`),
   flame: svg(html`<path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.8-4-8.2-.5 2-1.6 3.2-3 3.7C12.6 7.4 11 4.3 8.6 2 8.9 5.6 5 8.4 5 14.9 5 19 8 22 12 22z" fill="currentColor" stroke="none"/>`),
   check: svg(html`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
+  rows: svg(html`<path d="M4 6h16M4 12h16M4 18h16"/>`),
+  storage: svg(html`<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14h.01M11 14h.01"/>`),
+  share: svg(html`<path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>`),
 };
 export const chevron = html`<span class="chev">${icons.chevron}</span>`;

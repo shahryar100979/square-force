@@ -47,11 +47,32 @@ export async function saveGame(game) {
   games.patch({ list });
   scheduleChecks();
 }
-export async function deleteGame(id) {
-  await records.remove('games', id);
-  await records.remove('reviews', id);
-  const { [id]: _, ...reviews } = games.get().reviews;
-  games.patch({ list: games.get().list.filter(g => g.id !== id), reviews });
+export async function deleteGames(ids) {
+  const drop = new Set(ids);
+  await records.removeMany('games', drop);
+  await records.removeMany('reviews', drop);
+  const reviews = Object.fromEntries(Object.entries(games.get().reviews).filter(([id]) => !drop.has(id)));
+  games.patch({ list: games.get().list.filter(g => !drop.has(g.id)), reviews });
+}
+/** Clear saved analysis, as Device storage in the apps: games and notes stay, and the check runs again. */
+export async function clearReviews() {
+  const ids = Object.keys(games.get().reviews);
+  await records.removeMany('reviews', ids);
+  games.patch({ reviews: {} });
+}
+/** Device storage's cleanup rules. Favorites and games in a collection are always kept. */
+export const CLEANUP = [['older', 'Older than a year'], ['keepRecent', 'Keep latest 2,000'], ['short', 'Fewer than 5 moves']];
+export function cleanupIDs(rule, now = Date.now()) {
+  const list = games.get().list.filter(g => !g.favorite && !g.collection?.trim());
+  if (rule === 'keepRecent') {
+    const recent = new Set(games.get().list.slice(0, 2000).map(g => g.id));
+    return list.filter(g => !recent.has(g.id)).map(g => g.id);
+  }
+  if (rule === 'older') {
+    const cutoff = new Date(now); cutoff.setFullYear(cutoff.getFullYear() - 1);
+    return list.filter(g => g.date && Date.parse(g.date) < cutoff.getTime()).map(g => g.id);
+  }
+  return list.filter(g => Math.ceil(g.moves.length / 2) < 5).map(g => g.id);
 }
 
 function timeClassOf(control) {

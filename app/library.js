@@ -2,10 +2,10 @@
 import { html, useState, useEffect, useMemo, useRef, useStore, useStores, plural, shortDate, localDay, cx } from './lib.js';
 import { Board, Thumb, GRADE_COLORS } from './board.js';
 import { replay, sanOf, sanLine, toPGN } from './chess.js';
-import { TitleBar, Coach, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
-import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGame, saveGame, syncProfiles, validName, readPGN, readPGNFiles, addPGNGames } from './games.js';
+import { TitleBar, Coach, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
+import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGames, clearReviews, cleanupIDs, CLEANUP, saveGame, syncProfiles, validName, readPGN, readPGNFiles, addPGNGames } from './games.js';
 import { MATE, chance, reviewGame, summarize, GRADE_ORDER } from './review.js';
-import { records, owner } from './storage.js';
+import { records, owner, readDevice, writeDevice } from './storage.js';
 import { open as openAllowance, permits } from './progress.js';
 import { LimitPage } from './limits.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
@@ -25,7 +25,6 @@ export function scoreText(score) {
   return (pawns > 0 ? '+' : '') + pawns.toFixed(Math.abs(pawns) >= 10 ? 0 : 1);
 }
 
-const KIND_LABEL = { 'chess.com': 'Chess.com', lichess: 'Lichess', pgn: 'From PGN', computer: 'Computer', two: 'Two players', solo: 'Solo practice', saved: 'From your account', account: 'In your account' };
 const kindOf = g => (g.source !== 'here' ? g.source : g.mode === 'computer' || g.engineOpponent ? 'computer' : g.mode === 'two' ? 'two' : g.mode === 'solo' ? 'solo' : 'saved');
 const DATE_RANGES = [['all', 'Any time'], ['week', 'Past week'], ['month', 'Past month'], ['quarter', 'Last 3 months'], ['custom', 'Choose dates…']];
 
@@ -46,12 +45,17 @@ function dateWindow(range, from, through) {
   return [start.getTime(), end.getTime()];
 }
 
+const SOURCES = [['all', 'All'], ['chess.com', 'Chess.com'], ['lichess', 'Lichess'], ['app', 'In app'], ['pgn', 'Files']];
+const sourceOf = g => (g.source === 'chess.com' || g.source === 'lichess' || g.source === 'pgn' ? g.source : 'app');
+const OPPONENTS = { computer: 'Computer', two: 'Two players', solo: 'Solo practice', saved: 'From your account', account: 'In your account' };
+
 export function LibraryPage() {
   useStores(games, profiles, checking, importing);
   const { list: all, loaded, reviews } = games.get();
   const sync = profiles.get();
   const check = checking.get();
   const [query, setQuery] = useState('');
+  const [source, setSource] = useState('all');
   const [kind, setKind] = useState('all');
   const [result, setResult] = useState('all');
   const [opening, setOpening] = useState('all');
@@ -59,9 +63,15 @@ export function LibraryPage() {
   const [from, setFrom] = useState('');
   const [through, setThrough] = useState('');
   const [status, setStatus] = useState('all');
+  const [selecting, setSelecting] = useState(false);
+  const [selected, setSelected] = useState(() => new Set());
+  const [compact, setCompact] = useState(() => readDevice('libraryCompact', false));
+  const [used, setUsed] = useState(null);
   useEffect(() => { syncProfiles(); }, []);
+  useEffect(() => { navigator.storage?.estimate?.().then(e => setUsed(e.usage ?? null)).catch(() => {}); }, [all.length]);
   const choices = useMemo(() => {
-    const kinds = [...new Set(all.map(kindOf))];
+    const sources = {}, kinds = new Set();
+    for (const g of all) { sources[sourceOf(g)] = (sources[sourceOf(g)] ?? 0) + 1; if (sourceOf(g) === 'app') kinds.add(kindOf(g)); }
     const byOpening = new Map();
     for (const g of all) {
       if (!g.opening) continue;
@@ -72,33 +82,57 @@ export function LibraryPage() {
     }
     const openings = [...byOpening.values()].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name));
     const collections = [...new Set(all.map(g => g.collection?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-    return { kinds, openings, collections, favorites: all.some(g => g.favorite) };
+    return { sources, kinds: [...kinds].filter(k => OPPONENTS[k]), openings, collections, favorites: all.some(g => g.favorite) };
   }, [all]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     const window = dateWindow(range, from, through);
-    return all.filter(g => (kind === 'all' || kindOf(g) === kind) && (result === 'all' || g.outcome === result) &&
+    return all.filter(g => (source === 'all' || sourceOf(g) === source) && (kind === 'all' || kindOf(g) === kind) && (result === 'all' || g.outcome === result) &&
       (opening === 'all' || g.opening === opening) &&
       (!window || (g.date && Date.parse(g.date) >= window[0] && Date.parse(g.date) < window[1])) &&
       (status === 'all' || (status === 'favorites' ? g.favorite : g.collection?.trim() === status.slice(11))) &&
       (!q || [g.white, g.black, g.opening, g.note, g.title, g.collection].some(v => v?.toLowerCase().includes(q))));
-  }, [all, query, kind, result, opening, range, from, through, status]);
+  }, [all, query, source, kind, result, opening, range, from, through, status]);
+  useEffect(() => { // A selection only keeps games that are still listed.
+    if (!selected.size) return;
+    const ids = new Set(shown.map(g => g.id));
+    if ([...selected].some(id => !ids.has(id))) setSelected(new Set([...selected].filter(id => ids.has(id))));
+  }, [shown]);
+  useEffect(() => { if (!all.length) setSelecting(false); }, [all.length]);
   if (!loaded) return html`<div class="page"><h1 class="page-title">Library</h1><div class="spinner" style="margin:60px auto"></div></div>`;
   if (!all.length) return html`<div class="page"><h1 class="page-title">Library</h1><${AddGames} first=${true} /></div>`;
-  const filtered = kind !== 'all' || opening !== 'all' || range !== 'all' || status !== 'all';
-  const clear = () => { setKind('all'); setOpening('all'); setRange('all'); setFrom(''); setThrough(''); setStatus('all'); };
+  const active = [
+    result !== 'all' && { win: 'Won', draw: 'Drawn', loss: 'Lost' }[result],
+    opening !== 'all' && opening,
+    range !== 'all' && (range === 'custom' ? 'Chosen dates' : DATE_RANGES.find(r => r[0] === range)[1]),
+    status !== 'all' && (status === 'favorites' ? 'Favorites' : status.slice(11)),
+    kind !== 'all' && OPPONENTS[kind],
+  ].filter(Boolean);
+  const clear = () => { setKind('all'); setResult('all'); setOpening('all'); setRange('all'); setFrom(''); setThrough(''); setStatus('all'); };
   const groups = [];
   for (const game of shown.slice(0, 300)) {
     const day = game.date ? localDay(new Date(game.date)) : 'none';
     let group = groups[groups.length - 1];
-    if (!group || group.day !== day) groups.push(group = { day, label: shortDate(game.date) || 'No date', games: [] });
+    if (!group || group.day !== day) groups.push(group = { day, label: shortDate(game.date) || 'Date unknown', games: [] });
     group.games.push(game);
   }
   const names = [sync.chesscom && ['Chess.com', sync.chesscom], sync.lichess && ['Lichess', sync.lichess]].filter(Boolean);
   const job = importing.get();
-  return html`<div class="page">
-    <h1 class="page-title">Library</h1>
-    <div class="card pad stack" style="gap:8px">
+  const toggle = id => { const next = new Set(selected); next.has(id) ? next.delete(id) : next.add(id); setSelected(next); };
+  const roomy = () => { writeDevice('libraryCompact', !compact); setCompact(!compact); };
+  const site = SOURCES.find(s => s[0] === source)[1];
+  const emptySource = (source === 'chess.com' || source === 'lichess') && !choices.sources[source] && !active.length && !query.trim();
+  return html`<div class=${cx('page', selecting && 'selecting')}>
+    <div class="page-head">
+      <h1 class="page-title">Library</h1>
+      ${selecting ? html`<button class="btn small quiet" onClick=${() => { setSelecting(false); setSelected(new Set()); }}>Done</button>`
+        : html`<${Menu} label="Library options" icon=${icons.more} items=${[
+          { label: 'Select games', icon: icons.check, onSelect: () => { setSelecting(true); setSelected(new Set()); } },
+          { label: compact ? 'Use roomy rows' : 'Use compact rows', icon: icons.rows, onSelect: roomy },
+          { label: 'Device storage', caption: used == null ? 'Not measured yet' : bytes(used), icon: icons.storage, onSelect: () => go('/library/storage') },
+        ]} />`}
+    </div>
+    ${selecting ? null : html`<div class="card pad stack" style="gap:8px">
       ${names.length ? html`<div class="spread row"><strong>${names.map(n => n[1]).join(' · ')}</strong>
         <span class="small muted">${job?.status === 'running' ? `Adding games… ${job.count}` : sync.lastSync ? `Synced ${ago(sync.lastSync)}` : ''}</span></div>` : null}
       ${check.active ? html`<div class="progress"><i style=${`width:${(check.done / Math.max(1, check.total)) * 100}%`}></i></div>
@@ -106,36 +140,108 @@ export function LibraryPage() {
         : html`<div class="spread row small muted"><span>${plural(all.length, 'game')}</span><a href="#/library/import" class="small">Add games</a></div>`}
       ${job?.status === 'failed' ? html`<p class="small error">${job.error}</p>` : null}
     </div>
-    <${Scorecard} list=${all} reviews=${reviews} />
-    <label class="search section"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
-      <input type="search" placeholder="Player, opening or notes" value=${query} onInput=${e => setQuery(e.target.value)} aria-label="Search games" /></label>
-    <div class="chips" style="margin-top:10px">
-      ${[['all', 'Any result'], ['win', 'Won'], ['draw', 'Drawn'], ['loss', 'Lost']].map(([id, name]) => html`<button class=${cx('chip', result === id && 'on')} onClick=${() => setResult(id)}>${name}</button>`)}
+    <${Scorecard} list=${all} reviews=${reviews} />`}
+    <div class="chips section" role="group" aria-label="Sources">
+      ${SOURCES.filter(([id]) => id === 'all' || id === 'app' || choices.sources[id] || id === source).map(([id, name]) => html`<button class=${cx('chip', source === id && 'on')}
+        aria-pressed=${source === id} title=${plural(id === 'all' ? all.length : choices.sources[id] ?? 0, 'game')} onClick=${() => setSource(id)}>${id === 'all' ? 'All games' : name}</button>`)}
     </div>
-    <div class="chips filters">
-      ${filtered ? html`<button class="chip on" onClick=${clear} aria-label="Clear filters">Clear ✕</button>` : null}
-      ${[
-        choices.kinds.length > 1 && [kind !== 'all', html`<select class=${cx('pill', kind !== 'all' && 'on')} value=${kind} onChange=${e => setKind(e.target.value)} aria-label="Opponent">
-          <option value="all">Any opponent</option>${choices.kinds.map(k => html`<option value=${k}>${KIND_LABEL[k] ?? k}</option>`)}</select>`],
-        choices.openings.length > 1 && [opening !== 'all', html`<select class=${cx('pill', opening !== 'all' && 'on')} value=${opening} onChange=${e => setOpening(e.target.value)} aria-label="Opening">
-          <option value="all">All openings</option>${choices.openings.map(o => html`<option value=${o.name}>${o.name} · ${plural(o.games, 'game')}${o.decided ? ` · ${Math.round((o.won / o.decided) * 100)}% won` : ''}</option>`)}</select>`],
-        [range !== 'all', html`<select class=${cx('pill', range !== 'all' && 'on')} value=${range} onChange=${e => setRange(e.target.value)} aria-label="Dates">
-          ${DATE_RANGES.map(([id, name]) => html`<option value=${id}>${name}</option>`)}</select>`],
-        (choices.favorites || choices.collections.length) && [status !== 'all', html`<select class=${cx('pill', status !== 'all' && 'on')} value=${status} onChange=${e => setStatus(e.target.value)} aria-label="Status">
-          <option value="all">Any status</option>${choices.favorites ? html`<option value="favorites">Favorites</option>` : null}
-          ${choices.collections.map(c => html`<option value=${'collection:' + c}>${c}</option>`)}</select>`],
-      ].filter(Boolean).sort((a, b) => b[0] - a[0]).map(entry => entry[1])}
+    <label class="search section-tight"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
+      <input type="search" placeholder="Player, opening or notes" value=${query} onInput=${e => setQuery(e.target.value)} aria-label="Search games" /></label>
+    <div class="chips filters" role="group" aria-label="Filter games">
+      <select class=${cx('pill', result !== 'all' && 'on')} value=${result} onChange=${e => setResult(e.target.value)} aria-label="Result">
+        ${[['all', 'Any result'], ['win', 'Won'], ['draw', 'Drawn'], ['loss', 'Lost']].map(([id, name]) => html`<option value=${id}>${name}</option>`)}</select>
+      ${choices.openings.length > 1 ? html`<select class=${cx('pill', opening !== 'all' && 'on')} value=${opening} onChange=${e => setOpening(e.target.value)} aria-label="Opening">
+        <option value="all">All openings</option>${choices.openings.map(o => html`<option value=${o.name}>${o.name} · ${plural(o.games, 'game')}${o.decided ? ` · ${Math.round((o.won / o.decided) * 100)}% won` : ''}</option>`)}</select>` : null}
+      <select class=${cx('pill', range !== 'all' && 'on')} value=${range} onChange=${e => setRange(e.target.value)} aria-label="Dates">
+        ${DATE_RANGES.map(([id, name]) => html`<option value=${id}>${name}</option>`)}</select>
+      ${choices.favorites || choices.collections.length ? html`<select class=${cx('pill', status !== 'all' && 'on')} value=${status} onChange=${e => setStatus(e.target.value)} aria-label="Status">
+        <option value="all">Any status</option>${choices.favorites ? html`<option value="favorites">Favorites</option>` : null}
+        ${choices.collections.map(c => html`<option value=${'collection:' + c}>${c}</option>`)}</select>` : null}
+      ${choices.kinds.length > 1 && (source === 'all' || source === 'app') ? html`<select class=${cx('pill', kind !== 'all' && 'on')} value=${kind} onChange=${e => setKind(e.target.value)} aria-label="Opponent">
+        <option value="all">Any opponent</option>${choices.kinds.map(k => html`<option value=${k}>${OPPONENTS[k]}</option>`)}</select>` : null}
     </div>
     ${range === 'custom' ? html`<div class="date-range">
       <label><span class="small muted">From</span><input class="field" type="date" value=${from} max=${through || undefined} onInput=${e => setFrom(e.target.value)} /></label>
       <label><span class="small muted">Through</span><input class="field" type="date" value=${through} min=${from || undefined} onInput=${e => setThrough(e.target.value)} /></label>
     </div>` : null}
+    ${active.length ? html`<div class="spread row active-filters"><span class="small muted">${[...active, plural(shown.length, 'game')].join(' · ')}</span>
+      <button class="btn small quiet" onClick=${clear} aria-label="Clear filters">Clear</button></div>` : null}
     ${groups.map(group => html`<div class="section">
       <div class="section-head"><h2>${group.label}</h2><span class="small muted">${plural(group.games.length, 'game')}</span></div>
-      <div class="card list">${group.games.map(game => html`<${GameRow} game=${game} review=${reviews[game.id]} />`)}</div>
+      <div class="card list">${group.games.map(game => html`<${GameRow} game=${game} review=${reviews[game.id]} compact=${compact}
+        selecting=${selecting} selected=${selected.has(game.id)} onToggle=${() => toggle(game.id)} />`)}</div>
     </div>`)}
-    ${!shown.length ? html`<p class="empty">No matching games. Try another filter.</p>` : null}
+    ${emptySource ? html`<div class="card pad stack center section"><strong>No ${site} games yet</strong><a class="btn" href="#/library/import">Add games</a></div>`
+      : !shown.length ? html`<div class="empty"><strong>No matching games</strong><br />Try another filter.</div>` : null}
     ${shown.length > 300 ? html`<p class="empty small">Showing the newest 300. Search to find older games.</p>` : null}
+    ${selecting ? html`<div class="select-bar" role="toolbar" aria-label="Selected games">
+      <span class="small">${selected.size.toLocaleString()} selected</span>
+      <button class="btn small danger" disabled=${!selected.size} onClick=${() => openDialog(() => html`<${DeleteGames} ids=${[...selected]} onDone=${() => setSelected(new Set())} />`)}>Delete</button>
+    </div>` : null}
+  </div>`;
+}
+
+/** The apps' delete question, for one game or many. */
+export function DeleteGames({ ids, onDone }) {
+  const count = ids.length;
+  const [busy, setBusy] = useState(false);
+  async function remove() {
+    setBusy(true);
+    await deleteGames(ids);
+    closeDialog();
+    onDone?.();
+  }
+  return html`<div class="stack">
+    <h2>Delete ${plural(count, 'saved game')}?</h2>
+    <p class="muted">The game${count === 1 ? ' and its analysis' : 's and their analysis'} will be removed from this browser. Cloud copies stay in your account.</p>
+    <div class="row" style="gap:8px"><button class="btn grow" onClick=${closeDialog}>Cancel</button>
+      <button class="btn danger grow" disabled=${busy} onClick=${remove}>Delete ${plural(count, 'game')}</button></div>
+  </div>`;
+}
+
+const bytes = n => n == null ? '—' : n < 1024 ? `${n} bytes` : n < 1024 ** 2 ? `${Math.round(n / 1024)} KB` : n < 1024 ** 3 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${(n / 1024 ** 3).toFixed(2)} GB`;
+
+/** Device storage, as in the apps: space used, clearing saved analysis and removing old games. */
+export function StoragePage() {
+  useStores(games);
+  const { list, reviews, loaded } = games.get();
+  const [used, setUsed] = useState(null);
+  const [result, setResult] = useState(null);
+  const [clearing, setClearing] = useState(false);
+  const measure = () => navigator.storage?.estimate?.().then(e => setUsed(e.usage ?? null)).catch(() => {});
+  useEffect(() => { measure(); }, [list.length, Object.keys(reviews).length]);
+  const analysed = Object.keys(reviews).length;
+  const rules = useMemo(() => CLEANUP.map(([id, label]) => ({ id, label, ids: cleanupIDs(id) })), [list]);
+  const sizeOf = ids => { const drop = new Set(ids); return list.reduce((sum, g) => sum + (drop.has(g.id) ? JSON.stringify(g).length + (reviews[g.id] ? 4000 : 0) : 0), 0); };
+  const confirmClear = () => openDialog(() => html`<div class="stack">
+    <h2>Clear saved analysis?</h2>
+    <p class="muted">Your games, notes and collections stay on this device.</p>
+    <div class="row" style="gap:8px"><button class="btn grow" onClick=${closeDialog}>Cancel</button>
+      <button class="btn danger grow" onClick=${async () => { closeDialog(); setClearing(true); await clearReviews(); setClearing(false); setResult('Saved analysis cleared.'); }}>Clear analysis</button></div>
+  </div>`);
+  const confirmRule = rule => openDialog(() => html`<div class="stack">
+    <h2>Delete ${plural(rule.ids.length, 'game')}?</h2>
+    <p class="muted">About ${bytes(sizeOf(rule.ids))} on this device. Cloud copies stay in your account.</p>
+    <div class="row" style="gap:8px"><button class="btn grow" onClick=${closeDialog}>Cancel</button>
+      <button class="btn danger grow" onClick=${async () => { const ids = cleanupIDs(rule.id); closeDialog(); await deleteGames(ids); setResult(`Deleted ${plural(ids.length, 'game')}.`); }}>Delete ${plural(rule.ids.length, 'game')}</button></div>
+  </div>`);
+  return html`<div class="page">
+    <${TitleBar} title="Storage" backTo="/library" />
+    <div class="card list">
+      <div class="spread row list-row"><span>On this device</span><strong class="tabular">${bytes(used)}</strong></div>
+      ${result ? html`<div class="list-row small muted" role="status">${result}</div>` : null}
+    </div>
+    <div class="section">
+      <div class="card list"><button class="list-row spread row" disabled=${clearing || !analysed || !loaded} onClick=${confirmClear}>
+        <span>Clear saved analysis</span>${clearing ? html`<span class="spinner small"></span>` : null}</button></div>
+      <p class="small muted foot">Games and notes stay. Analysis can be run again.</p>
+    </div>
+    <div class="section">
+      <h2 class="small muted caps">Remove games</h2>
+      <div class="card list">${rules.map(rule => html`<button class="list-row spread row" disabled=${!rule.ids.length} onClick=${() => confirmRule(rule)}>
+        <span>${rule.label}</span><span class="row" style="gap:6px"><span class="muted tabular">${rule.ids.length.toLocaleString()}</span>${chevron}</span></button>`)}</div>
+      <p class="small muted foot">Favorites and collections are kept.</p>
+    </div>
   </div>`;
 }
 
@@ -147,23 +253,24 @@ function ago(time) {
   return hours < 24 ? `${hours} h ago` : shortDate(time);
 }
 
-export function GameRow({ game, review }) {
+export function GameRow({ game, review, compact = false, selecting = false, selected = false, onToggle }) {
   const mistakes = review ? (review.counts[game.color]?.Mistake ?? 0) + (review.counts[game.color]?.Blunder ?? 0) : null;
   const accuracy = review?.accuracy?.[game.color];
   const side = game.color === 'w' ? 'White' : 'Black';
   const elo = opponentElo(game);
-  return html`<a href=${'#/library/game/' + encodeURIComponent(game.id)} class="game-row">
+  const body = html`
+    ${selecting ? html`<span class=${cx('select-mark', selected && 'on')} aria-hidden="true">${selected ? icons.check : null}</span>` : null}
     ${accuracy != null
       ? html`<div class=${'acc ' + (game.outcome ?? '')}><b>${Math.round(accuracy)}</b><span>${RESULT_WORD[game.outcome] ?? ''}</span></div>`
-      : html`<div style="width:56px;flex:none"><${Thumb} fen=${finalFen(game)} orientation=${game.color} /></div>`}
+      : html`<div class="thumb-cell"><${Thumb} fen=${finalFen(game)} orientation=${game.color} /></div>`}
     <div class="grow">
       <div class="row" style="gap:8px"><strong class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.favorite ? html`<span class="fav" aria-label="Favorite">★ </span>` : null}${game.title ?? game.opening ?? 'Game'}</strong>
         ${accuracy == null && game.outcome ? html`<span class=${'result ' + game.outcome}>${RESULT_WORD[game.outcome]}</span>` : null}</div>
-      <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.title ? side : `vs ${opponentOf(game)}${elo ? ` (${elo})` : ''}`}</div>
-      <div class="small muted">${game.title ? '' : side + ' · '}${plural(Math.ceil(game.moves.length / 2), 'move')}${mistakes ? html` · <span style="color:var(--danger)">${plural(mistakes, 'mistake')}</span>` : ''}${review && !review.complete ? ' · Checking' : ''}</div>
-    </div>
-    ${chevron}
-  </a>`;
+      <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.title ? side : `vs ${opponentOf(game)}${elo ? ` (${elo})` : ''}`}${compact ? html` · ${plural(Math.ceil(game.moves.length / 2), 'move')}` : null}</div>
+      ${compact ? null : html`<div class="small muted">${game.title ? '' : side + ' · '}${plural(Math.ceil(game.moves.length / 2), 'move')}${mistakes ? html` · <span style="color:var(--danger)">${plural(mistakes, 'mistake')}</span>` : ''}${review && !review.complete ? ' · Checking' : ''}</div>`}
+    </div>`;
+  if (selecting) return html`<button class=${cx('game-row selectable', compact && 'compact')} aria-pressed=${selected} onClick=${onToggle}>${body}</button>`;
+  return html`<a href=${'#/library/game/' + encodeURIComponent(game.id)} class=${cx('game-row', compact && 'compact')}>${body}${chevron}</a>`;
 }
 
 /** Last 20 reviewed games: accuracy, results, and the moves worth a look. */
@@ -174,7 +281,7 @@ function Scorecard({ list, reviews }) {
   const average = values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : null;
   const won = recent.filter(g => g.outcome === 'win').length, drawn = recent.filter(g => g.outcome === 'draw').length, lost = recent.length - won - drawn;
   const count = label => recent.reduce((sum, g) => sum + (reviews[g.id].counts[g.color]?.[label] ?? 0), 0);
-  return html`<div class="card pad section scorecard">
+  return html`<a class="card pad section scorecard" href="#/foryou/stats" title="Opens your statistics">
     ${average != null ? html`<div class="ring-score"><b>${average}</b><span>accuracy</span></div>` : null}
     <div class="grow stack" style="gap:8px">
       <strong>Last ${recent.length} games</strong>
@@ -182,7 +289,7 @@ function Scorecard({ list, reviews }) {
       <div class="spread row small"><span style="color:var(--good)">${won} won</span><span class="muted">${plural(drawn, 'draw')}</span><span style="color:var(--danger)">${lost} lost</span></div>
       <div class="spread row small muted"><span><b style="color:${GRADE_COLORS.Brilliant}">!!</b> ${count('Brilliant')} brilliant</span><span><b style="color:${GRADE_COLORS.Mistake}">?</b> ${count('Mistake')} mistakes</span><span><b style="color:${GRADE_COLORS.Blunder}">??</b> ${count('Blunder')} blunders</span></div>
     </div>
-  </div>`;
+  </a>`;
 }
 
 export function AddGames({ first = false }) {
@@ -378,16 +485,20 @@ function GameSummary({ game, summary, onReview }) {
   const elos = { w: game.whiteElo, b: game.blackElo };
   const complete = summary?.complete;
   const isPro = useStore(pro, p => p.pro);
-  async function remove() {
-    if (!confirm('Delete this game from this browser?')) return;
-    await deleteGame(game.id);
-    go('/library', true);
-    showToast('Game deleted');
-  }
+  const remove = () => openDialog(() => html`<${DeleteGames} ids=${[game.id]} onDone=${() => { go('/library', true); showToast('Game deleted'); }} />`);
+  const pgn = () => toPGN({ root: game.root, moves: game.moves, headers: { White: names.w, Black: names.b, Result: game.result ?? '*', Date: (game.date ?? '').slice(0, 10).replace(/-/g, '.') } });
+  const fileName = `${(game.title ?? `${names.w} vs ${names.b}`).replace(/[^\w .-]+/g, '').trim().slice(0, 60) || 'Game'}.pgn`;
+  const canShare = typeof navigator.share === 'function';
   function download() {
-    const blob = new Blob([toPGN({ root: game.root, moves: game.moves, headers: { White: names.w, Black: names.b, Result: game.result ?? '*', Date: (game.date ?? '').slice(0, 10).replace(/-/g, '.') } })], { type: 'application/x-chess-pgn' });
-    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `square-force-${game.id}.pgn` });
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([pgn()], { type: 'application/x-chess-pgn' })), download: fileName });
     link.click(); URL.revokeObjectURL(link.href);
+  }
+  async function share() {
+    const file = new File([pgn()], fileName, { type: 'text/plain' });
+    try {
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: game.title ?? fileName });
+      else await navigator.share({ title: game.title ?? fileName, text: pgn() });
+    } catch (error) { if (error?.name !== 'AbortError') download(); }
   }
   return html`<div class="page wide">
     <${TitleBar} title=${game.title ?? game.opening ?? 'Game'} backTo="/library" />
@@ -412,7 +523,7 @@ function GameSummary({ game, summary, onReview }) {
         <div class="row" style="justify-content:center;gap:4px">
           ${game.url ? html`<a class="btn small quiet" href=${game.url} target="_blank" rel="noopener">Open on ${SITE_LABEL[game.source]}</a>` : null}
           <button class="btn small quiet" onClick=${() => openDialog(() => html`<${EditGame} game=${game} />`)}>Edit</button>
-          <button class="btn small quiet" onClick=${download}>Download PGN</button>
+          ${canShare ? html`<button class="btn small quiet" onClick=${share}>Share PGN</button>` : html`<button class="btn small quiet" onClick=${download}>Download PGN</button>`}
           <button class="btn small quiet" onClick=${remove}>Delete</button>
         </div>
       </div>
