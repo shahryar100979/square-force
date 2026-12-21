@@ -95,6 +95,38 @@ export async function signIn(provider) {
   if (error) account.patch({ error: 'Sign-in didn’t start. Try again.' });
 }
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Email sign-in, as in the apps: a sign-in link by default, or a password. */
+export async function sendEmailLink(input) {
+  const email = input.trim();
+  if (email.length > 254 || !EMAIL.test(email)) { account.patch({ error: 'Enter your email address.' }); return false; }
+  if (!client) { account.patch({ error: 'Email sign-in isn’t available right now.' }); return false; }
+  account.patch({ error: null });
+  const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect() } });
+  if (error) { account.patch({ error: 'That didn’t work. Please try again.' }); return false; }
+  return true;
+}
+export async function signInWithPassword(input, password) {
+  const email = input.trim();
+  if (email.length > 254 || !EMAIL.test(email)) { account.patch({ error: 'Enter your email address.' }); return false; }
+  if (!password) { account.patch({ error: 'Enter your password.' }); return false; }
+  if (!client) { account.patch({ error: 'Email sign-in isn’t available right now.' }); return false; }
+  account.patch({ error: null });
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) { account.patch({ error: 'That didn’t work. Please try again.' }); return false; }
+  return true;
+}
+
+/** Adds Google or Lichess to the signed-in account, so either signs in to it (the apps' Sign-in options). */
+export async function linkIdentity(provider) {
+  if (!client) { account.patch({ error: 'Sign-in is unavailable right now.' }); return; }
+  account.patch({ error: null });
+  const options = { redirectTo: redirect() };
+  if (provider === 'google') options.queryParams = { prompt: 'select_account' };
+  const { error } = await client.auth.linkIdentity({ provider: provider === 'lichess' ? 'custom:lichess' : provider, options });
+  if (error) account.patch({ error: 'That didn’t work. Please try again.' });
+}
+
 export async function signOut() {
   if (fixture) { writeDevice('fixture', null); location.reload(); return; }
   await client?.auth.signOut({ scope: 'local' });
