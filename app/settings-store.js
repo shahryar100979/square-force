@@ -8,6 +8,7 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 export const prefs = store({
   theme: (() => { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } })(),
   sound: true, coordinates: true, legal: true, animation: true, autoImport: true,
+  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieceScale: 1,
   ...readDevice('prefs', {}),
 });
 prefs.subscribe(value => {
@@ -17,7 +18,19 @@ prefs.subscribe(value => {
   applyTheme();
 });
 
+/** The apps' board themes. Forest keeps its dimmer night colors; the others look the same day and night. */
+export const BOARD_THEMES = [
+  { id: 'Forest', light: '#e6dcc0', dark: '#486e5c' }, { id: 'Sandstone', light: '#f0ddc4', dark: '#ad7954' },
+  { id: 'Midnight', light: '#9aafc4', dark: '#33475e' }, { id: 'Ocean', light: '#d9e8eb', dark: '#528b9c' },
+  { id: 'Plum', light: '#e8ddeb', dark: '#886a91' },
+];
+
 export function applyTheme() {
+  const { board, light: lightSquare, dark: darkSquare, pieceScale } = prefs.get();
+  const root = document.documentElement.style;
+  if (board === 'Forest') { root.removeProperty('--sq-light'); root.removeProperty('--sq-dark'); }
+  else { root.setProperty('--sq-light', lightSquare); root.setProperty('--sq-dark', darkSquare); }
+  root.setProperty('--piece-scale', String(Math.min(1.15, Math.max(0.6, pieceScale ?? 1))));
   const choice = prefs.get().theme;
   const dark = choice === 'dark' || (choice !== 'light' && system.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
