@@ -8,7 +8,7 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 export const prefs = store({
   theme: (() => { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } })(),
   sound: true, coordinates: true, legal: true, animation: true, autoImport: true,
-  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieceScale: 1, moveFeedback: 'words', twoFeedback: false,
+  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieceScale: 1, moveFeedback: 'words', twoFeedback: false, music: true, musicLevel: 25,
   ...readDevice('prefs', {}),
 });
 prefs.subscribe(value => {

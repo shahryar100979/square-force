@@ -171,6 +171,36 @@ function spokenMove(fen, uci) {
   const takes = !!position.get(to) || (piece.type === 'p' && from[0] !== to[0]);
   return PIECE_NAMES[piece.type] + (takes ? ' takes ' : ' to ') + to + (uci.length === 5 ? ', a new ' + PIECE_NAMES[uci[4]] : '');
 }
+const VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+/** The third hint step, from the rules alone (the apps' `GameHint.attack`): a check, what the move newly attacks, or the reply to expect. */
+function hintAttack(fen, move, reply) {
+  const before = new Chess(fen), after = new Chess(fen);
+  const from = move.slice(0, 2), to = move.slice(2, 4), piece = before.get(from);
+  if (!piece || !applyUci(after, move)) return null;
+  const mine = piece.color, theirs = mine === 'w' ? 'b' : 'w', mover = after.get(to);
+  if (after.isCheckmate()) return { links: [], text: 'Checkmate: the king has no escape' };
+  if (after.inCheck()) return { links: [], text: 'Check: they must answer it first' };
+  const targets = [];
+  for (const row of after.board()) for (const cell of row) {
+    if (!cell || cell.color !== theirs || cell.type === 'k') continue;
+    const attackers = after.attackers(cell.square, mine);
+    if (!attackers.includes(to) || before.attackers(cell.square, mine).includes(from)) continue;
+    const defenders = after.attackers(cell.square, theirs);
+    // A protected piece is only under pressure if it costs more than its attacker or is attacked more often than defended.
+    if (defenders.length && VALUES[cell.type] <= VALUES[mover.type] && attackers.length <= defenders.length) continue;
+    targets.push({ square: cell.square, victim: cell.type, defended: defenders.length > 0 });
+  }
+  targets.sort((a, b) => VALUES[b.victim] - VALUES[a.victim] || a.square.localeCompare(b.square));
+  const name = type => PIECE_NAMES[type];
+  if (targets.length > 1) return { links: [to + targets[0].square, to + targets[1].square], text: `Your ${name(mover.type)} attacks the ${name(targets[0].victim)} and the ${name(targets[1].victim)}` };
+  if (targets.length) return { links: [to + targets[0].square], text: `Your ${name(mover.type)} attacks the ${targets[0].defended ? '' : 'undefended '}${name(targets[0].victim)} on ${targets[0].square}` };
+  if (reply && legalUci(after).includes(reply)) {
+    const san = sanOf(after.fen(), reply) ?? '';
+    return { links: [reply.slice(0, 4)], text: 'They may reply ' + spokenMove(after.fen(), reply) + (san.endsWith('#') ? ', checkmate' : san.endsWith('+') ? ', check' : '') };
+  }
+  return null;
+}
+
 // How long a fresh grade stays in words before the computer replies (the apps' SearchBudget).
 const FEEDBACK_SECONDS = { words: 1.2, icon: 0.6, better: 2.4 };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -272,6 +302,7 @@ export function ComputerGame() {
     record.opening = rootOf(g) === START ? openingOf(START, g.moves)?.name ?? null : null;
     setEnded({ record, word: outcomeWord, reason, mode: kind });
     playSound('end');
+    if (resultText !== '*') import('./music.js').then(m => m.playOutcome(kind === 'computer' ? outcomeWord : resultText === '1/2-1/2' ? 'draw' : 'win'));
     if (g.moves.length >= 2) await saveGame(record);
     current.set({ ...current.get(), game: null });
   }
@@ -324,9 +355,16 @@ export function ComputerGame() {
     update({ moves, takebacks: (game.takebacks ?? 0) + 1 });
     setHint(null);
   }
+  /** Hints come in three steps, as in the apps: the piece, then the move, then what it does. */
   async function showHint() {
+    if (hint && hint.ply === game.moves.length) { if (hint.step < 3) setHint({ ...hint, step: hint.step + 1 }); return; }
+    const ply = game.moves.length;
     const found = await positionSearch(game.moves);
-    if (found.best) { setHint(found.best); update({ hints: (game.hints ?? 0) + 1 }); }
+    if (!found.best || current.get().game?.moves.length !== ply) return;
+    const now = replay(root, game.moves).fen();
+    const pv = found.lines[0]?.move === found.best ? found.lines[0].pv ?? [] : [];
+    setHint({ ply, step: 1, move: found.best, words: spokenMove(now, found.best), piece: PIECE_NAMES[new Chess(now).get(found.best.slice(0, 2))?.type] ?? 'piece', attack: hintAttack(now, found.best, pv[1]) });
+    update({ hints: (game.hints ?? 0) + 1 });
   }
   function resign() {
     const side = mode === 'computer' ? game.color : turn;
@@ -393,7 +431,7 @@ export function ComputerGame() {
   const best = analysis?.lines?.[0];
   const score = best ? (Math.abs(best.score) >= 999000 ? `${best.score > 0 ? '' : '−'}M${Math.ceil((1000000 - Math.abs(best.score)) / 2)}` : `${best.score >= 0 ? '+' : ''}${(best.score / 100).toFixed(2)}`) : null;
   const canUndo = game.moves.length && view == null && (mode !== 'two' || game.allowUndo);
-  const canHint = mode !== 'two' && !thinking && !computerTurn && view == null && !result;
+  const canHint = mode !== 'two' && !thinking && !computerTurn && view == null && !result && (hint?.ply !== game.moves.length || hint.step < 3);
   // The grade feedback talks about: against the computer it stays with the player's own move while the reply is on the board.
   const feedbackPly = mode === 'computer' && game.moves.length && replay(root, game.moves.slice(0, -1)).turn() !== game.color ? game.moves.length - 1 : game.moves.length;
   const visible = feedback === 'off' ? {} : Object.fromEntries(Object.entries(game.grades ?? {}).filter(([, g]) => shown(g.label)));
@@ -403,12 +441,15 @@ export function ComputerGame() {
     ? { square: game.moves[shownPly - 1].slice(2, 4), grade: shownGrade.label, words: announced === shownPly && view == null } : null;
   const betterWords = shownGrade?.words ? (shownGrade.label === 'Good' ? 'Even better: ' : 'Better was ') + shownGrade.words : null;
   const shownAt = view ?? game.moves.length;
-  const arrows = hint && view == null ? [{ from: hint.slice(0, 2), to: hint.slice(2, 4), color: 'hint' }]
+  const hintShown = hint && view == null && hint.ply === game.moves.length ? hint : null;
+  const arrows = hintShown?.step >= 2 ? [{ from: hintShown.move.slice(0, 2), to: hintShown.move.slice(2, 4), color: 'hint' },
+      ...(hintShown.step >= 3 ? (hintShown.attack?.links ?? []).map(l => ({ from: l.slice(0, 2), to: l.slice(2, 4), color: 'threat' })) : [])]
+    : hintShown ? []
     : shownGrade?.better && shownAt === shownPly ? [{ from: shownGrade.better.slice(0, 2), to: shownGrade.better.slice(2, 4), color: 'best' }] : [];
   // One line for the hint, the draw offer or the grade, whichever matters now.
   const turnText = mode === 'computer' ? (computerTurn ? 'Computer is thinking…' : 'Your move') : turn === 'w' ? 'White to move' : 'Black to move';
   const status = view != null ? (betterWords ? { title: null, detail: betterWords } : null)
-    : hint ? { title: turnText, detail: `Try ${sanOf(fen, hint)}` }
+    : hintShown ? { title: hintShown.step < 2 ? 'Your move' : 'Try ' + hintShown.words, detail: hintShown.step < 2 ? 'Start with your ' + hintShown.piece : hintShown.step === 2 ? null : hintShown.attack?.text ?? 'Nothing is under attack after this move' }
     : game.draws?.pending && mode === 'two' ? { title: turnText, detail: `${game.draws.pending === 'w' ? 'White' : 'Black'} offers a draw${game.draws.pending === turn ? ' with this move' : ''}` }
     : drawNotice ? { title: turnText, detail: drawNotice }
     : { title: turnText, detail: betterWords, look: betterWords && shownAt !== shownPly };
@@ -428,7 +469,7 @@ export function ComputerGame() {
   return html`<${BoardFrame} title=${MODES.find(m => m.id === mode)?.title ?? 'Play'} backTo="/play" right=${{ wide: true, content: html`${endMenu}${gameMenu}` }}
     board=${html`${line(top)}
       <${Board} fen=${fen} orientation=${orientation} movable=${view == null && !thinking && !computerTurn ? (mode === 'computer' ? game.color : 'both') : null} onMove=${move} lastMove=${shownMoves.at(-1)}
-        arrows=${arrows} badge=${badge} label="Game board" />
+        arrows=${arrows} badge=${badge} highlights=${hintShown?.step === 1 ? { [hintShown.move.slice(0, 2)]: 'rgba(242, 169, 59, .55)' } : {}} label="Game board" />
       ${line(bottom)}`}
     side=${html`${mode === 'solo' && view == null ? html`<div class="card pad small">${best
         ? html`<strong>${score}</strong> <span class="muted">${sanLine(fen, (best.pv ?? [best.move]).slice(0, 6)).join(' ')}</span>`
@@ -442,7 +483,7 @@ export function ComputerGame() {
         : html`<div class="board-actions">
         <button class="btn tile" onClick=${() => chooseFeedback(nextFeedback, mode)} aria-label="Move feedback" aria-pressed=${feedback !== 'off'}
           title=${feedbackInfo.explanation + '. Tap for ' + nextFeedback + '.'}><span class=${'tile-icon feedback ' + feedback}>${icons['feedback' + feedbackInfo.title]}</span><span>Feedback<small>${feedbackInfo.title}</small></span></button>
-        ${mode !== 'two' ? html`<button class="btn tile" onClick=${showHint} disabled=${!canHint}><span class="tile-icon">${icons.bulb}</span><span>Hint</span></button>` : null}
+        ${mode !== 'two' ? html`<button class="btn tile" onClick=${showHint} disabled=${!canHint}><span class="tile-icon">${icons.bulb}</span><span>Hint${hintShown ? html`<small>${hintShown.step} of 3</small>` : null}</span></button>` : null}
         ${mode !== 'two' || game.allowUndo ? html`<button class="btn tile" onClick=${takeback} disabled=${!canUndo}><span class="tile-icon">${icons.undo}</span><span>Undo</span></button>` : null}
       </div>`}`} />`;
 }

@@ -12,6 +12,7 @@ export function SettingsPage({ page }) {
   if (page === 'cloud') return html`<${CloudGames} />`;
   if (page === 'copy') return html`<${CopyGames} />`;
   if (page === 'signin') return html`<${SignInOptions} />`;
+  if (page === 'guide') return html`<${QuickGuide} />`;
   return html`<${SettingsHome} />`;
 }
 
@@ -66,13 +67,22 @@ function SettingsHome() {
     <div class="section-head section"><h2>Board</h2></div>
     <div class="card list">
       <div class="row"><strong class="grow">Appearance</strong>
-        <div class="segmented" style="width:220px">${[['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([id, label]) => html`<button aria-pressed=${value.theme === id} onClick=${() => set({ theme: id })}>${label}</button>`)}</div></div>
+        <div class="segmented" style="width:240px">${[['system', 'Automatic'], ['light', 'Day'], ['dark', 'Night']].map(([id, label]) => html`<button aria-pressed=${value.theme === id} onClick=${() => set({ theme: id })}>${label}</button>`)}</div></div>
       <${BoardStyleOptions} />
-      ${[['sound', 'Sound'], ['coordinates', 'Coordinates'], ['legal', 'Show legal moves'], ['animation', 'Move animation']].map(([key, label]) => html`<label class="row"><strong class="grow">${label}</strong><${Toggle} on=${value[key]} onChange=${on => set({ [key]: on })} /></label>`)}
+      ${[['coordinates', 'Coordinates'], ['legal', 'Show legal moves'], ['animation', 'Move animation']].map(([key, label]) => html`<label class="row"><strong class="grow">${label}</strong><${Toggle} on=${value[key]} onChange=${on => set({ [key]: on })} /></label>`)}
+    </div>
+
+    <div class="card list section">
+      <label class="row"><strong class="grow">Move sounds</strong><${Toggle} on=${value.sound} onChange=${on => set({ sound: on })} /></label>
+      <label class="row"><strong class="grow">Music</strong><${Toggle} on=${value.music !== false} onChange=${on => set({ music: on })} /></label>
+      ${value.music !== false ? html`<label class="row"><span class="small muted" style="width:90px">Music volume</span>
+        <input class="slider grow" type="range" min="1" max="100" step="1" value=${value.musicLevel ?? 25} onInput=${e => set({ musicLevel: +e.target.value })} aria-label="Music volume" /></label>` : null}
     </div>
 
     <div class="section-head section"><h2>About</h2></div>
     <div class="card list">
+      <a href="#/settings/guide" class="row"><strong class="grow">Quick guide</strong>${chevron}</a>
+      <button class="row" onClick=${() => openDialog(() => html`<${ContactSupport} />`)}><strong class="grow">Contact support</strong>${chevron}</button>
       <a href="privacy.html" class="row"><strong class="grow">Privacy</strong>${chevron}</a>
       <a href="terms.html" class="row"><strong class="grow">Terms</strong>${chevron}</a>
       <a href="support.html" class="row"><strong class="grow">Help</strong>${chevron}</a>
@@ -293,5 +303,35 @@ function SignInOptions() {
     <div class="card list">${row('apple', 'Apple')}${row('google', 'Google')}${row('custom:lichess', 'Lichess')}${list.includes('email') ? row('email', 'Email') : null}</div>
     <p class="small muted" style="margin:10px 4px">Use any linked option to sign in to this account.</p>
     ${error ? html`<p class="small error">${error}</p>` : null}
+  </div>`;
+}
+
+// The apps' Quick guide, in this browser's words.
+const GUIDE = [
+  ['Move', 'Drag a piece, or tap it and its destination. Dots mark legal moves.'],
+  ['Hints', 'Tap Hint once to see which piece to move, again for its arrow, and again for what the move does.'],
+  ['Undo', 'Take back a move in practice.'],
+  ['Keep', 'Games save in this browser automatically. Use Library to replay, rename, collect, or download a PGN.'],
+  ['Replay', 'Open a game in Library to step through its moves. Move a piece to try a different line. The summary shows your saved move assessments.'],
+  ['Analysis', 'Games are analyzed in your browser and the results are saved. Scores and move badges are estimates. Computer difficulty numbers are practice levels, not measured Elo ratings.'],
+];
+function QuickGuide() {
+  return html`<div class="page">
+    <${TitleBar} title="Quick guide" backTo="/settings" />
+    <div class="card list">${GUIDE.map(([title, text]) => html`<div class="row" style="display:grid;gap:3px"><strong>${title}</strong><span class="small muted">${text}</span></div>`)}</div>
+  </div>`;
+}
+
+const SUPPORT = 'squareforcechess@gmail.com';
+function ContactSupport() {
+  const [copied, setCopied] = useState(false);
+  async function copy() { try { await navigator.clipboard.writeText(SUPPORT); setCopied(true); } catch { setCopied(false); } }
+  return html`<div class="stack">
+    <h2>Contact support</h2>
+    <a class="btn primary" href=${'mailto:' + SUPPORT + '?subject=' + encodeURIComponent('Square Force support')}>Email us</a>
+    <div class="row" style="gap:8px"><span class="grow small" style="user-select:all">${SUPPORT}</span>
+      <button class="btn small" onClick=${copy}>${copied ? 'Copied' : 'Copy email'}</button></div>
+    <p class="tiny muted">We use your email address and message to answer your request.</p>
+    <button class="btn" onClick=${closeDialog}>Done</button>
   </div>`;
 }
