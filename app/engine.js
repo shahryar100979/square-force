@@ -53,6 +53,8 @@ function request(message, { priority = 1, signal } = {}) {
 
 /** Search a position. `turn` is the side to move after `moves`. Priority 2 is someone waiting; 0 is background. */
 export function search({ fen, moves = [], turn, movetime, depth, multipv = 1, elo = -1 }, options) {
+  // Scores come back from White's side, so the worker must know who moves after `moves`.
+  turn ??= (fen.split(' ')[1] === 'w') === (moves.length % 2 === 0) ? 'w' : 'b';
   return request({ type: 'search', fen, moves, turn, movetime, depth, multipv, elo }, options);
 }
 export function warmEngine() { return request({ type: 'ready' }, { priority: 1 }); }

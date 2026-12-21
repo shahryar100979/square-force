@@ -8,7 +8,7 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 export const prefs = store({
   theme: (() => { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } })(),
   sound: true, coordinates: true, legal: true, animation: true, autoImport: true,
-  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieceScale: 1,
+  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieceScale: 1, moveFeedback: 'words', twoFeedback: false,
   ...readDevice('prefs', {}),
 });
 prefs.subscribe(value => {
@@ -17,6 +17,23 @@ prefs.subscribe(value => {
   try { if (theme === 'system') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, theme); } catch {}
   applyTheme();
 });
+
+/** How a graded move is announced in games. One choice serves every game; two players sharing a
+ * screen keep their own on/off, as in the apps. */
+export const FEEDBACK_STYLES = [
+  { id: 'words', title: 'Words', explanation: 'The grade appears briefly in words, then stays as an icon' },
+  { id: 'icon', title: 'Icon', explanation: 'Only a small icon marks a graded move' },
+  { id: 'off', title: 'Off', explanation: 'Moves are not graded on the board' },
+];
+export function feedbackStyle(mode, value = prefs.get()) {
+  if (mode !== 'two') return value.moveFeedback;
+  return value.twoFeedback ? (value.moveFeedback === 'off' ? 'words' : value.moveFeedback) : 'off';
+}
+export function chooseFeedback(style, mode) {
+  const value = prefs.get();
+  // Turning feedback off for a friend does not silence the player's own games.
+  prefs.set({ ...value, ...(mode === 'two' ? { twoFeedback: style !== 'off' } : {}), ...(mode !== 'two' || style !== 'off' ? { moveFeedback: style } : {}) });
+}
 
 /** The apps' board themes. Forest keeps its dimmer night colors; the others look the same day and night. */
 export const BOARD_THEMES = [

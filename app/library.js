@@ -421,7 +421,7 @@ function GameSummary({ game, summary, onReview }) {
 }
 
 /** Title, collection, favorite and notes, as Edit game in the apps. */
-function EditGame({ game }) {
+export function EditGame({ game }) {
   const [title, setTitle] = useState(game.title ?? '');
   const [collection, setCollection] = useState(game.collection ?? '');
   const [favorite, setFavorite] = useState(!!game.favorite);

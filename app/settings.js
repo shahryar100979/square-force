@@ -2,7 +2,7 @@
 import { html, useState, useStore, useStores, cx, plural } from './lib.js';
 import { TitleBar, icons, chevron, showToast, openDialog, closeDialog } from './ui.js';
 import { account, pro, signIn, signOut, displayName, providers, lichessName, deleteAccount, adoptGuest } from './account.js';
-import { prefs, BOARD_THEMES } from './settings-store.js';
+import { prefs, BOARD_THEMES, FEEDBACK_STYLES, chooseFeedback } from './settings-store.js';
 import { Board } from './board.js';
 import { profiles, games, saveGame } from './games.js';
 import { cloud, cloudReason, copyToAccount, deleteCloudGame, deviceCopy, gameTitle } from './cloud.js';
@@ -64,20 +64,7 @@ function SettingsHome() {
     <div class="card list">
       <div class="row"><strong class="grow">Appearance</strong>
         <div class="segmented" style="width:220px">${[['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([id, label]) => html`<button aria-pressed=${value.theme === id} onClick=${() => set({ theme: id })}>${label}</button>`)}</div></div>
-      <div class="board-options">
-        <div class="board-preview"><${Board} fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" lastMove="e2e4" sound=${false} label="Board preview" /></div>
-        <div class="swatches" role="group" aria-label="Board colors">
-          ${BOARD_THEMES.map(t => html`<button class="swatch" aria-pressed=${value.board === t.id} aria-label=${t.id + ' board'} title=${t.id}
-            onClick=${() => set({ board: t.id, light: t.light, dark: t.dark })}><i style=${'background:' + t.light}></i><i style=${'background:' + t.dark}></i></button>`)}
-          <button class="swatch custom" aria-pressed=${value.board === 'Custom'} onClick=${() => set({ board: 'Custom' })}>Custom</button>
-        </div>
-        ${value.board === 'Custom' ? html`<div class="row" style="gap:16px;justify-content:center">
-          <label class="row small" style="gap:8px">Light squares <input type="color" value=${value.light} onInput=${e => set({ board: 'Custom', light: e.target.value })} /></label>
-          <label class="row small" style="gap:8px">Dark squares <input type="color" value=${value.dark} onInput=${e => set({ board: 'Custom', dark: e.target.value })} /></label>
-        </div>` : null}
-        <label class="stack" style="gap:2px"><strong class="small">Piece size</strong>
-          <input class="slider" type="range" min="0.6" max="1.15" step="0.01" value=${value.pieceScale ?? 1} onInput=${e => set({ pieceScale: +e.target.value })} aria-label="Piece size" /></label>
-      </div>
+      <${BoardStyleOptions} />
       ${[['sound', 'Sound'], ['coordinates', 'Coordinates'], ['legal', 'Show legal moves'], ['animation', 'Move animation']].map(([key, label]) => html`<label class="row"><strong class="grow">${label}</strong><${Toggle} on=${value[key]} onChange=${on => set({ [key]: on })} /></label>`)}
     </div>
 
@@ -220,4 +207,27 @@ function CopyGames() {
     <button class="btn primary wide section" disabled=${!selection.size || busy} onClick=${() => run(copyable.filter(g => selection.has(g.id)))}>
       ${busy ? html`<span class="spinner"></span> Copying…` : selection.size ? `Copy ${plural(selection.size, 'game')}` : 'Select games'}</button>
   </div>`;
+}
+
+/** The board's look and the move feedback choice, in Settings and in a game's menu. */
+export function BoardStyleOptions() {
+  const value = useStore(prefs);
+  const set = fields => prefs.set({ ...prefs.get(), ...fields });
+  return html`<div class="board-options">
+        <div class="board-preview"><${Board} fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" lastMove="e2e4" sound=${false} label="Board preview" /></div>
+        <div class="swatches" role="group" aria-label="Board colors">
+          ${BOARD_THEMES.map(t => html`<button class="swatch" aria-pressed=${value.board === t.id} aria-label=${t.id + ' board'} title=${t.id}
+            onClick=${() => set({ board: t.id, light: t.light, dark: t.dark })}><i style=${'background:' + t.light}></i><i style=${'background:' + t.dark}></i></button>`)}
+          <button class="swatch custom" aria-pressed=${value.board === 'Custom'} onClick=${() => set({ board: 'Custom' })}>Custom</button>
+        </div>
+        ${value.board === 'Custom' ? html`<div class="row" style="gap:16px;justify-content:center">
+          <label class="row small" style="gap:8px">Light squares <input type="color" value=${value.light} onInput=${e => set({ board: 'Custom', light: e.target.value })} /></label>
+          <label class="row small" style="gap:8px">Dark squares <input type="color" value=${value.dark} onInput=${e => set({ board: 'Custom', dark: e.target.value })} /></label>
+        </div>` : null}
+        <div class="stack" style="gap:6px"><strong class="small">Move feedback</strong>
+          <div class="segmented" role="group" aria-label="Move feedback">${FEEDBACK_STYLES.map(f => html`<button aria-pressed=${value.moveFeedback === f.id} onClick=${() => chooseFeedback(f.id, 'computer')}>${f.title}</button>`)}</div>
+          <span class="small muted">${FEEDBACK_STYLES.find(f => f.id === value.moveFeedback)?.explanation}</span></div>
+        <label class="stack" style="gap:2px"><strong class="small">Piece size</strong>
+          <input class="slider" type="range" min="0.6" max="1.15" step="0.01" value=${value.pieceScale ?? 1} onInput=${e => set({ pieceScale: +e.target.value })} aria-label="Piece size" /></label>
+      </div>`;
 }

@@ -198,9 +198,17 @@ function Arrows({ arrows, orientation }) {
   </svg>`;
 }
 
-function Badge({ square, grade, orientation }) {
+/** A grade on the square a move landed on. `words` shows it briefly as a label before it settles as an icon. */
+function Badge({ square, grade, orientation, words }) {
   const { x, y } = squareXY(square, orientation);
-  return html`<div class="badge" style=${`left:calc(${(x + 1) * 12.5}% - 3.4%);top:calc(${y * 12.5}% - 1.6%);background:${GRADE_COLORS[grade] ?? '#777'}`}
+  const background = `background:${GRADE_COLORS[grade] ?? '#777'}`;
+  if (words) {
+    const title = ['Brilliant', 'Best', 'Great', 'Good'].includes(grade) ? grade + ' move' : grade;
+    // The label grows away from the nearer edge so it stays on the board.
+    const place = x < 4 ? `left:calc(${x * 12.5}% + 1%)` : `right:calc(${(7 - x) * 12.5}% + 1%)`;
+    return html`<div class="badge words" style=${`${place};top:calc(${y * 12.5}% - 1.6%);${background}`} role="status">${GRADE_SYMBOLS[grade] ?? ''} ${title}</div>`;
+  }
+  return html`<div class="badge" style=${`left:calc(${(x + 1) * 12.5}% - 3.4%);top:calc(${y * 12.5}% - 1.6%);${background}`}
     aria-label=${grade}>${GRADE_SYMBOLS[grade] ?? ''}</div>`;
 }
 
