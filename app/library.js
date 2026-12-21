@@ -3,9 +3,9 @@ import { html, useState, useEffect, useMemo, useRef, useStore, useStores, plural
 import { Board, Thumb, GRADE_COLORS } from './board.js';
 import { replay, sanOf, sanLine, toPGN } from './chess.js';
 import { TitleBar, Coach, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
-import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGames, clearReviews, cleanupIDs, CLEANUP, HISTORY_RANGES, saveGame, syncProfiles, validName, siteOfLink, readPGN, readPGNFiles, addPGNGames } from './games.js';
+import { games, profiles, importing, checking, holdCheck, keepReview, importGames, gameByID, fullReview, deleteGames, clearReviews, cleanupIDs, CLEANUP, HISTORY_RANGES, saveGame, syncProfiles, validName, siteOfLink, readPGN, readPGNFiles, addPGNGames } from './games.js';
 import { MATE, chance, reviewGame, summarize, GRADE_ORDER } from './review.js';
-import { records, owner, readDevice, writeDevice } from './storage.js';
+import { owner, readDevice, writeDevice } from './storage.js';
 import { open as openAllowance, permits } from './progress.js';
 import { LimitPage } from './limits.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
@@ -612,15 +612,12 @@ function ReviewPage({ game, startPly, onClose }) {
         const who = owner.get();
         const result = await reviewGame(game, { priority: 2, signal: controller.signal, onFrame: frame => live && setFrames(list => [...list, frame]) });
         if (!live) return;
-        if (game.source !== 'account' && gameByID(game.id)) {
-          await records.put('reviews', result, who);
-          const { frames: _, ...summary } = result;
-          games.patch({ reviews: { ...games.get().reviews, [game.id]: summary } });
-        }
+        if (game.source !== 'account') await keepReview(result, who);
         setReview(result);
       } catch (e) { if (live && e.name !== 'AbortError') setError('The review stopped. Try again.'); }
     })();
-    return () => { live = false; controller.abort(); };
+    const release = holdCheck(game.id);
+    return () => { live = false; controller.abort(); release(); };
   }, [game.id]);
   useEffect(() => {
     const key = event => {

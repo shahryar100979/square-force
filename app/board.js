@@ -32,7 +32,7 @@ export const GRADE_COLORS = {
   Brilliant: '#19b5a5', Best: '#3b8062', Great: '#6c91b3', Good: '#78965c',
   Inaccuracy: '#d5a629', Mistake: '#ec8c3d', Miss: '#ed7160', Blunder: '#b55662',
 };
-const GRADE_SYMBOLS = { Brilliant: '!!', Best: '★', Great: '!', Good: '✓', Inaccuracy: '?!', Mistake: '?', Miss: '×', Blunder: '??' };
+export const GRADE_SYMBOLS = { Brilliant: '!!', Best: '★', Great: '!', Good: '✓', Inaccuracy: '?!', Mistake: '?', Miss: '×', Blunder: '??' };
 
 /**
  * The one board. It never changes size while in use; everything it shows is drawn inside its square.
