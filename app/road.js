@@ -17,7 +17,7 @@ const sideName = side => (side === 'w' ? 'White' : 'Black');
 
 /** The player's rating: the newest rated rapid or blitz game, else the newest rated game. */
 export function playerRating(list) {
-  const rated = list.filter(g => g.rated && g.source !== 'here' && (g.color === 'w' ? g.whiteElo : g.blackElo)).sort((a, b) => b.date.localeCompare(a.date));
+  const rated = list.filter(g => g.rated && g.source !== 'here' && (g.color === 'w' ? g.whiteElo : g.blackElo)).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const pick = rated.find(g => g.timeClass === 'rapid' || g.timeClass === 'blitz') ?? rated[0];
   return pick ? (pick.color === 'w' ? pick.whiteElo : pick.blackElo) : null;
 }
