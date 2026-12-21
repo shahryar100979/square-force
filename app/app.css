@@ -306,6 +306,7 @@ html[data-theme=dark] .road { background: linear-gradient(120deg, #26231f, #221f
 .fy-pips { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .fy-pips i { width: 16px; height: 16px; border-radius: 50%; background: var(--fy-green); color: #fff; display: grid; place-items: center; }
 .fy-pips svg { width: 11px; height: 11px; stroke-width: 3.2; }
+html[data-theme=dark] .fy-pips i { background: var(--fy-good-text); color: #101317; }
 .fy-coach-more { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
 .fy-coach-more svg { width: 20px; height: 20px; stroke-width: 2.2; transform: rotate(90deg); transition: transform .15s; }
 .fy-coach[aria-expanded=true] .fy-coach-more svg { transform: rotate(-90deg); }
