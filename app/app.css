@@ -439,3 +439,5 @@ input[type=color] { width: 44px; height: 32px; border: 1px solid var(--line); bo
 .week-row .day:not(.on) .dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line); }
 .week-row .day.on .dot { background: rgba(95, 176, 140, .15); color: var(--good); }
 .week-row .day.today .dot { border-color: #6c91b3; }
+.filter-row { gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.filter-row .pill { max-width: 100%; }
