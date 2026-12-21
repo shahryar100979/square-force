@@ -4,8 +4,8 @@
 import { html, useState, useEffect, useRef, useStore, useStores, useInterval, plural } from './lib.js';
 import { Board, Thumb } from './board.js';
 import { Chess, START, replay, applyUci, legalUci, outcome, outcomeReason, sanOf, sanLine } from './chess.js';
-import { Toggle } from './settings.js';
-import { TitleBar, Coach, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
+import { Toggle, BoardStyleOptions } from './settings.js';
+import { TitleBar, Coach, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
 import { persisted } from './storage.js';
 import { search, newGame as engineNewGame } from './engine.js';
 import { saveGame, games } from './games.js';
@@ -14,7 +14,8 @@ import { proOffer } from './pro.js';
 import { practiceItems, ownPractice } from './foryou.js';
 import { mistakeWords } from './insights.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
-import { playSound } from './settings-store.js';
+import { playSound, prefs, feedbackStyle, chooseFeedback, FEEDBACK_STYLES } from './settings-store.js';
+import { quality } from './review.js';
 
 export const LEVELS = [
   { id: 'first', title: 'New', strength: 0 }, { id: 'beginner', title: 'Beginner', strength: 1000 },
@@ -160,6 +161,20 @@ function timeLeft(clock, side, turn, now = Date.now()) {
   return clock[side] - (clock.since && turn === side ? now - clock.since : 0);
 }
 
+const PIECE_NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+/** A move in plain words, for players who do not read notation yet (the apps' `GameHint.spoken`). */
+function spokenMove(fen, uci) {
+  const position = new Chess(fen);
+  const from = uci.slice(0, 2), to = uci.slice(2, 4), piece = position.get(from);
+  if (!piece) return null;
+  if (piece.type === 'k' && from[0] === 'e' && (to[0] === 'g' || to[0] === 'c') && from[1] === to[1]) return 'castling';
+  const takes = !!position.get(to) || (piece.type === 'p' && from[0] !== to[0]);
+  return PIECE_NAMES[piece.type] + (takes ? ' takes ' : ' to ') + to + (uci.length === 5 ? ', a new ' + PIECE_NAMES[uci[4]] : '');
+}
+// How long a fresh grade stays in words before the computer replies (the apps' SearchBudget).
+const FEEDBACK_SECONDS = { words: 1.2, icon: 0.6, better: 2.4 };
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 export function ComputerGame() {
   useStore(current);
   const { game } = current.get();
@@ -170,15 +185,30 @@ export function ComputerGame() {
   const [view, setView] = useState(null); // a ply being looked at, or null for the live position
   const [ended, setEnded] = useState(null);
   const [drawNotice, setDrawNotice] = useState(null);
+  const [grading, setGrading] = useState(null); // the ply whose grade is on its way or still in words
+  const [announced, setAnnounced] = useState(null); // the ply whose grade shows in words
   const [, tick] = useState(0);
+  useStore(prefs);
   const abort = useRef(null);
+  const searches = useRef(null);
   const mode = modeOf(game), root = rootOf(game);
   const position = game ? replay(root, game.moves) : null;
   const result = position ? outcome(position) : null;
   const turn = position?.turn();
   const computerTurn = mode === 'computer' && turn !== game?.color;
+  const feedback = feedbackStyle(mode);
+  /** One search of a position serves its analysis, its hint and the grade of the move played from it. */
+  function positionSearch(moves) {
+    const g = current.get().game, key = g.id + '|' + moves.join(' ');
+    if (searches.current?.key !== key) {
+      const promise = search({ fen: rootOf(g), moves, movetime: 800, multipv: 2 }, { priority: 1 });
+      promise.catch(() => {});
+      searches.current = { key, promise };
+    }
+    return searches.current.promise;
+  }
   useEffect(() => {
-    if (!game || result || ended || !computerTurn) return;
+    if (!game || result || ended || !computerTurn || grading != null) return;
     const controller = new AbortController();
     abort.current = controller;
     setThinking(true);
@@ -187,17 +217,17 @@ export function ComputerGame() {
       play(move);
     }).catch(() => {}).finally(() => !controller.signal.aborted && setThinking(false));
     return () => controller.abort();
-  }, [game?.id, game?.moves.length, ended]);
+  }, [game?.id, game?.moves.length, ended, grading]);
   useEffect(() => { if (result && game && !ended) finish(result, outcomeReason(position)); }, [result]);
-  // Solo practice shows the engine's view of the live position.
+  // Solo practice shows the engine's view of the live position. With feedback on, the player's
+  // position is searched while they think, so their move is graded at once.
   useEffect(() => {
-    if (!game || mode !== 'solo' || result || ended) return;
-    const controller = new AbortController();
+    if (!game || result || ended || computerTurn || (mode !== 'solo' && feedback === 'off')) return;
+    let live = true;
     setAnalysis(null);
-    search({ fen: root, moves: game.moves, movetime: 900 }, { priority: 1, signal: controller.signal })
-      .then(found => !controller.signal.aborted && setAnalysis(found)).catch(() => {});
-    return () => controller.abort();
-  }, [game?.id, game?.moves.length, mode]);
+    positionSearch(game.moves).then(found => live && setAnalysis(found)).catch(() => {});
+    return () => { live = false; };
+  }, [game?.id, game?.moves.length, mode, feedback]);
   // The clocks: the side to move loses on time.
   useInterval(() => {
     const g = current.get().game;
@@ -248,8 +278,43 @@ export function ComputerGame() {
   async function move(uci) {
     if (thinking || result || view != null || computerTurn) return;
     setHint(null);
+    const before = game.moves, style = feedback;
     play(uci);
+    if (style !== 'off') grade(before, uci, style);
   }
+  /** Grades the move the way a review would, then holds the computer's reply while the grade is in words. */
+  async function grade(before, uci, style) {
+    const ply = before.length + 1, key = [...before, uci].join(' ');
+    const stillHere = () => { const g = current.get().game; return g && g.moves.slice(0, ply).join(' ') === key; };
+    setGrading(ply);
+    try {
+      const found = await positionSearch(before);
+      const fen = replay(root, before).fen(), turnBefore = replay(root, before).turn();
+      const first = { turn: turnBefore, best: found.lines[0]?.score, lines: found.lines };
+      let second = null;
+      if (first.best != null && !found.lines.some(l => l.move === uci)) {
+        const after = replay(root, [...before, uci]);
+        if (!after.moves().length) second = { result: after.isCheckmate() ? (turnBefore === 'w' ? '1-0' : '0-1') : '1/2-1/2' };
+        else second = { best: (await search({ fen: root, moves: [...before, uci], movetime: 500 }, { priority: 2 })).lines[0]?.score };
+      }
+      const graded = first.best == null ? null : quality([first, second], [uci], 1);
+      if (!graded || !stillHere()) return;
+      const better = !['Brilliant', 'Best', 'Great'].includes(graded.label) && graded.best && graded.best !== uci ? graded.best : null;
+      const g = current.get().game;
+      update({ grades: { ...(g.grades ?? {}), [ply]: { label: graded.label, better, words: better ? spokenMove(fen, better) : null } } });
+      if (!shown(graded.label, g)) return;
+      let seconds = FEEDBACK_SECONDS[style];
+      // The computer's own clock pays for this pause, so it never gambles its last seconds on it.
+      if (better && graded.label !== 'Good' && (!g.clock || timeLeft(g.clock, turnBefore === 'w' ? 'b' : 'w', turnBefore === 'w' ? 'b' : 'w') > 30000)) seconds = Math.max(seconds, FEEDBACK_SECONDS.better);
+      if (style === 'words') setAnnounced(ply);
+      await sleep(seconds * 1000);
+    } catch { /* an engine error leaves the move ungraded */ } finally {
+      setGrading(p => (p === ply ? null : p));
+      setAnnounced(p => (p === ply ? null : p));
+    }
+  }
+  /** At the first level the computer only speaks up about moves that lose a lot. */
+  function shown(label, g = game) { return !(modeOf(g) === 'computer' && g.strength < 1000) || label === 'Mistake' || label === 'Blunder'; }
   function takeback() {
     abort.current?.abort();
     setThinking(false);
@@ -260,7 +325,7 @@ export function ComputerGame() {
     setHint(null);
   }
   async function showHint() {
-    const found = await search({ fen: root, moves: game.moves, movetime: 800 }, { priority: 2 });
+    const found = await positionSearch(game.moves);
     if (found.best) { setHint(found.best); update({ hints: (game.hints ?? 0) + 1 }); }
   }
   function resign() {
@@ -279,7 +344,7 @@ export function ComputerGame() {
     const ply = game.moves.length;
     const draws = { ...game.draws, [offering]: { count: (game.draws?.[offering]?.count ?? 0) + 1, ply }, pending: offering };
     update({ draws });
-    if (mode !== 'computer') { setDrawNotice(`${offering === 'w' ? 'White' : 'Black'} offers a draw. ${offering === 'w' ? 'Black' : 'White'} can accept after this move.`); return; }
+    if (mode !== 'computer') return; // the status line says the offer goes with this move
     let accepts = false;
     if (ply >= 40) {
       try {
@@ -307,7 +372,8 @@ export function ComputerGame() {
       board=${html`<${Board} fen=${replay(ended.record.root, ended.record.moves).fen()} orientation=${orientation} lastMove=${ended.record.moves.at(-1)} sound=${false} />`}
       side=${html`<${Coach} title=${title} text=${r === '*' ? null : ended.reason} tone=${ended.mode === 'computer' && ended.word === 'win' ? 'good' : null} />
         <div class="board-actions">
-          ${ended.record.moves.length >= 2 ? html`<a class="btn primary" href=${'#/library/game/' + encodeURIComponent(ended.record.id)}>Review</a>` : null}
+          ${ended.record.moves.length >= 2 ? html`<a class="btn primary" href=${'#/library/game/' + encodeURIComponent(ended.record.id)}>Review</a>
+            <button class="btn" aria-label="Game details and collection" onClick=${async () => { const { EditGame } = await import('./library.js'); const saved = games.get().list.find(g => g.id === ended.record.id) ?? ended.record; openDialog(() => html`<${EditGame} game=${saved} />`); }}>Details</button>` : null}
           <button class="btn" onClick=${() => openDialog(() => html`<${NewGame} />`)}>New game</button>
         </div>`} />`;
   }
@@ -323,30 +389,60 @@ export function ComputerGame() {
     const left = timeLeft(game.clock, side, turn);
     return html`<span class=${'clock' + (turn === side && game.clock.since ? ' running' : '') + (left < 20000 ? ' low' : '')}>${clockText(left)}</span>`;
   };
-  const line = side => html`<div class="player-line spread row"><span>${label(side)}${thinking && mode === 'computer' && side !== game.color ? html` <span class="spinner" style="display:inline-block;vertical-align:middle;margin-left:6px"></span>` : null}</span>${clockFor(side)}</div>`;
+  const line = side => html`<div class="player-line spread row"><span>${label(side)}</span>${clockFor(side)}</div>`;
   const best = analysis?.lines?.[0];
   const score = best ? (Math.abs(best.score) >= 999000 ? `${best.score > 0 ? '' : '−'}M${Math.ceil((1000000 - Math.abs(best.score)) / 2)}` : `${best.score >= 0 ? '+' : ''}${(best.score / 100).toFixed(2)}`) : null;
   const canUndo = game.moves.length && view == null && (mode !== 'two' || game.allowUndo);
   const canHint = mode !== 'two' && !thinking && !computerTurn && view == null && !result;
-  return html`<${BoardFrame} title=${MODES.find(m => m.id === mode)?.title ?? 'Play'} backTo="/play" right=${html`<button class="btn small quiet" onClick=${() => setFlipped(!flipped)} aria-label="Flip board"><span style="width:20px;height:20px;display:inline-block">${icons.flip}</span></button>`}
+  // The grade feedback talks about: against the computer it stays with the player's own move while the reply is on the board.
+  const feedbackPly = mode === 'computer' && game.moves.length && replay(root, game.moves.slice(0, -1)).turn() !== game.color ? game.moves.length - 1 : game.moves.length;
+  const visible = feedback === 'off' ? {} : Object.fromEntries(Object.entries(game.grades ?? {}).filter(([, g]) => shown(g.label)));
+  const shownPly = view ?? feedbackPly;
+  const shownGrade = visible[shownPly];
+  const badge = shownGrade && shownPly > 0 && (view ?? game.moves.length) >= shownPly
+    ? { square: game.moves[shownPly - 1].slice(2, 4), grade: shownGrade.label, words: announced === shownPly && view == null } : null;
+  const betterWords = shownGrade?.words ? (shownGrade.label === 'Good' ? 'Even better: ' : 'Better was ') + shownGrade.words : null;
+  const shownAt = view ?? game.moves.length;
+  const arrows = hint && view == null ? [{ from: hint.slice(0, 2), to: hint.slice(2, 4), color: 'hint' }]
+    : shownGrade?.better && shownAt === shownPly ? [{ from: shownGrade.better.slice(0, 2), to: shownGrade.better.slice(2, 4), color: 'best' }] : [];
+  // One line for the hint, the draw offer or the grade, whichever matters now.
+  const turnText = mode === 'computer' ? (computerTurn ? 'Computer is thinking…' : 'Your move') : turn === 'w' ? 'White to move' : 'Black to move';
+  const status = view != null ? (betterWords ? { title: null, detail: betterWords } : null)
+    : hint ? { title: turnText, detail: `Try ${sanOf(fen, hint)}` }
+    : game.draws?.pending && mode === 'two' ? { title: turnText, detail: `${game.draws.pending === 'w' ? 'White' : 'Black'} offers a draw${game.draws.pending === turn ? ' with this move' : ''}` }
+    : drawNotice ? { title: turnText, detail: drawNotice }
+    : { title: turnText, detail: betterWords, look: betterWords && shownAt !== shownPly };
+  const nextFeedback = { words: 'icon', icon: 'off', off: 'words' }[feedback];
+  const feedbackInfo = FEEDBACK_STYLES.find(f => f.id === feedback);
+  const drawCaption = drawBlocked ?? '3 offers per player · 10 moves apart';
+  const endMenu = mode !== 'solo' ? html`<${Menu} label="Resign or draw" icon=${icons.flag} items=${[
+    { label: 'Offer draw', caption: drawCaption, icon: icons.draw, disabled: !game.moves.length || !!drawBlocked || computerTurn || view != null || !!game.draws?.pending, onSelect: offerDraw },
+    { label: 'Resign', icon: icons.flag, danger: true, disabled: !game.moves.length, onSelect: resign },
+  ]} />` : null;
+  const gameMenu = html`<${Menu} label="Game menu" icon=${icons.more} items=${[
+    { label: 'Flip board', icon: icons.flip, onSelect: () => setFlipped(!flipped) },
+    { label: 'Board & pieces', icon: icons.palette, onSelect: () => openDialog(() => html`<div class="stack"><h2>Board & pieces</h2><${BoardStyleOptions} /><button class="btn primary wide" onClick=${closeDialog}>Done</button></div>`) },
+    mode === 'solo' ? 'divider' : null,
+    mode === 'solo' ? { label: 'End practice', icon: icons.flag, danger: true, onSelect: () => { if (confirm('End this practice game?')) finish('*', 'Ended'); } } : null,
+  ]} />`;
+  return html`<${BoardFrame} title=${MODES.find(m => m.id === mode)?.title ?? 'Play'} backTo="/play" right=${{ wide: true, content: html`${endMenu}${gameMenu}` }}
     board=${html`${line(top)}
       <${Board} fen=${fen} orientation=${orientation} movable=${view == null && !thinking && !computerTurn ? (mode === 'computer' ? game.color : 'both') : null} onMove=${move} lastMove=${shownMoves.at(-1)}
-        arrows=${hint && view == null ? [{ from: hint.slice(0, 2), to: hint.slice(2, 4), color: 'hint' }] : []} label="Game board" />
+        arrows=${arrows} badge=${badge} label="Game board" />
       ${line(bottom)}`}
     side=${html`${mode === 'solo' && view == null ? html`<div class="card pad small">${best
         ? html`<strong>${score}</strong> <span class="muted">${sanLine(fen, (best.pv ?? [best.move]).slice(0, 6)).join(' ')}</span>`
         : html`<span class="muted">Analyzing…</span>`}</div>` : null}
-      <${MoveStrip} root=${root} moves=${game.moves} ply=${view ?? game.moves.length} onSelect=${p => setView(p >= game.moves.length ? null : p)} />
+      ${status ? html`<div class="game-status" aria-live="polite">${status.title ? html`<strong>${status.title}</strong>` : null}
+        ${status.detail ? (status.look ? html`<button class="link small" onClick=${() => setView(shownPly)}>${status.detail}</button>` : html`<span class="small muted">${status.detail}</span>`) : null}</div>` : null}
+      <${MoveStrip} root=${root} moves=${game.moves} ply=${view ?? game.moves.length} grades=${visible} onSelect=${p => setView(p >= game.moves.length ? null : p)} />
       ${view != null ? html`<button class="btn wide" onClick=${() => setView(null)}>Back to the game</button>` : null}
-      <div class="board-actions">
-        ${mode !== 'two' || game.allowUndo ? html`<button class="btn" onClick=${takeback} disabled=${!canUndo}><span style="width:20px;height:20px">${icons.undo}</span>Undo</button>` : null}
-        ${mode !== 'two' ? html`<button class="btn" onClick=${showHint} disabled=${!canHint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>` : null}
-        ${mode !== 'solo' && game.draws?.pending && mode === 'two' && game.draws.pending !== turn
-          ? html`<button class="btn" onClick=${() => answerDraw(true)}>Accept draw</button><button class="btn" onClick=${() => answerDraw(false)}>Decline</button>`
-          : mode !== 'solo' ? html`<button class="btn" onClick=${offerDraw} disabled=${!game.moves.length || !!drawBlocked || computerTurn} title=${drawBlocked ?? ''}>Offer draw</button>` : null}
-        ${mode !== 'solo' ? html`<button class="btn" onClick=${resign} disabled=${!game.moves.length}>Resign</button>`
-          : html`<button class="btn" onClick=${() => { if (confirm('End this practice game?')) finish('*', 'Ended'); }}>End</button>`}
-      </div>
-      ${hint ? html`<p class="small muted" style="text-align:center">Try ${sanOf(fen, hint)}.</p>` : null}
-      ${drawNotice ? html`<p class="small muted" style="text-align:center">${drawNotice}</p>` : null}`} />`;
+      ${mode === 'two' && game.draws?.pending && game.draws.pending !== turn && view == null
+        ? html`<div class="board-actions"><button class="btn" onClick=${() => answerDraw(false)}>Decline</button><button class="btn primary" onClick=${() => answerDraw(true)}>Accept draw</button></div>`
+        : html`<div class="board-actions">
+        <button class="btn tile" onClick=${() => chooseFeedback(nextFeedback, mode)} aria-label="Move feedback" aria-pressed=${feedback !== 'off'}
+          title=${feedbackInfo.explanation + '. Tap for ' + nextFeedback + '.'}><span class=${'tile-icon feedback ' + feedback}>${icons['feedback' + feedbackInfo.title]}</span><span>Feedback<small>${feedbackInfo.title}</small></span></button>
+        ${mode !== 'two' ? html`<button class="btn tile" onClick=${showHint} disabled=${!canHint}><span class="tile-icon">${icons.bulb}</span><span>Hint</span></button>` : null}
+        ${mode !== 'two' || game.allowUndo ? html`<button class="btn tile" onClick=${takeback} disabled=${!canUndo}><span class="tile-icon">${icons.undo}</span><span>Undo</span></button>` : null}
+      </div>`}`} />`;
 }
