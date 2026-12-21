@@ -13,7 +13,7 @@ export const profiles = persisted('profiles', { chesscom: '', lichess: '', lastS
 export const importing = store(null); // { site, name, status, count, error }
 export const checking = store({ active: false, done: 0, total: 0, current: null, paused: false });
 
-const MAX_GAMES = 1000;
+const MAX_GAMES = 10000;
 
 async function load() {
   const who = owner.get();
@@ -233,9 +233,16 @@ export async function addPGNGames(chosen) {
   return fresh.length;
 }
 
+/** A username, or a profile link from either site, as the apps accept it. */
 export function validName(site, text) {
-  const value = text.trim().replace(/^@/, '');
+  const link = text.trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:chess\.com|lichess\.org)\/(?:member\/|@\/|players\/)?([A-Za-z0-9_-]{2,50})\/?(?:[?#].*)?$/i);
+  const value = link ? link[1] : text.trim().replace(/^@/, '');
   return /^[A-Za-z0-9_-]{2,50}$/.test(value) ? value : null;
+}
+/** The site a pasted profile link names, if any. */
+export function siteOfLink(text) {
+  const host = text.trim().match(/^(?:https?:\/\/)?(?:www\.)?(chess\.com|lichess\.org)\//i)?.[1]?.toLowerCase();
+  return host === 'chess.com' ? 'chesscom' : host === 'lichess.org' ? 'lichess' : null;
 }
 
 const SITE_NAMES = { chesscom: 'Chess.com', lichess: 'Lichess' };
@@ -249,13 +256,21 @@ async function fetchChecked(url, accept) {
   return response;
 }
 
-/** Downloads the player's latest finished games and adds the new ones. */
-export async function importGames(site, rawName) {
+/** History range, as on iPhone: how far back a profile import reaches. */
+export const HISTORY_RANGES = [['all', 'All games'], ['year', 'Past year'], ['twoYears', 'Past 2 years'], ['hundred', 'Latest 100 games'], ['thousand', 'Latest 1,000 games']];
+function rangeOf(scope) {
+  const since = scope === 'year' || scope === 'twoYears' ? (() => { const d = new Date(); d.setFullYear(d.getFullYear() - (scope === 'year' ? 1 : 2)); return d.getTime(); })() : null;
+  return { since, limit: scope === 'hundred' ? 100 : scope === 'thousand' ? 1000 : MAX_GAMES };
+}
+
+/** Downloads the player's finished games in the chosen range and adds the new ones. A sync stops at games it already has. */
+export async function importGames(site, rawName, { scope = 'all', sync = false } = {}) {
   const name = validName(site, rawName);
   const label = SITE_NAMES[site];
   if (!name) { importing.set({ site, name: rawName, error: `Enter a valid ${label} username.` }); return false; }
   if (importing.get()?.status === 'running') return false;
   importing.set({ site, name, status: 'running', count: 0 });
+  const { since, limit } = rangeOf(scope);
   const known = new Set(games.get().list.map(g => g.id));
   const added = [];
   const accept = async pgns => {
@@ -280,14 +295,18 @@ export async function importGames(site, rawName) {
       const archives = (await (await fetchChecked(base + 'archives')).json()).archives ?? [];
       let total = 0;
       for (const month of [...archives].sort().reverse()) {
+        const [, year, number] = month.match(/(\d{4})\/(\d{2})$/) ?? [];
+        if (since && year && new Date(+year, +number, 1).getTime() < since) break;
         const list = (await (await fetchChecked(month)).json()).games ?? [];
-        const pgns = list.filter(g => g.rules === 'chess' && g.pgn).sort((a, b) => b.end_time - a.end_time).map(g => g.pgn);
-        await accept(pgns.slice(0, MAX_GAMES - total));
+        const pgns = list.filter(g => g.rules === 'chess' && g.pgn && (!since || g.end_time * 1000 >= since)).sort((a, b) => b.end_time - a.end_time).map(g => g.pgn);
+        const before = added.length;
+        await accept(pgns.slice(0, limit - total));
         total += pgns.length;
-        if (total >= MAX_GAMES) break;
+        if (total >= limit || (sync && pgns.length && added.length === before)) break;
       }
     } else {
-      const url = `https://lichess.org/api/games/user/${encodeURIComponent(name)}?max=${MAX_GAMES}&moves=true&tags=true&clocks=true&opening=true&finished=true&perfType=ultraBullet,bullet,blitz,rapid,classical,correspondence`;
+      const from = sync && profiles.get().lastSync ? profiles.get().lastSync - 864e5 : since;
+      const url = `https://lichess.org/api/games/user/${encodeURIComponent(name)}?max=${limit}${from ? `&since=${from}` : ''}&moves=true&tags=true&clocks=true&opening=true&finished=true&perfType=ultraBullet,bullet,blitz,rapid,classical,correspondence`;
       const response = await fetchChecked(url, 'application/x-chess-pgn');
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -317,7 +336,7 @@ export async function syncProfiles({ force = false } = {}) {
   if (!force && !prefs.get().autoImport) return;
   const value = profiles.get();
   if (Date.now() - (value.lastSync ?? 0) < 15 * 60 * 1000) return;
-  for (const site of ['chesscom', 'lichess']) if (value[site]) await importGames(site, value[site]);
+  for (const site of ['chesscom', 'lichess']) if (value[site]) await importGames(site, value[site], { sync: true });
 }
 
 // Background check: one position at a time at the lowest priority, newest game first.

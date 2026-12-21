@@ -3,7 +3,7 @@ import { html, useState, useEffect, useMemo, useRef, useStore, useStores, plural
 import { Board, Thumb, GRADE_COLORS } from './board.js';
 import { replay, sanOf, sanLine, toPGN } from './chess.js';
 import { TitleBar, Coach, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
-import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGames, clearReviews, cleanupIDs, CLEANUP, saveGame, syncProfiles, validName, readPGN, readPGNFiles, addPGNGames } from './games.js';
+import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGames, clearReviews, cleanupIDs, CLEANUP, HISTORY_RANGES, saveGame, syncProfiles, validName, siteOfLink, readPGN, readPGNFiles, addPGNGames } from './games.js';
 import { MATE, chance, reviewGame, summarize, GRADE_ORDER } from './review.js';
 import { records, owner, readDevice, writeDevice } from './storage.js';
 import { open as openAllowance, permits } from './progress.js';
@@ -298,11 +298,12 @@ export function AddGames({ first = false }) {
   const [site, setSite] = useState(saved.lichess && !saved.chesscom ? 'lichess' : 'chesscom');
   const [name, setName] = useState(saved[site] ?? '');
   const [pgn, setPGN] = useState(null);
+  const [scope, setScope] = useState('all');
   const running = job?.status === 'running';
   async function submit(event) {
     event.preventDefault();
     if (!validName(site, name)) { importing.set({ site, name, error: `Enter a valid ${site === 'chesscom' ? 'Chess.com' : 'Lichess'} username.`, status: 'failed' }); return; }
-    const ok = await importGames(site, name);
+    const ok = await importGames(site, name, { scope });
     if (ok) { const added = importing.get().count; showToast(added ? `${plural(added, 'game')} added` : 'No new games'); if (!first) go('/library'); }
   }
   if (pgn != null) return html`<${PGNPreview} text=${pgn} first=${first} onClose=${() => setPGN(null)} />`;
@@ -312,7 +313,9 @@ export function AddGames({ first = false }) {
       <button type="button" aria-pressed=${site === 'chesscom'} onClick=${() => { setSite('chesscom'); setName(saved.chesscom ?? ''); }}>Chess.com</button>
       <button type="button" aria-pressed=${site === 'lichess'} onClick=${() => { setSite('lichess'); setName(saved.lichess ?? ''); }}>Lichess</button>
     </div>
-    <input class="field" placeholder="Username" autocomplete="off" autocapitalize="off" spellcheck="false" value=${name} onInput=${e => setName(e.target.value)} aria-label="Username" />
+    <input class="field" placeholder="Username" autocomplete="off" autocapitalize="off" spellcheck="false" value=${name} onInput=${e => { const linked = siteOfLink(e.target.value); if (linked) setSite(linked); setName(e.target.value); }} aria-label="Username" />
+    <select class="pill history-range" value=${scope} onChange=${e => setScope(e.target.value)} aria-label="History range">
+      ${HISTORY_RANGES.map(([id, label]) => html`<option value=${id}>${label}</option>`)}</select>
     <button class="btn primary wide" disabled=${running || !name.trim()}>${running ? html`<span class="spinner"></span> Adding games… ${job.count || ''}` : 'Add games'}</button>
     ${job?.status === 'failed' && job.site === site ? html`<p class="small error">${job.error}</p>` : null}
     <p class="tiny muted">We send the username to ${site === 'chesscom' ? 'Chess.com' : 'Lichess'} to download public games. No password is needed.</p>
