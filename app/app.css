@@ -420,3 +420,10 @@ input[type=color] { width: 44px; height: 32px; border: 1px solid var(--line); bo
 .lesson-card .confirm { position: absolute; inset: 0; z-index: 10; background: var(--card); border-radius: inherit; padding: 12px; display: grid; gap: 6px; align-content: center; box-shadow: 0 0 0 1px var(--line); }
 .section-tight { margin-top: 10px; }
 .lesson-card .confirm .btn { padding: 0 10px; font-size: 14px; flex: 1; }
+.rush-result { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.rush-ending { font-size: 20px; }
+.record-pill { background: rgba(213, 166, 41, .16); color: #9a7413; font-weight: 650; border-radius: 999px; padding: 6px 14px; }
+.rush-result .stat-grid { width: 100%; }
+.rush-cards { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.rush-card { flex: none; width: 150px; padding: 8px; display: grid; gap: 4px; text-align: left; border: 0; cursor: pointer; color: inherit; }
+.rush-card .thumb { border-radius: 8px; }
