@@ -1,13 +1,20 @@
 // Settings: the shared account, Pro, chess sites, the board, and the policy pages.
-import { html, useState, useStore, useStores, cx } from './lib.js';
+import { html, useState, useStore, useStores, cx, plural } from './lib.js';
 import { TitleBar, icons, chevron, showToast, openDialog, closeDialog } from './ui.js';
 import { account, pro, signIn, signOut, displayName, providers, lichessName, deleteAccount, adoptGuest } from './account.js';
 import { prefs } from './settings-store.js';
-import { profiles, games } from './games.js';
+import { profiles, games, saveGame } from './games.js';
+import { cloud, cloudReason, copyToAccount, deleteCloudGame, deviceCopy, gameTitle } from './cloud.js';
 import { sync, syncNow } from './sync.js';
 
-export function SettingsPage() {
-  useStores(account, pro, prefs, profiles, sync);
+export function SettingsPage({ page }) {
+  if (page === 'cloud') return html`<${CloudGames} />`;
+  if (page === 'copy') return html`<${CopyGames} />`;
+  return html`<${SettingsHome} />`;
+}
+
+function SettingsHome() {
+  useStores(account, pro, prefs, profiles, sync, cloud, games);
   const { user, error, ready } = account.get();
   const state = pro.get();
   const value = prefs.get();
@@ -45,6 +52,12 @@ export function SettingsPage() {
       ${[['chesscom', 'Chess.com'], ['lichess', 'Lichess']].map(([site, label]) => html`<a href="#/library/import" class="row"><div class="grow"><strong>${label}</strong><div class="small muted">${sites[site] || 'Not added'}</div></div>${chevron}</a>`)}
       <label class="row"><div class="grow"><strong>Check for new games</strong><div class="small muted">When you open Square Force</div></div><${Toggle} on=${value.autoImport} onChange=${on => set({ autoImport: on })} /></label>
     </div>
+
+    ${user ? html`<div class="section-head section"><h2>Game storage</h2></div>
+    <div class="card list">
+      <a href="#/settings/cloud" class="row"><strong class="grow">Cloud games</strong><span class="small muted">${cloudCount(cloud.get())}</span>${chevron}</a>
+      <a href="#/settings/copy" class="row"><strong class="grow">Copy from this browser</strong><span class="small muted">${games.get().loaded ? plural(games.get().list.filter(g => !cloudReason(g)).length, 'game') : 'Loading…'}</span>${chevron}</a>
+    </div>` : null}
 
     <div class="section-head section"><h2>Board</h2></div>
     <div class="card list">
@@ -105,5 +118,91 @@ function DeleteAccount() {
     ${problem ? html`<p class="small error">${problem}</p>` : null}
     <button class="btn wide" style="background:var(--danger);color:#fff" onClick=${confirmDelete} disabled=${busy}>${busy ? 'Deleting…' : 'Delete account'}</button>
     <button class="btn wide" onClick=${closeDialog}>Cancel</button>
+  </div>`;
+}
+
+function cloudCount(state) {
+  if (state.state === 'failed') return 'Unavailable';
+  if (state.state !== 'loaded') return 'Loading…';
+  return plural(state.games.length, 'game');
+}
+
+/** Games saved to the account from any device: save one in this browser, or delete the cloud copy. */
+function CloudGames() {
+  useStores(account, cloud);
+  const user = account.get().user;
+  const state = cloud.get();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  async function run(work) {
+    setBusy(true); setError('');
+    try { await work(); } catch (e) { setError(e.message); }
+    setBusy(false);
+  }
+  const save = game => run(async () => { await saveGame(deviceCopy(game)); showToast('Saved in your Library'); });
+  const remove = game => openDialog(() => html`<div class="stack">
+    <h2>Delete this cloud copy?</h2>
+    <p class="small muted">Copies saved on your devices are kept.</p>
+    <div class="row" style="gap:8px"><button class="btn grow" onClick=${closeDialog}>Cancel</button>
+      <button class="btn primary grow danger" onClick=${() => { closeDialog(); run(() => deleteCloudGame(game)); }}>Delete cloud copy</button></div>
+  </div>`);
+  return html`<div class="page">
+    <${TitleBar} title="Cloud games" backTo="/settings" />
+    ${!user ? html`<p class="empty">Sign in to view cloud games.</p>`
+      : state.state === 'loading' || state.state === 'idle' ? html`<div class="spinner" style="margin:40px auto"></div>`
+      : state.state === 'failed' ? html`<p class="empty">${state.error}</p>`
+      : !state.games.length ? html`<p class="empty">No cloud copies yet</p>`
+      : html`<div class="card list">${state.games.map(game => html`<div class="row cloud-row">
+          <div class="grow" style="min-width:0"><strong class="ellipsis">${game.title}</strong>
+            <div class="small muted">${[plural(game.moves.length, 'move'), game.result, game.termination].filter(Boolean).join(' · ')}</div></div>
+          <button class="btn small" disabled=${busy} onClick=${() => save(game)}>Save here</button>
+          <button class="btn small quiet" disabled=${busy} aria-label=${`Delete cloud copy of ${game.title}`} onClick=${() => remove(game)}>Delete</button>
+        </div>`)}</div>`}
+    ${error ? html`<p class="small error" style="margin-top:12px">${error}</p>` : null}
+  </div>`;
+}
+
+/** Games played in this browser, copied to the account so the apps see them. The originals stay here. */
+function CopyGames() {
+  useStores(account, cloud, games);
+  const user = account.get().user;
+  const { list, loaded } = games.get();
+  const [selection, setSelection] = useState(() => new Set());
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const played = list.filter(g => g.source === 'here');
+  const copyable = played.filter(g => !cloudReason(g));
+  const imported = list.length - played.length;
+  async function run(chosen) {
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const copied = await copyToAccount(chosen);
+      setNotice(copied === chosen.length ? (copied === 1 ? 'Cloud copy saved. Original stays here.' : `${plural(copied, 'cloud copy', 'cloud copies')} saved. Originals stay here.`) : `Copied ${copied} of ${chosen.length}`);
+      setSelection(new Set());
+    } catch (e) { setError(e.message); }
+    setBusy(false);
+  }
+  const toggle = id => { const next = new Set(selection); next.has(id) ? next.delete(id) : next.add(id); setSelection(next); };
+  if (!user) return html`<div class="page"><${TitleBar} title="Copy from this browser" backTo="/settings" /><p class="empty">Sign in to copy games.</p></div>`;
+  return html`<div class="page">
+    <${TitleBar} title="Copy from this browser" backTo="/settings" right=${html`<button class="btn small quiet" disabled=${!loaded || busy || !copyable.length} onClick=${() => run(copyable)}>Copy all</button>`} />
+    ${notice ? html`<div class="card pad small" style="margin-bottom:12px">${notice}</div>` : null}
+    ${error ? html`<p class="small error">${error}</p>` : null}
+    <div class="section-head"><h2>Games in this browser</h2></div>
+    ${!loaded ? html`<div class="spinner" style="margin:40px auto"></div>` : html`<div class="card list">
+      ${played.map(game => {
+        const reason = cloudReason(game), on = selection.has(game.id);
+        return html`<button class="row copy-row" disabled=${!!reason || busy} aria-pressed=${on} onClick=${() => toggle(game.id)}>
+          <div class="grow" style="min-width:0;text-align:left"><strong class="ellipsis">${gameTitle(game)}</strong>
+            <div class="small muted">${reason ? 'Result can’t be kept in a cloud copy yet · Stays here' : `${plural(game.moves.length, 'move')} · ${game.result ?? '*'}`}</div></div>
+          ${reason ? null : html`<span class=${cx('check', on && 'on')} aria-hidden="true">${on ? '✓' : ''}</span>`}
+        </button>`;
+      })}
+      ${!played.length ? html`<p class="row small muted">No games played in this browser yet.</p>` : null}
+    </div>
+    ${imported ? html`<p class="small muted" style="margin:10px 4px">${plural(imported, 'imported game')} ${imported === 1 ? 'stays' : 'stay'} in this browser with ${imported === 1 ? 'its' : 'their'} complete source details.</p>` : null}`}
+    <button class="btn primary wide section" disabled=${!selection.size || busy} onClick=${() => run(copyable.filter(g => selection.has(g.id)))}>
+      ${busy ? html`<span class="spinner"></span> Copying…` : selection.size ? `Copy ${plural(selection.size, 'game')}` : 'Select games'}</button>
   </div>`;
 }

@@ -347,3 +347,22 @@ a.btn.disabled { opacity: .4; pointer-events: none; }
 .pgn-row .pill { max-width: 42%; }
 .ellipsis { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .done-mark { font-size: 34px; color: var(--good); line-height: 1; }
+
+/* Library filters, game details, cloud copies */
+.chips.filters { margin-top: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.chips.filters::-webkit-scrollbar { display: none; }
+.chips.filters .pill, .chips.filters .chip { flex: none; }
+.chips.filters .pill { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill.on { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.date-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.date-range label { display: grid; gap: 4px; }
+.fav { color: #a77b32; }
+.note-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.field.notes { min-height: 140px; padding: 12px 14px; resize: vertical; font: inherit; }
+.cloud-row { gap: 8px; }
+.copy-row { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); font: inherit; color: inherit; cursor: pointer; }
+.copy-row:first-child { border-top: 0; }
+.copy-row:disabled { cursor: default; opacity: .6; }
+.check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; flex: none; font-size: 14px; }
+.check.on { background: var(--progress); border-color: var(--progress); color: #fff; }
+.btn.danger { background: var(--danger); border-color: var(--danger); }

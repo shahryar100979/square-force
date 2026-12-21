@@ -4,13 +4,13 @@ import { Board, Thumb, GRADE_COLORS } from './board.js';
 import { replay, sanOf, sanLine, toPGN } from './chess.js';
 import { TitleBar, Coach, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
 import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGame, saveGame, syncProfiles, validName, readPGN, readPGNFiles, addPGNGames } from './games.js';
-import { cloud } from './cloud.js';
 import { MATE, chance, reviewGame, summarize, GRADE_ORDER } from './review.js';
 import { records, owner } from './storage.js';
 import { open as openAllowance, permits } from './progress.js';
 import { LimitPage } from './limits.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
 import { pro } from './account.js';
+import { Toggle } from './settings.js';
 
 export const SITE_LABEL = { 'chess.com': 'Chess.com', lichess: 'Lichess', here: 'Played here', account: 'In your account', pgn: 'From PGN' };
 export const opponentOf = game => (game.color === 'w' ? game.black : game.white) ?? 'Opponent';
@@ -25,25 +25,68 @@ export function scoreText(score) {
   return (pawns > 0 ? '+' : '') + pawns.toFixed(Math.abs(pawns) >= 10 ? 0 : 1);
 }
 
+const KIND_LABEL = { 'chess.com': 'Chess.com', lichess: 'Lichess', pgn: 'From PGN', computer: 'Computer', two: 'Two players', solo: 'Solo practice', saved: 'From your account', account: 'In your account' };
+const kindOf = g => (g.source !== 'here' ? g.source : g.mode === 'computer' || g.engineOpponent ? 'computer' : g.mode === 'two' ? 'two' : g.mode === 'solo' ? 'solo' : 'saved');
+const DATE_RANGES = [['all', 'Any time'], ['week', 'Past week'], ['month', 'Past month'], ['quarter', 'Last 3 months'], ['custom', 'Choose dates…']];
+
+/** The window a date choice covers, as [start, end) in milliseconds, or null for any time. */
+function dateWindow(range, from, through) {
+  if (range === 'all') return null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const end = new Date(today); end.setDate(end.getDate() + 1);
+  const start = new Date(today);
+  if (range === 'week') start.setDate(start.getDate() - 6);
+  else if (range === 'month') start.setMonth(start.getMonth() - 1);
+  else if (range === 'quarter') start.setMonth(start.getMonth() - 3);
+  else {
+    const last = through ? new Date(through + 'T00:00') : today;
+    last.setDate(last.getDate() + 1);
+    return [from ? new Date(from + 'T00:00').getTime() : 0, last.getTime()];
+  }
+  return [start.getTime(), end.getTime()];
+}
+
 export function LibraryPage() {
-  useStores(games, profiles, checking, importing, cloud);
-  const { list, loaded, reviews } = games.get();
+  useStores(games, profiles, checking, importing);
+  const { list: all, loaded, reviews } = games.get();
   const sync = profiles.get();
   const check = checking.get();
-  const shared = cloud.get();
   const [query, setQuery] = useState('');
-  const [source, setSource] = useState('all');
+  const [kind, setKind] = useState('all');
   const [result, setResult] = useState('all');
+  const [opening, setOpening] = useState('all');
+  const [range, setRange] = useState('all');
+  const [from, setFrom] = useState('');
+  const [through, setThrough] = useState('');
+  const [status, setStatus] = useState('all');
   useEffect(() => { syncProfiles(); }, []);
-  const all = useMemo(() => [...list, ...shared.games.filter(g => !list.some(l => l.id === g.id))].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')), [list, shared.games]);
+  const choices = useMemo(() => {
+    const kinds = [...new Set(all.map(kindOf))];
+    const byOpening = new Map();
+    for (const g of all) {
+      if (!g.opening) continue;
+      const entry = byOpening.get(g.opening) ?? { name: g.opening, games: 0, won: 0, decided: 0 };
+      entry.games++;
+      if (g.outcome) { entry.decided++; if (g.outcome === 'win') entry.won++; }
+      byOpening.set(g.opening, entry);
+    }
+    const openings = [...byOpening.values()].sort((a, b) => b.games - a.games || a.name.localeCompare(b.name));
+    const collections = [...new Set(all.map(g => g.collection?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    return { kinds, openings, collections, favorites: all.some(g => g.favorite) };
+  }, [all]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return all.filter(g => (source === 'all' || g.source === source) && (result === 'all' || g.outcome === result) &&
-      (!q || [g.white, g.black, g.opening, g.note, g.title].some(v => v?.toLowerCase().includes(q))));
-  }, [all, query, source, result]);
+    const window = dateWindow(range, from, through);
+    return all.filter(g => (kind === 'all' || kindOf(g) === kind) && (result === 'all' || g.outcome === result) &&
+      (opening === 'all' || g.opening === opening) &&
+      (!window || (g.date && Date.parse(g.date) >= window[0] && Date.parse(g.date) < window[1])) &&
+      (status === 'all' || (status === 'favorites' ? g.favorite : g.collection?.trim() === status.slice(11))) &&
+      (!q || [g.white, g.black, g.opening, g.note, g.title, g.collection].some(v => v?.toLowerCase().includes(q))));
+  }, [all, query, kind, result, opening, range, from, through, status]);
   if (!loaded) return html`<div class="page"><h1 class="page-title">Library</h1><div class="spinner" style="margin:60px auto"></div></div>`;
   if (!all.length) return html`<div class="page"><h1 class="page-title">Library</h1><${AddGames} first=${true} /></div>`;
-  const sources = [...new Set(all.map(g => g.source))];
+  const filtered = kind !== 'all' || opening !== 'all' || range !== 'all' || status !== 'all';
+  const clear = () => { setKind('all'); setOpening('all'); setRange('all'); setFrom(''); setThrough(''); setStatus('all'); };
   const groups = [];
   for (const game of shown.slice(0, 300)) {
     const day = game.date ? localDay(new Date(game.date)) : 'none';
@@ -67,14 +110,31 @@ export function LibraryPage() {
     <label class="search section"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
       <input type="search" placeholder="Player, opening or notes" value=${query} onInput=${e => setQuery(e.target.value)} aria-label="Search games" /></label>
     <div class="chips" style="margin-top:10px">
-      ${sources.length > 1 ? [['all', 'All'], ...sources.map(s => [s, SITE_LABEL[s] ?? s])].map(([id, name]) => html`<button class=${cx('chip', source === id && 'on')} onClick=${() => setSource(id)}>${name}</button>`) : null}
       ${[['all', 'Any result'], ['win', 'Won'], ['draw', 'Drawn'], ['loss', 'Lost']].map(([id, name]) => html`<button class=${cx('chip', result === id && 'on')} onClick=${() => setResult(id)}>${name}</button>`)}
     </div>
+    <div class="chips filters">
+      ${filtered ? html`<button class="chip on" onClick=${clear} aria-label="Clear filters">Clear ✕</button>` : null}
+      ${[
+        choices.kinds.length > 1 && [kind !== 'all', html`<select class=${cx('pill', kind !== 'all' && 'on')} value=${kind} onChange=${e => setKind(e.target.value)} aria-label="Opponent">
+          <option value="all">Any opponent</option>${choices.kinds.map(k => html`<option value=${k}>${KIND_LABEL[k] ?? k}</option>`)}</select>`],
+        choices.openings.length > 1 && [opening !== 'all', html`<select class=${cx('pill', opening !== 'all' && 'on')} value=${opening} onChange=${e => setOpening(e.target.value)} aria-label="Opening">
+          <option value="all">All openings</option>${choices.openings.map(o => html`<option value=${o.name}>${o.name} · ${plural(o.games, 'game')}${o.decided ? ` · ${Math.round((o.won / o.decided) * 100)}% won` : ''}</option>`)}</select>`],
+        [range !== 'all', html`<select class=${cx('pill', range !== 'all' && 'on')} value=${range} onChange=${e => setRange(e.target.value)} aria-label="Dates">
+          ${DATE_RANGES.map(([id, name]) => html`<option value=${id}>${name}</option>`)}</select>`],
+        (choices.favorites || choices.collections.length) && [status !== 'all', html`<select class=${cx('pill', status !== 'all' && 'on')} value=${status} onChange=${e => setStatus(e.target.value)} aria-label="Status">
+          <option value="all">Any status</option>${choices.favorites ? html`<option value="favorites">Favorites</option>` : null}
+          ${choices.collections.map(c => html`<option value=${'collection:' + c}>${c}</option>`)}</select>`],
+      ].filter(Boolean).sort((a, b) => b[0] - a[0]).map(entry => entry[1])}
+    </div>
+    ${range === 'custom' ? html`<div class="date-range">
+      <label><span class="small muted">From</span><input class="field" type="date" value=${from} max=${through || undefined} onInput=${e => setFrom(e.target.value)} /></label>
+      <label><span class="small muted">Through</span><input class="field" type="date" value=${through} min=${from || undefined} onInput=${e => setThrough(e.target.value)} /></label>
+    </div>` : null}
     ${groups.map(group => html`<div class="section">
       <div class="section-head"><h2>${group.label}</h2><span class="small muted">${plural(group.games.length, 'game')}</span></div>
       <div class="card list">${group.games.map(game => html`<${GameRow} game=${game} review=${reviews[game.id]} />`)}</div>
     </div>`)}
-    ${!shown.length ? html`<p class="empty">No game matches.</p>` : null}
+    ${!shown.length ? html`<p class="empty">No matching games. Try another filter.</p>` : null}
     ${shown.length > 300 ? html`<p class="empty small">Showing the newest 300. Search to find older games.</p>` : null}
   </div>`;
 }
@@ -97,7 +157,7 @@ export function GameRow({ game, review }) {
       ? html`<div class=${'acc ' + (game.outcome ?? '')}><b>${Math.round(accuracy)}</b><span>${RESULT_WORD[game.outcome] ?? ''}</span></div>`
       : html`<div style="width:56px;flex:none"><${Thumb} fen=${finalFen(game)} orientation=${game.color} /></div>`}
     <div class="grow">
-      <div class="row" style="gap:8px"><strong class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.title ?? game.opening ?? 'Game'}</strong>
+      <div class="row" style="gap:8px"><strong class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.favorite ? html`<span class="fav" aria-label="Favorite">★ </span>` : null}${game.title ?? game.opening ?? 'Game'}</strong>
         ${accuracy == null && game.outcome ? html`<span class=${'result ' + game.outcome}>${RESULT_WORD[game.outcome]}</span>` : null}</div>
       <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.title ? side : `vs ${opponentOf(game)}${elo ? ` (${elo})` : ''}`}</div>
       <div class="small muted">${game.title ? '' : side + ' · '}${plural(Math.ceil(game.moves.length / 2), 'move')}${mistakes ? html` · <span style="color:var(--danger)">${plural(mistakes, 'mistake')}</span>` : ''}${review && !review.complete ? ' · Checking' : ''}</div>
@@ -294,8 +354,8 @@ export function ImportPage() {
 
 // One game: its summary first; the move-by-move review opens from it.
 export function GamePage({ id, ply: startPly }) {
-  useStores(games, cloud);
-  const game = gameByID(id) ?? cloud.get().games.find(g => g.id === id);
+  useStores(games);
+  const game = gameByID(id);
   const summary = games.get().reviews[id];
   const [mode, setMode] = useState(startPly != null ? 'review' : 'summary');
   const [allowed, setAllowed] = useState(null);
@@ -340,7 +400,9 @@ function GameSummary({ game, summary, onReview }) {
             ${complete && summary.accuracy[side] != null ? html`<span class="pill" title="Accuracy">${Math.round(summary.accuracy[side])}</span>` : null}
           </div>`)}
           <div class="small muted">${[RESULT_WORD[game.outcome], game.termination, shortDate(game.date), SITE_LABEL[game.source]].filter(Boolean).join(' · ')}</div>
+          ${game.favorite || game.collection ? html`<div class="small">${[game.favorite && html`<span class="fav">★ Favorite</span>`, game.collection].filter(Boolean).map((part, i) => html`${i ? ' · ' : ''}${part}`)}</div>` : null}
         </div>
+        ${game.note ? html`<div class="card pad stack" style="gap:6px"><strong class="small muted">Notes</strong><p class="note-text">${game.note}</p></div>` : null}
         ${complete ? html`<${EvalCurve} curve=${summary.curve} color=${me} />
           <${GradeTable} counts=${summary.counts} names=${names} />` : html`<${CheckingNote} game=${game} />`}
         <div class="board-actions">
@@ -349,12 +411,37 @@ function GameSummary({ game, summary, onReview }) {
         </div>
         <div class="row" style="justify-content:center;gap:4px">
           ${game.url ? html`<a class="btn small quiet" href=${game.url} target="_blank" rel="noopener">Open on ${SITE_LABEL[game.source]}</a>` : null}
+          <button class="btn small quiet" onClick=${() => openDialog(() => html`<${EditGame} game=${game} />`)}>Edit</button>
           <button class="btn small quiet" onClick=${download}>Download PGN</button>
-          ${game.source !== 'account' ? html`<button class="btn small quiet" onClick=${remove}>Delete</button>` : null}
+          <button class="btn small quiet" onClick=${remove}>Delete</button>
         </div>
       </div>
     </div>
   </div>`;
+}
+
+/** Title, collection, favorite and notes, as Edit game in the apps. */
+function EditGame({ game }) {
+  const [title, setTitle] = useState(game.title ?? '');
+  const [collection, setCollection] = useState(game.collection ?? '');
+  const [favorite, setFavorite] = useState(!!game.favorite);
+  const [note, setNote] = useState(game.note ?? '');
+  const collections = [...new Set(games.get().list.map(g => g.collection?.trim()).filter(Boolean))];
+  async function save(event) {
+    event.preventDefault();
+    const { title: _, ...rest } = game;
+    await saveGame({ ...rest, ...(title.trim() ? { title: title.trim() } : {}), collection: collection.trim(), favorite, note });
+    closeDialog();
+  }
+  return html`<form class="stack" onSubmit=${save}>
+    <h2>Edit game</h2>
+    <input class="field" placeholder=${game.opening ?? 'Game title'} aria-label="Game title" maxlength="120" value=${title} onInput=${e => setTitle(e.target.value)} />
+    <input class="field" placeholder="Collection" aria-label="Collection" maxlength="80" list="collections" value=${collection} onInput=${e => setCollection(e.target.value)} />
+    <datalist id="collections">${collections.map(c => html`<option value=${c} />`)}</datalist>
+    <label class="row"><strong class="grow">Favorite</strong><${Toggle} on=${favorite} onChange=${setFavorite} /></label>
+    <textarea class="field notes" placeholder="Notes" aria-label="Notes" maxlength="10000" value=${note} onInput=${e => setNote(e.target.value)}></textarea>
+    <div class="row" style="gap:8px"><button type="button" class="btn grow" onClick=${closeDialog}>Cancel</button><button class="btn primary grow">Save</button></div>
+  </form>`;
 }
 
 function CheckingNote({ game }) {

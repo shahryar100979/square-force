@@ -73,7 +73,7 @@ function page({ parts, query }) {
       if (a === 'game') return html`<${Game} id=${b} ply=${query.ply} key=${b} />`;
       if (a === 'import') return html`<${Import} site=${b} />`;
       return html`<${Library} />`;
-    case 'settings': return html`<${Settings} />`;
+    case 'settings': return html`<${Settings} page=${a} key=${a ?? ''} />`;
     case 'pro': return html`<${Pro} />`;
     default: return html`<${LearnHome} />`;
   }
