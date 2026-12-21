@@ -98,8 +98,8 @@ function HabitRows({ habits, open, isPro }) {
     const href = locked ? '#/pro' : type === 'lesson' && !done[target] ? helpHref : own.length ? '#/foryou/mistakes/' + encodeURIComponent(own[0].id) : helpHref;
     const percent = share(habit.games, habit.checked);
     const side = habit.color ? (habit.color === 'w' ? 'as White, ' : 'as Black, ') : '';
-    // A member also sees which way it goes: the last ten games against all of them.
-    const lately = isPro && habit.recent != null ? Math.sign(habit.recent * 10 - percent) : 0;
+    // A member also sees which way it goes: the last ten games against all of them, from a whole game's difference.
+    const change = isPro && habit.recent != null ? habit.recent * 10 - percent : 0, lately = Math.abs(change) >= 10 ? Math.sign(change) : 0;
     const label = `${habit.title}, ${side}${habit.games} of ${habit.checked} checked games` + (isPro && habit.recent != null ? `, ${habit.recent} of the last 10` : '') + (locked ? ', part of Pro' : '');
     return html`<a class=${cx('fy-habit', index === 0 && 'top')} href=${href} aria-label=${label} title=${label}>
       ${habit.color ? html`<${SidePawn} color=${habit.color} />` : html`<span class=${cx('fy-icon', index === 0 ? 'bad' : 'plain')} aria-hidden="true"><${PieceIcon} piece=${HABIT_PIECE[habit.kind] ?? 'p'} /></span>`}
@@ -164,7 +164,7 @@ export function ForYouPage() {
       </a>`)}</div>
     </div>` : null}
     ${habits.length ? html`<div class="section">
-      <div class="section-head"><h2>Your habits</h2><span class="fy-note">Out of ${plural(reviewedCount, 'game')}</span></div>
+      <div class="section-head"><h2>Your habits</h2><span class="fy-note">${habits.every(h => h.kind) ? `Out of ${plural(reviewedCount, 'game')}` : 'How often'}</span></div>
       <${HabitRows} habits=${habits} open=${open} isPro=${isPro} />
     </div>` : null}
     ${openings.length ? html`<div class="section">
