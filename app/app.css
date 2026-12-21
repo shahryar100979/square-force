@@ -646,3 +646,58 @@ html[data-theme=dark] .radar-rim { stroke: #3a4554; }
 .issues { min-height: 22px; }
 .warn { color: var(--warning); margin: 0; }
 .play-setup .spread > strong { white-space: nowrap; }
+
+/* Game result card, like the iPhone's. */
+.result-card { padding: 20px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.result-top { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.result-top h2 { margin: 0; font-size: 24px; }
+.result-top p { margin: 0; }
+.result-badge { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 30px; line-height: 1; background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.result-badge small { font-size: 14px; font-weight: 700; }
+.result-badge.win { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.result-badge.loss { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+.result-badge.draw span { font-size: 24px; }
+.rate-info { display: flex; justify-content: center; margin-bottom: -6px; }
+.rate-info .icon-btn { border: 0; background: transparent; color: var(--muted); }
+.rate-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rate { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.rate-name { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; max-width: 100%; }
+.rate-name .glyph { font-size: 18px; line-height: 1; }
+.rate-name .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rate-name .crown svg { width: 12px; height: 12px; color: #d4a017; display: block; }
+.rate-value { font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; min-height: 34px; }
+.rate-value small { font-size: 15px; font-weight: 400; color: var(--muted); margin-left: 1px; }
+.rate-value.provisional { color: var(--muted); }
+.result-bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; position: relative; }
+.result-bar.busy { background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.result-bar.busy i { position: absolute; top: 0; bottom: 0; width: 30%; border-radius: 2px; background: color-mix(in srgb, var(--primary) 65%, transparent); animation: result-sweep 1.15s linear infinite; }
+@keyframes result-sweep { from { left: -30%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .result-bar.busy i { animation: none; left: 35%; } }
+.result-grades { display: flex; flex-direction: column; gap: 0; }
+.result-grade { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px; }
+.grade-name { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.grade-name i { font-style: normal; font-weight: 700; width: 22px; text-align: center; }
+.grade-count { width: 44px; height: 40px; border: 0; background: transparent; font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary); cursor: pointer; border-radius: 10px; }
+.grade-count:disabled { color: var(--muted); cursor: default; }
+.grade-count:not(:disabled):hover { background: var(--card-2); }
+.result-card .board-actions { display: flex; gap: 10px; }
+.result-card .board-actions .btn.primary { flex: 1; }
+.btn.icon-only { width: 48px; padding: 0; }
+.result-card .btn svg { width: 20px; height: 20px; }
+.result-card .clock-info { background: var(--card-2); }
+.result-more { justify-content: center; gap: 4px; }
+
+/* Practice position lists, like the apps' position picker. */
+.list-heading { font-size: 17px; margin: 18px 4px 8px; }
+.list-count { margin: 14px 4px 8px; align-items: center; }
+.filter-chip .icon-btn { width: auto; height: 34px; border-radius: 17px; padding: 0 12px; display: inline-flex; gap: 6px; font-size: 14px; font-weight: 600; }
+.filter-chip .icon-btn svg { width: 18px; height: 18px; }
+.filter-chip.on .icon-btn { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.filter-chip .menu { right: 0; }
+.list.positions > a.position-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+.position-row .thumb { flex: none; border-radius: 8px; overflow: hidden; }
+.position-row .title { font-weight: 600; }
+.position-row .solved { color: var(--good); width: 22px; height: 22px; flex: none; }
+.course-head .spread, .list-count { display: flex; align-items: center; gap: 8px; }
+.course-head .grow { min-width: 0; flex: 1; }
+.course-head .seal { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; color: var(--good); }

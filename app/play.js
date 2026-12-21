@@ -1,21 +1,21 @@
 // Play, as in the apps' new-game sheet: solo practice (both sides, with hints and analysis), a game against
 // Arasan at the apps' levels (`ComputerLevel.swift`) or two players taking turns, untimed or on the apps'
 // clocks (`TimeControl`), from the start or from a position. One game at a time, kept until it ends.
-import { html, useState, useEffect, useRef, useStore, useStores, useInterval, plural } from './lib.js';
-import { Board, Thumb } from './board.js';
+import { html, useState, useEffect, useRef, useStore, useStores, useInterval, plural, cx } from './lib.js';
+import { Board, Thumb, GRADE_COLORS, GRADE_SYMBOLS } from './board.js';
 import { Chess, START, replay, applyUci, legalUci, outcome, outcomeReason, sanOf, sanLine } from './chess.js';
 import { Toggle, BoardStyleOptions } from './settings.js';
 import { TitleBar, Coach, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
-import { persisted } from './storage.js';
+import { persisted, owner } from './storage.js';
 import { search, newGame as engineNewGame } from './engine.js';
-import { saveGame, games } from './games.js';
+import { saveGame, games, holdCheck, keepReview, fullReview } from './games.js';
 import { account, displayName } from './account.js';
 import { proOffer } from './pro.js';
 import { practiceItems, ownPractice } from './foryou.js';
 import { mistakeWords } from './insights.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
 import { playSound, prefs, feedbackStyle, chooseFeedback, FEEDBACK_STYLES } from './settings-store.js';
-import { quality } from './review.js';
+import { quality, reviewGame, summarize, GRADE_ORDER } from './review.js';
 
 export const LEVELS = [
   { id: 'first', title: 'New', strength: 0 }, { id: 'beginner', title: 'Beginner', strength: 1000 },
@@ -582,20 +582,12 @@ export function ComputerGame() {
     update({ draws: { ...game.draws, pending: null } });
     setDrawNotice('Draw declined · keep playing');
   }
-  const won = { win: 'You won', loss: 'You lost', draw: 'Draw' };
   if (ended) {
     const base = ended.mode === 'computer' ? ended.record.color : ended.mode === 'two' ? ended.bottom ?? 'w' : 'w';
     const orientation = flipped ? (base === 'w' ? 'b' : 'w') : base;
-    const r = ended.record.result;
-    const title = ended.mode === 'computer' ? won[ended.word] : r === '*' ? 'Practice ended' : r === '1/2-1/2' ? 'Draw' : r === '1-0' ? 'White won' : 'Black won';
     return html`<${BoardFrame} title="Game over" backTo="/play"
       board=${html`<${Board} fen=${replay(ended.record.root, ended.record.moves).fen()} orientation=${orientation} lastMove=${ended.record.moves.at(-1)} sound=${false} />`}
-      side=${html`<${Coach} title=${title} text=${r === '*' ? null : ended.reason} tone=${ended.mode === 'computer' && ended.word === 'win' ? 'good' : null} />
-        <div class="board-actions">
-          ${ended.record.moves.length >= 2 ? html`<a class="btn primary" href=${'#/library/game/' + encodeURIComponent(ended.record.id)}>Review</a>
-            <button class="btn" aria-label="Game details and collection" onClick=${async () => { const { EditGame } = await import('./library.js'); const saved = games.get().list.find(g => g.id === ended.record.id) ?? ended.record; openDialog(() => html`<${EditGame} game=${saved} />`); }}>Details</button>` : null}
-          <button class="btn" onClick=${() => openDialog(() => html`<${NewGame} />`)}>New game</button>
-        </div>`} />`;
+      side=${html`<${ResultCard} ended=${ended} />`} />`;
   }
   if (!game) return html`<div class="page"><${TitleBar} title="Play" backTo="/play" /><div class="card pad stack"><p>No game in progress.</p><${NewGame} /></div></div>`;
   const base = mode === 'computer' ? game.color : mode === 'two' ? game.bottom ?? 'w' : 'w';
@@ -668,4 +660,118 @@ export function ComputerGame() {
         ${mode !== 'two' && game.allowHints !== false ? html`<button class="btn tile" onClick=${showHint} disabled=${!canHint}><span class="tile-icon">${icons.bulb}</span><span>Hint${hintShown ? html`<small>${hintShown.step} of 3</small>` : null}</span></button>` : null}
         ${game.allowUndo !== false ? html`<button class="btn tile" onClick=${takeback} disabled=${!canUndo}><span class="tile-icon">${icons.undo}</span><span>Undo</span></button>` : null}
       </div>`}`} />`;
+}
+
+const NEAR_BEST = ['Brilliant', 'Best', 'Great', 'Good'];
+const OUTCOME_TITLE = { win: 'You won', loss: 'You lost', draw: 'Draw' };
+
+/** How each side played: grades and the near-best rate, from the moves checked so far. */
+function sideFacts(record, frames, summary, side) {
+  const startsWhite = (record.root ?? START).split(' ')[1] !== 'b';
+  const facts = { total: 0, assessed: 0, counts: {}, first: {}, rate: null };
+  let open = 0, near = 0;
+  for (let ply = 1; ply <= record.moves.length; ply++) {
+    if (((ply % 2 === 1) === startsWhite) !== (side === 'w')) continue;
+    facts.total++;
+    const grade = summary?.grades[ply];
+    if (!grade) continue;
+    facts.assessed++;
+    facts.counts[grade.label] = (facts.counts[grade.label] ?? 0) + 1;
+    facts.first[grade.label] ??= ply;
+    // A forced move says nothing about the player, so it stays out of the rate.
+    if (frames[ply - 1]?.legal > 1) { open++; if (NEAR_BEST.includes(grade.label)) near++; }
+  }
+  if (open) facts.rate = (100 * near) / open;
+  return facts;
+}
+
+/** The end of a game, like the iPhone result card: the outcome, then how both sides played as the check fills it in. */
+function ResultCard({ ended }) {
+  const { record, mode, word, reason } = ended;
+  const analysable = record.moves.length >= 2;
+  const [frames, setFrames] = useState(null);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState(null);
+  const [info, setInfo] = useState(false);
+  useEffect(() => {
+    if (!analysable) return;
+    let live = true;
+    const controller = new AbortController();
+    const release = holdCheck(record.id);
+    (async () => {
+      const saved = await fullReview(record.id);
+      if (!live) return;
+      if (saved?.complete) { setFrames(saved.frames); setDone(true); return; }
+      setFrames([]);
+      try {
+        const who = owner.get();
+        const result = await reviewGame(record, { priority: 1, signal: controller.signal, onFrame: frame => live && setFrames(list => [...list, frame]) });
+        if (!live) return;
+        await keepReview(result, who);
+        setDone(true);
+      } catch (e) { if (live && e.name !== 'AbortError') setError('Checking stopped. Review the game to check it again.'); }
+    })();
+    return () => { live = false; controller.abort(); release(); };
+  }, [record.id]);
+  const r = record.result;
+  const title = mode === 'computer' ? OUTCOME_TITLE[word] : r === '*' ? 'Practice ended' : r === '1/2-1/2' ? 'Draw' : r === '1-0' ? 'White wins' : 'Black wins';
+  const tone = mode === 'computer' ? word : r === '1/2-1/2' ? 'draw' : r === '*' ? 'none' : 'win';
+  const badge = r === '1/2-1/2' ? html`<span>♔</span><small>=</small><span>♚</span>` : r === '*' ? html`<span>♘</span>` : html`<span>${(mode === 'computer' ? record.color : r === '1-0' ? 'w' : 'b') === 'w' ? '♔' : '♚'}</span>`;
+  const own = record.color ?? 'w';
+  const sides = [own, own === 'w' ? 'b' : 'w'];
+  const summary = frames ? summarize(record, frames) : null;
+  const facts = Object.fromEntries(sides.map(side => [side, sideFacts(record, frames ?? [], summary, side)]));
+  const loading = analysable && frames === null;
+  const analyzing = analysable && !done && !error;
+  const nameOf = side => mode === 'computer' ? (side === own ? 'You' : 'Computer') : side === 'w' ? record.white : record.black;
+  const review = ply => go(`/library/game/${encodeURIComponent(record.id)}?ply=${ply}`);
+  const details = async () => {
+    const { EditGame } = await import('./library.js');
+    const saved = games.get().list.find(g => g.id === record.id) ?? record;
+    openDialog(() => html`<${EditGame} game=${saved} />`);
+  };
+  return html`<div class="card result-card" data-testid="gameResult">
+    <div class="result-top">
+      <div class=${cx('result-badge', tone)} aria-hidden="true">${badge}</div>
+      <h2 data-testid="resultTitle">${title}</h2>
+      ${r !== '*' && reason ? html`<p class="small muted">${reason}</p>` : null}
+    </div>
+    ${analysable ? html`
+      <div class="rate-info">
+        <button class="icon-btn small" aria-label="About near-best move rate" aria-expanded=${info} onClick=${() => setInfo(!info)}>${icons.info}</button>
+      </div>
+      ${info ? html`<div class="clock-info small" role="note">The share of non-forced moves graded Best, Great or Good. While analysis finishes, the percentage uses the moves analyzed so far. This is a move-quality rate, not a winning-chance score.
+        <button class="btn small quiet" onClick=${() => setInfo(false)}>Got it</button></div>` : null}
+      <div class="rate-row">
+        ${sides.map(side => {
+          const f = facts[side];
+          const winner = r === (side === 'w' ? '1-0' : '0-1');
+          const value = !loading && f.rate != null ? `${f.rate.toFixed(1)} percent${done ? '' : `, provisional, ${f.assessed} of ${f.total} moves analyzed`}` : loading ? 'Loading saved analysis' : `Not available, ${f.assessed} of ${f.total} moves analyzed`;
+          return html`<div class="rate" role="group" aria-label=${`${nameOf(side)} near-best move rate: ${value}`} data-testid=${'resultRate-' + side}>
+            <div class="rate-name"><span class="glyph" aria-hidden="true">${side === 'w' ? '♔' : '♚'}</span><span class="who">${nameOf(side)}</span>${winner ? html`<span class="crown" title="Winner">${icons.crown}</span>` : null}</div>
+            <div class=${cx('rate-value', !done && 'provisional')} aria-hidden="true">${!loading && f.rate != null ? html`${f.rate.toFixed(1)}<small>%</small>` : '—'}</div>
+          </div>`;
+        })}
+      </div>
+      <div class=${cx('result-bar', (loading || analyzing) && 'busy')} role=${loading || analyzing ? 'progressbar' : null} aria-label=${loading || analyzing ? 'Preparing game insights' : null}><i></i></div>
+      <div class="result-grades" data-testid="resultMoveQuality">
+        ${GRADE_ORDER.map(label => html`<div class="result-grade">
+          ${sides.map((side, i) => {
+            const f = facts[side], n = f.counts[label] ?? 0;
+            const count = html`<button class="grade-count" disabled=${loading || !n} onClick=${() => review(f.first[label])}
+              aria-label=${`${nameOf(side)}, ${loading ? 'loading' : f.assessed ? n : 'not analyzed'} ${label.toLowerCase()} moves`} title=${n ? 'Review the first one' : null}>${!loading && f.assessed ? n : '—'}</button>`;
+            return i === 0 ? html`${count}<span class="grade-name"><i style=${`color:${GRADE_COLORS[label]}`} aria-hidden="true">${GRADE_SYMBOLS[label]}</i>${label}</span>` : count;
+          })}
+        </div>`)}
+      </div>` : null}
+    ${error ? html`<p class="small muted">${error}</p>` : null}
+    <div class="board-actions">
+      ${analysable ? html`<button class="btn primary" onClick=${() => review(0)}>${icons.search} Review</button>
+        <a class="btn icon-only" href="#/foryou/stats" aria-label="Progress" title="Progress">${icons.chart}</a>` : null}
+    </div>
+    <div class="row result-more">
+      <button class="btn small quiet" onClick=${() => openDialog(() => html`<${NewGame} />`)}>New game</button>
+      ${analysable ? html`<button class="btn small quiet" aria-label="Game details and collection" onClick=${details}>Details</button>` : null}
+    </div>
+  </div>`;
 }

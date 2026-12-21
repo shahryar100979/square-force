@@ -342,6 +342,21 @@ export async function syncProfiles({ force = false } = {}) {
 // Background check: one position at a time at the lowest priority, newest game first.
 let running = false;
 let paused = false;
+// Games a screen is checking itself; the background leaves them alone.
+const held = new Set();
+let background = null;
+/** Keeps the background off a game while a screen reviews it; returns the release. */
+export function holdCheck(id) {
+  held.add(id);
+  if (checking.get().current === id) background?.abort();
+  return () => { held.delete(id); scheduleChecks(); };
+}
+/** Saves a finished review for a library game and shares its summary. */
+export async function keepReview(review, who) {
+  if (!gameByID(review.id)) return;
+  await records.put('reviews', review, who);
+  games.patch({ reviews: { ...games.get().reviews, [review.id]: summaryOf(review) } });
+}
 export function pauseChecks(value) { paused = value; checking.patch({ paused: value }); if (!value) scheduleChecks(); }
 export function scheduleChecks() {
   if (running || paused) return;
@@ -351,17 +366,19 @@ export function scheduleChecks() {
       for (;;) {
         if (paused || document.hidden) { await wait(1500); if (paused) break; continue; }
         const { list, reviews } = games.get();
-        const pending = list.filter(g => !reviews[g.id]?.complete && g.moves.length >= 2);
+        const pending = list.filter(g => !reviews[g.id]?.complete && g.moves.length >= 2 && !held.has(g.id));
         checking.patch({ active: pending.length > 0, total: list.length, done: list.length - pending.length });
         if (!pending.length) break;
         const game = pending[0];
         const who = owner.get();
         checking.patch({ current: game.id });
         let review;
-        try { review = await reviewGame(game, { priority: 0 }); } catch { await wait(4000); continue; }
+        background = new AbortController();
+        try { review = await reviewGame(game, { priority: 0, signal: background.signal }); }
+        catch (error) { if (error?.name !== 'AbortError') await wait(4000); continue; }
+        finally { background = null; }
         if (owner.get() !== who) break;
-        await records.put('reviews', review, who);
-        games.patch({ reviews: { ...games.get().reviews, [game.id]: summaryOf(review) } });
+        await keepReview(review, who);
       }
     } finally {
       running = false;

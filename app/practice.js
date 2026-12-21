@@ -4,8 +4,10 @@
 // catalogue doesn't rate is checked by Arasan, as the apps check it with their engine.
 import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait, plural, createContext, useContext } from './lib.js';
 import { Board, Thumb } from './board.js';
-import { Chess, replay, applyUci, sanOf, turnOf, PIECE_NAMES } from './chess.js';
-import { TitleBar, Coach, icons, chevron, go } from './ui.js';
+import { Chess, START, replay, applyUci, sanOf, turnOf, PIECE_NAMES } from './chess.js';
+import { TitleBar, Coach, Menu, icons, chevron, go } from './ui.js';
+import { games } from './games.js';
+import { openingOf, openingsReady } from './openings.js';
 import { courses, puzzles, permitsPractice, openPractice, finishPractice } from './progress.js';
 import { LimitPage } from './limits.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
@@ -146,44 +148,165 @@ function useLife() {
 }
 const quiet = error => { if (error?.name !== 'AbortError') throw error; };
 
+// What a famous position's answer achieves, in the words of its checked explanation: the goal, never the move.
+const PIECE_WORDS = '(?:queen|rook|bishop|knight|pawn)s?';
+const GAIN = new RegExp(`\\b[Ww]ins? ((?:an?|the|their|two|2|three|3) ${PIECE_WORDS}(?: and (?:a |2 |3 )?${PIECE_WORDS})*(?: for (?:an?|2|3) ${PIECE_WORDS})?)`);
+const TARGET = /take their (queen|rook|bishop|knight|pawn)\b/;
+function ideaOf(item) {
+  const answer = item.answers?.find(a => a.move === item.historicalMove) ?? item.answers?.[0];
+  if (answer?.mate > 0) return `Checkmate in ${answer.mate}`;
+  const summary = item.summary ?? '', text = `${summary} ${item.explanation ?? ''}`;
+  if (answer?.endsInMate || answer?.san?.at(-1)?.endsWith('#') || summary.includes('mating net')) return 'Force checkmate';
+  let phrase = summary.match(GAIN)?.[1] ?? text.match(GAIN)?.[1];
+  if (phrase) {
+    if (['a rook for a bishop', 'a rook for a knight'].includes(phrase)) return 'Win the exchange';
+    if (phrase.length > 22) phrase = phrase.split(' for ')[0];
+    if (phrase.length > 22) phrase = phrase.split(' and ')[0];
+    return 'Win ' + phrase;
+  }
+  const target = text.match(TARGET)?.[1];
+  return target ? 'Go after the ' + target : 'Keep the attack going';
+}
+const yearOf = item => { const year = (item.date ?? '').slice(0, 4); return /^\d{4}$/.test(year) ? +year : null; };
+function playersOf(item, players) { return item.white ? `${players?.[item.white]?.name ?? item.white} · ${players?.[item.black]?.name ?? item.black}` : ''; }
 function itemTitle(id, item, players) {
-  const name = key => players?.[key]?.name ?? key;
-  if (id === 'sacrifices') return `${name(item.hero)} gives ${item.piece === 'q' ? 'the queen' : 'a ' + PIECE_NAMES[item.piece]}`;
-  if (item.white) return `${name(item.white)} – ${name(item.black)}`;
+  if (item.white) return ideaOf(item);
   return item.title ?? item.prompt;
 }
-function itemDetail(id, item) {
+/** Where a position comes from: its players and event, or the side you play in a teaching position. */
+function itemDetail(id, item, players) {
   if (item.white) {
-    const year = (item.date ?? '').slice(0, 4);
-    return [id === 'opening' ? item.opening : null, item.event, /^\d{4}$/.test(year) && !item.event?.includes(year) ? year : null].filter(Boolean).join(' · ');
+    const names = playersOf(item, players);
+    if (/(^| )You( ·|$)/.test(names)) return [`You play ${turnOf(item.fen) === 'w' ? 'White' : 'Black'}`];
+    const year = yearOf(item), event = item.event ?? '';
+    const context = year && !event.includes(String(year)) ? (event ? `${event} · ${year}` : String(year)) : event;
+    return [names, context].filter(Boolean);
   }
-  return item.topic;
+  return [item.topic].filter(Boolean);
+}
+
+// The same titles the apps give for positions solved in a collection, scaled to its size.
+const TITLES = [['Learner', 0], ['Apprentice', 5], ['Tactician', 20], ['Strategist', 50], ['Mastermind', 100], ['Legend', 200]];
+function titlesFor(count) {
+  const total = Math.max(1, Math.min(200, count));
+  return TITLES.map(([name, n]) => ({ name, at: Math.ceil((n * total) / 200) }));
+}
+const SHOW = [['all', 'All'], ['todo', 'To do'], ['solved', 'Solved']];
+const ORDERS = [['year', 'Year'], ['moves', 'Moves'], ['name', 'A–Z']];
+
+/** The openings this player plays most, from their games, as move lines. */
+function ownOpeningLines(list) {
+  const counts = new Map();
+  for (const game of list) {
+    if (!game.color || (game.root && game.root.split(' ')[0] !== START.split(' ')[0])) continue;
+    const found = openingOf(START, game.moves.slice(0, 8));
+    if (!found || found.plies < 2) continue;
+    const moves = game.moves.slice(0, found.plies), key = moves.join(' ');
+    const entry = counts.get(key) ?? { title: found.name, moves, games: 0 };
+    entry.games++;
+    counts.set(key, entry);
+  }
+  return [...counts.values()].sort((a, b) => b.games - a.games).slice(0, 6);
 }
 
 function CourseList({ id, course, data }) {
   const value = useStore(courses);
+  const library = useStore(games);
   const [query, setQuery] = useState('');
   const [shown, setShown] = useState(60);
-  const done = x => value.completed[`${course.key}:${x.id}`];
+  const [show, setShow] = useState('all');
+  const [order, setOrder] = useState(null);
+  const [ascending, setAscending] = useState(true);
+  const [openingsLoaded, setOpeningsLoaded] = useState(false);
+  useEffect(() => { openingsReady.then(() => setOpeningsLoaded(true)); }, []);
+  const done = x => !!value.completed[`${course.key}:${x.id}`];
   const finished = data.items.filter(done).length;
   const next = data.items.find(x => !done(x)) ?? data.items[0];
+  const recorded = data.items.some(x => x.white);
+  const ranked = course.kind === 'moment' || id === 'exchanges';
   const q = query.trim().toLowerCase();
-  const list = q ? data.items.filter(x => [itemTitle(id, x, data.players), itemDetail(id, x), x.opening, x.prompt].join(' ').toLowerCase().includes(q)) : data.items;
+  const list = useMemo(() => {
+    let items = show === 'all' ? data.items : data.items.filter(x => done(x) === (show === 'solved'));
+    if (q) items = items.filter(x => [itemTitle(id, x, data.players), ...itemDetail(id, x, data.players), x.opening, x.prompt, x.topic].join(' ').toLowerCase().includes(q));
+    if (order) {
+      const key = order === 'year' ? x => yearOf(x) : order === 'moves' ? x => Math.floor((x.history?.length ?? 0) / 2) + 1 : null;
+      const names = x => playersOf(x, data.players);
+      items = [...items].sort((a, b) => {
+        let c = 0;
+        if (key) {
+          const left = key(a), right = key(b);
+          // Positions without a year go last either way.
+          if (left == null || right == null) return left == null && right == null ? names(a).localeCompare(names(b)) : left == null ? 1 : -1;
+          c = left - right;
+        } else c = names(a).localeCompare(names(b), undefined, { numeric: true });
+        if (c) return ascending ? c : -c;
+        return names(a).localeCompare(names(b)) || a.id.localeCompare(b.id);
+      });
+    }
+    return items;
+  }, [data, value, show, q, order, ascending]);
+  // The first open positions from the openings this player plays most.
+  const own = useMemo(() => {
+    if (!recorded || q || show === 'solved' || order || !openingsLoaded) return [];
+    const rows = [];
+    const open = (x, moves) => !done(x) && !rows.some(r => r.item.id === x.id) && moves.every((m, i) => x.history?.[i] === m);
+    for (const line of ownOpeningLines(library.list)) {
+      // The deepest named part of the line that the course has open positions for.
+      for (let n = line.moves.length; n >= 3 && rows.length < 8; n--) {
+        const moves = line.moves.slice(0, n), named = openingOf(START, moves);
+        if (named?.plies !== n) continue;
+        const found = data.items.filter(x => open(x, moves)).slice(0, Math.min(4, 8 - rows.length));
+        if (!found.length) continue;
+        rows.push(...found.map(item => ({ item, opening: named.name })));
+        break;
+      }
+    }
+    return rows;
+  }, [data, value, library.list, q, show, order, openingsLoaded]);
+  const titles = ranked ? titlesFor(data.items.length) : null;
+  const rank = titles ? titles.findLastIndex(t => t.at <= finished) : -1;
+  const nextTitle = titles?.[rank + 1];
+  const orderLabel = order ? ORDERS.find(o => o[0] === order)[1] + (ascending ? '' : ' ↓') : null;
+  const filterLabel = [show !== 'all' ? SHOW.find(o => o[0] === show)[1] : null, orderLabel].filter(Boolean).join(', ');
+  const menu = [
+    ...SHOW.map(([key, label]) => ({ label, icon: show === key ? icons.check : null, onSelect: () => { setShow(key); setShown(60); } })),
+    ...(recorded ? ['divider', { label: 'Course order', icon: !order ? icons.check : null, onSelect: () => setOrder(null) },
+      ...ORDERS.map(([key, label]) => ({ label, icon: order === key ? icons.check : null, onSelect: () => { setOrder(key); setAscending(key !== 'year'); } })),
+      ...(order ? [{ label: 'Reverse order', icon: icons.sort, onSelect: () => setAscending(!ascending) }] : [])] : []),
+  ];
+  const row = (x, opening) => {
+    const lines = [opening, ...itemDetail(id, x, data.players).slice(0, opening ? 1 : 2)].filter(Boolean);
+    return html`<a class="position-row" href=${`#/learn/practice/${id}/${x.id}`} data-testid=${'practiceMoment-' + x.id}>
+      ${x.fen ? html`<${Thumb} fen=${x.fen} orientation=${turnOf(x.fen)} size=${64} />` : null}
+      <div class="grow"><div class="title">${itemTitle(id, x, data.players)}</div>${lines.map(line => html`<div class="small muted">${line}</div>`)}</div>
+      ${done(x) ? html`<span class="solved" aria-label="Solved">${icons.check}</span>` : chevron}
+    </a>`;
+  };
   return html`<div class="page">
     <${TitleBar} title=${course.title} backTo="/learn" />
     <div class="card pad course-head">
       <img src=${artURL(id)} alt="" />
-      <div class="grow"><strong>${finished ? `${finished.toLocaleString()} of ${data.items.length.toLocaleString()} done` : course.promise}</strong>
-        <span class="meter" aria-hidden="true"><i style=${`width:${finished / data.items.length * 100}%`}></i></span></div>
+      ${titles ? html`<div class="grow">
+          <div class="spread"><strong>${titles[rank].name}</strong><span class="small muted">${finished.toLocaleString()} solved</span></div>
+          <span class="meter" role="progressbar" aria-label="Positions toward the next title" aria-valuenow=${nextTitle ? finished - titles[rank].at : 1} aria-valuemax=${nextTitle ? nextTitle.at - titles[rank].at : 1}>
+            <i style=${`width:${nextTitle ? ((finished - titles[rank].at) / (nextTitle.at - titles[rank].at)) * 100 : 100}%`}></i></span>
+          <span class="small muted">${nextTitle ? `${(nextTitle.at - finished).toLocaleString()} to ${nextTitle.name}` : html`Legend <span class="seal" aria-hidden="true">${icons.check}</span>`}</span>
+        </div>`
+        : html`<div class="grow"><strong>${finished ? `${finished.toLocaleString()} of ${data.items.length.toLocaleString()} done` : course.promise}</strong>
+        <span class="meter" aria-hidden="true"><i style=${`width:${finished / data.items.length * 100}%`}></i></span></div>`}
       <a class="btn primary" href=${`#/learn/practice/${id}/${next.id}`}>${finished ? 'Continue' : 'Start'}</a>
     </div>
     <label class="search section"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
-      <input type="search" placeholder=${course.kind === 'moment' ? 'Player, event or opening' : 'Find an idea'} value=${query} onInput=${e => { setQuery(e.target.value); setShown(60); }} aria-label="Search this course" /></label>
-    <div class="card list section">
-      ${list.length ? list.slice(0, shown).map(x => html`<a href=${`#/learn/practice/${id}/${x.id}`}>
-        <div class="grow"><div style="font-weight:600">${itemTitle(id, x, data.players)}</div><div class="small muted">${itemDetail(id, x)}</div></div>
-        ${done(x) ? html`<span style="color:var(--good);width:22px;height:22px;flex:none" aria-label="Done">${icons.check}</span>` : chevron}
-      </a>`) : html`<div class="empty">Nothing matches “${query.trim()}”.</div>`}
+      <input type="search" placeholder=${course.kind === 'moment' ? 'Idea, player or event' : 'Find an idea'} value=${query} onInput=${e => { setQuery(e.target.value); setShown(60); }} aria-label="Search this course" /></label>
+    ${own.length ? html`<h3 class="list-heading">From your openings</h3>
+      <div class="card list positions">${own.map(r => row(r.item, r.opening))}</div>
+      <h3 class="list-heading">All positions</h3>` : null}
+    <div class="spread list-count">
+      <span class="small muted">${plural(list.length, 'position')}</span>
+      <span class=${cx('filter-chip', filterLabel && 'on')}><${Menu} label=${filterLabel ? `Filter: ${filterLabel}` : 'Filter'} icon=${html`${icons.filter}${filterLabel ? html`<span>${filterLabel}</span>` : null}`} items=${menu} /></span>
+    </div>
+    <div class="card list positions">
+      ${list.length ? list.slice(0, shown).map(x => row(x)) : html`<div class="empty">${q ? 'No matching positions.' : show === 'solved' ? 'Solved positions stay here.' : 'Everything is solved.'}</div>`}
     </div>
     ${list.length > shown ? html`<button class="btn quiet section" style="width:100%" onClick=${() => setShown(shown + 120)}>Show more</button>` : null}
   </div>`;
@@ -340,8 +463,7 @@ function MomentPlayer({ id, entry: item, progressKey, title, nav, players }) {
     setMoves([]); setAnswer(null); setDone(false); setHint(0); setCoach(opening());
   }
   const marks = hintMarks(hint, expected);
-  const name = key => players?.[key]?.name ?? key;
-  const info = [item.white ? `${name(item.white)} – ${name(item.black)}` : null, itemDetail(id, item)].filter(Boolean).join(' · ');
+  const info = [id === 'opening' ? item.opening : null, ...itemDetail(id, item, players)].filter(Boolean).join(' · ');
   return html`<${PracticeFrame} title=${title} nav=${nav} fen=${fen} side=${side} movable=${playable} onMove=${move}
     lastMove=${all[all.length - 1]} arrows=${marks.arrows} highlights=${marks.highlights} coach=${coach} info=${info}
     actions=${html`<${Actions} playing=${busy || intro} done=${done} hint=${hint} canHint=${Boolean(expected) && hint < 2}
