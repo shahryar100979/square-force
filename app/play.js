@@ -72,6 +72,16 @@ export function PlayHome() {
   </div>`;
 }
 
+const SETUP_DEFAULTS = { mode: 'computer', strength: 1000, color: 'w', clock: '10+0', allowUndo: true, allowHints: true, root: START };
+const MODE_ICONS = {
+  solo: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg>`,
+  computer: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor"/></svg>`,
+  two: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.9-6.5 6.5-6.5s6.5 2.7 6.5 6.5"/><circle cx="17" cy="9" r="3"/><path d="M17 13.5c2.8 0 5 2.2 5 5.5"/></svg>`,
+};
+const CLOCK_TINTS = { Bullet: '#b77a3a', Blitz: '#c0623f', Rapid: '#3b8062', Classical: '#5a6f9a', Untimed: 'var(--muted)' };
+const SETUP_TITLES = { solo: 'Solo Practice', computer: 'Play Computer', two: 'Two Players' };
+
+/** Play a game, as the apps' setup page (`PlaySetupView.swift`). */
 function NewGame() {
   const saved = current.get();
   const [mode, setMode] = useState(saved.mode ?? 'computer');
@@ -79,46 +89,215 @@ function NewGame() {
   const [color, setColor] = useState(saved.color ?? 'w');
   const [clock, setClock] = useState(saved.clock ?? '10+0');
   const [allowUndo, setAllowUndo] = useState(saved.allowUndo ?? true);
-  const [fen, setFen] = useState('');
+  const [allowHints, setAllowHints] = useState(saved.allowHints ?? true);
+  const [root, setRoot] = useState(saved.root ?? START);
+  const [editing, setEditing] = useState(false);
+  const [clockInfo, setClockInfo] = useState(false);
+  const style = feedbackStyle(mode, useStore(prefs));
   const index = LEVELS.findIndex(l => l.strength === strength);
-  const root = fen.trim() ? (() => { try { const g = new Chess(fen.trim()); return outcome(g) ? null : g.fen(); } catch { return null; } })() : START;
   const control = TIME_CONTROLS.find(c => c.id === clock) ?? TIME_CONTROLS[0];
   const timed = mode !== 'solo' && control.minutes > 0;
+  if (editing) return html`<${PositionEditor} fen=${root} flipped=${mode !== 'solo' && color === 'b'} onCancel=${() => setEditing(false)} onDone=${fen => { setRoot(fen); setEditing(false); }} />`;
+  function reset() {
+    setMode(SETUP_DEFAULTS.mode); setStrength(SETUP_DEFAULTS.strength); setColor(SETUP_DEFAULTS.color); setClock(SETUP_DEFAULTS.clock);
+    setAllowUndo(true); setAllowHints(true); setRoot(START);
+  }
   function start() {
-    if (!root) return;
-    const side = mode !== 'computer' ? 'w' : color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
+    const side = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     const ms = control.minutes * 60000;
-    current.set({ strength, color, mode, clock, allowUndo, game: { id: 'here-' + crypto.randomUUID(), mode, root, moves: [], color: side, strength,
-      started: new Date().toISOString(), hints: 0, takebacks: 0, allowUndo: mode !== 'two' || allowUndo,
+    current.set({ strength, color, mode, clock, allowUndo, allowHints, root, game: { id: 'here-' + crypto.randomUUID(), mode, root, moves: [], color: mode === 'computer' ? side : 'w', bottom: mode === 'two' ? side : 'w', strength,
+      started: new Date().toISOString(), hints: 0, takebacks: 0, allowUndo, allowHints: mode !== 'two' && allowHints,
       clock: timed ? { preset: control.id, w: ms, b: ms, increment: control.increment * 1000, since: null } : null } });
     if (mode === 'computer') engineNewGame().catch(() => {});
     closeDialog();
     go('/play/computer');
   }
-  return html`<div class="stack">
-    <h2>New game</h2>
-    <div class="stack" style="gap:6px">
-      <div class="segmented" role="group" aria-label="Play mode">
-        ${MODES.map(m => html`<button aria-pressed=${mode === m.id} onClick=${() => setMode(m.id)}>${m.title}</button>`)}
-      </div>
-      ${MODES.find(m => m.id === mode).hint ? html`<span class="small muted">${MODES.find(m => m.id === mode).hint}</span>` : null}
+  const order = ['words', 'icon', 'off'], next = order[(order.indexOf(style) + 1) % 3];
+  const styleInfo = FEEDBACK_STYLES.find(f => f.id === style) ?? FEEDBACK_STYLES[0];
+  const turn = root.split(' ')[1] === 'b' ? 'Black' : 'White';
+  return html`<div class="stack play-setup">
+    <div class="spread row"><h2>Play a game</h2><button class="btn small quiet" onClick=${reset} aria-label="Reset game setup">Reset</button></div>
+    <div class="setup-card stack" style="gap:8px">
+      <strong class="small">Play mode</strong>
+      <div class="mode-tiles" role="group" aria-label="Play mode">${MODES.map(m => html`<button class=${'mode-tile' + (mode === m.id ? ' on' : '')} aria-pressed=${mode === m.id}
+          title=${m.hint} onClick=${() => setMode(m.id)}><span class="mode-icon">${MODE_ICONS[m.id]}</span><span>${SETUP_TITLES[m.id]}</span></button>`)}</div>
+      ${mode === 'solo' ? html`<p class="small muted center">Play both sides with hints and analysis</p>` : html`<div class="spread row" style="gap:12px">
+        <strong class="small">${mode === 'computer' ? 'Your side' : 'Sides'}</strong>
+        <div class="segmented" role="group" aria-label=${mode === 'computer' ? 'Your side' : 'Sides'} style="width:226px">
+          ${[['w', 'White'], ['random', 'Random'], ['b', 'Black']].map(([id, name]) => html`<button aria-pressed=${color === id} onClick=${() => setColor(id)}
+            title=${id === 'random' ? 'Chooses your side when the game starts' : `Places ${name} at the bottom of the board`}>${name}</button>`)}
+        </div></div>`}
+      ${mode === 'computer' ? html`<div class="stack" style="gap:4px"><div class="spread row"><strong class="small">Computer strength</strong><span class="small">${LEVELS[index]?.title} · ${levelLabel(strength)}</span></div>
+        <input type="range" min="0" max=${LEVELS.length - 1} step="1" value=${index < 0 ? 1 : index} onInput=${e => setStrength(LEVELS[+e.target.value].strength)} aria-label="Computer level" /></div>` : null}
     </div>
-    ${mode === 'computer' ? html`
-      <div class="stack" style="gap:6px"><div class="spread row"><strong>Computer</strong><span class="muted small">${LEVELS[index]?.title} · ${levelLabel(strength)}</span></div>
-        <input type="range" min="0" max=${LEVELS.length - 1} step="1" value=${index < 0 ? 1 : index} onInput=${e => setStrength(LEVELS[+e.target.value].strength)} aria-label="Computer level" /></div>
-      <div class="segmented" role="group" aria-label="Your color">
-        ${[['w', 'White'], ['random', 'Random'], ['b', 'Black']].map(([id, name]) => html`<button aria-pressed=${color === id} onClick=${() => setColor(id)}>${name}</button>`)}
-      </div>` : null}
-    ${mode === 'two' ? html`<label class="spread row"><strong>Allow undo</strong><${Toggle} on=${allowUndo} onChange=${setAllowUndo} /></label>` : null}
-    ${mode !== 'solo' ? html`<label class="spread row"><strong>Time control</strong>
-      <select class="pill" value=${clock} onChange=${e => setClock(e.target.value)} aria-label="Time control">
-        ${TIME_CONTROLS.map(c => html`<option value=${c.id}>${controlLabel(c)}</option>`)}</select></label>` : null}
-    <details><summary class="small" style="cursor:pointer">Start from a position</summary>
-      <input class="field" style="margin-top:8px;width:100%" placeholder="Paste a FEN" value=${fen} onInput=${e => setFen(e.target.value)} aria-label="Starting position (FEN)" />
-      ${fen.trim() && !root ? html`<p class="small" style="color:var(--bad);margin-top:4px">That isn’t a playable position.</p>` : null}
-      ${fen.trim() && root ? html`<div style="width:140px;margin-top:8px"><${Thumb} fen=${root} /></div>` : null}
-    </details>
-    <button class="btn primary wide" onClick=${start} disabled=${!root}>${mode === 'solo' ? 'Start' : 'Play'}</button>
+    ${mode !== 'solo' ? html`<div class="setup-card stack" style="gap:10px">
+      <div class="spread row"><strong class="small">Time control</strong>
+        <span class="row" style="gap:2px"><span class="tiny muted" aria-label="Minutes per player plus seconds added after each move">min + sec/move</span>
+          <button class="icon-btn small" aria-label="Explain clock notation" aria-expanded=${clockInfo} onClick=${() => setClockInfo(!clockInfo)}>${icons.info}</button></span></div>
+      ${clockInfo ? html`<div class="clock-info small"><strong>Minutes + seconds</strong><span>10 + 0 = 10 minutes each, no extra time.</span><span>3 + 2 = 3 minutes each, plus 2 seconds after every move.</span>
+        <button class="btn small" onClick=${() => setClockInfo(false)}>Got it</button></div>` : null}
+      <div class="clock-tiles">${[...TIME_CONTROLS.filter(c => c.minutes), ...TIME_CONTROLS.filter(c => !c.minutes)].map(c => html`<button class=${'clock-tile' + (clock === c.id ? ' on' : '')}
+          aria-pressed=${clock === c.id} onClick=${() => setClock(c.id)}
+          aria-label=${c.minutes ? `${c.category}, ${plural(c.minutes, 'minute')} plus ${plural(c.increment, 'second')} per move` : 'Untimed'}>
+        <span class="clock-dot" style=${`color:${CLOCK_TINTS[c.category]}`}>${c.category === 'Untimed' ? '∞' : '●'}</span>
+        <span>${c.category}</span><span class="tiny">${c.minutes ? `${c.minutes} + ${c.increment}` : 'No clock'}</span></button>`)}</div>
+    </div>` : null}
+    <div class="assist-tiles">
+      <button class="btn tile" onClick=${() => chooseFeedback(next, mode)} aria-label="Move feedback" aria-pressed=${style !== 'off'}>
+        <span class=${'tile-icon feedback ' + style}>${icons['feedback' + styleInfo.title]}</span><span>Feedback<small>${styleInfo.title}</small></span></button>
+      ${mode !== 'two' ? html`<button class="btn tile" onClick=${() => setAllowHints(!allowHints)} aria-label="Move hints" aria-pressed=${allowHints}>
+        <span class="tile-icon">${icons.bulb}</span><span>Hints<small>${allowHints ? 'On' : 'Off'}</small></span></button>` : null}
+      <button class="btn tile" onClick=${() => setAllowUndo(!allowUndo)} aria-label="Allow undo" aria-pressed=${allowUndo}>
+        <span class="tile-icon">${icons.undo}</span><span>Undo<small>${allowUndo ? 'On' : 'Off'}</small></span></button>
+    </div>
+    <div class="setup-card row" style="gap:12px">
+      <div style="width:52px;flex:none"><${Thumb} fen=${root} orientation=${mode !== 'solo' && color === 'b' ? 'b' : 'w'} /></div>
+      <div class="grow"><strong class="small">Starting position</strong><div class="small muted">${root === START ? 'Standard position' : `Custom · ${turn} to move`}</div></div>
+      <button class="btn small" onClick=${() => setEditing(true)} aria-label="Edit starting position" title="Arrange pieces or paste a position">${icons.edit} Edit</button>
+    </div>
+    <button class="btn primary wide" onClick=${start}>${mode === 'solo' ? 'Start practice' : 'Start game'}</button>
+  </div>`;
+}
+
+/** The apps' confirmation alert: a title, one line, Cancel and the action. */
+function Confirm({ title, text, action, onConfirm }) {
+  return html`<div class="stack" role="alertdialog" aria-label=${title}>
+    <h2>${title}</h2>${text ? html`<p class="muted">${text}</p>` : null}
+    <div class="row" style="gap:8px"><button class="btn grow" onClick=${closeDialog}>Cancel</button>
+      <button class="btn danger grow" onClick=${() => { closeDialog(); onConfirm(); }}>${action}</button></div>
+  </div>`;
+}
+
+const pieceName = p => (p === p.toUpperCase() ? 'white ' : 'black ') + PIECE_NAMES[p.toLowerCase()];
+function boardOf(fen) {
+  const board = {};
+  fen.split(' ')[0].split('/').forEach((row, r) => {
+    let f = 0;
+    for (const ch of row) { if (/\d/.test(ch)) f += +ch; else { board['abcdefgh'[f] + (8 - r)] = ch; f++; } }
+  });
+  return board;
+}
+function fenOf(board, turn, castling) {
+  const rows = [];
+  for (let r = 8; r >= 1; r--) {
+    let row = '', gap = 0;
+    for (const f of 'abcdefgh') { const p = board[f + r]; if (!p) gap++; else { if (gap) row += gap; gap = 0; row += p; } }
+    rows.push(row + (gap ? gap : ''));
+  }
+  const rights = ['K', 'Q', 'k', 'q'].filter(c => castling.includes(c) && canCastle(board, c)).join('') || '-';
+  return `${rows.join('/')} ${turn} ${rights} - 0 1`;
+}
+function canCastle(board, right) {
+  const white = right === right.toUpperCase(), rank = white ? 1 : 8;
+  return board['e' + rank] === (white ? 'K' : 'k') && board[(right.toLowerCase() === 'k' ? 'h' : 'a') + rank] === (white ? 'R' : 'r');
+}
+/** Why a position can't be played yet, in the order a player would fix it. */
+function positionIssues(board, turn) {
+  const pieces = Object.entries(board), count = p => pieces.filter(([, x]) => x === p).length;
+  const issues = [];
+  if (count('K') !== 1) issues.push(count('K') ? 'White has more than one king.' : 'White needs a king.');
+  if (count('k') !== 1) issues.push(count('k') ? 'Black has more than one king.' : 'Black needs a king.');
+  if (pieces.some(([sq, p]) => p.toLowerCase() === 'p' && (sq[1] === '1' || sq[1] === '8'))) issues.push('Pawns can’t stand on the first or last rank.');
+  if (count('P') > 8 || count('p') > 8) issues.push('A side can have at most 8 pawns.');
+  if (!issues.length) {
+    try {
+      const other = new Chess(fenOf(board, turn === 'w' ? 'b' : 'w', []));
+      if (other.inCheck()) issues.push(`${turn === 'w' ? 'Black' : 'White'} is in check but it’s ${turn === 'w' ? 'White' : 'Black'}’s move.`);
+      else { const g = new Chess(fenOf(board, turn, [])); if (outcome(g)) issues.push('This position is already over.'); }
+    } catch (error) { issues.push('That isn’t a playable position.'); }
+  }
+  return issues;
+}
+
+/** The starting-position editor (`PositionSetupView.swift`): place, erase and move pieces, side to move, castling, FEN. */
+function PositionEditor({ fen, flipped: startFlipped, onCancel, onDone }) {
+  const [board, setBoard] = useState(() => boardOf(fen));
+  const [turn, setTurn] = useState(fen.split(' ')[1] === 'b' ? 'b' : 'w');
+  const [castling, setCastling] = useState(() => (fen.split(' ')[2] ?? '-').replace('-', ''));
+  const [undo, setUndo] = useState([]);
+  const [brush, setBrush] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [flipped, setFlipped] = useState(startFlipped);
+  const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [pasting, setPasting] = useState(false);
+  const change = (next = {}) => {
+    setUndo(u => [...u.slice(-39), { board, turn, castling }]);
+    if (next.board) setBoard(next.board);
+    if (next.turn) setTurn(next.turn);
+    if (next.castling != null) setCastling(next.castling);
+    setError(''); setCopied(false);
+  };
+  const load = text => {
+    try { const g = new Chess(text.trim()); const f = g.fen(); change({ board: boardOf(f), turn: f.split(' ')[1], castling: f.split(' ')[2].replace('-', '') }); setBrush(null); setSelected(null); setPasting(false); }
+    catch { setError('That isn’t a FEN position.'); }
+  };
+  function tap(square) {
+    if (brush) {
+      const next = { ...board };
+      if (brush === '.') delete next[square]; else next[square] = brush;
+      change({ board: next });
+      return;
+    }
+    if (selected) {
+      if (selected !== square && board[selected]) { const next = { ...board }; next[square] = next[selected]; delete next[selected]; change({ board: next }); }
+      setSelected(null);
+    } else if (board[square]) setSelected(square);
+  }
+  function choose(piece) {
+    setBrush(piece);
+    if (selected && piece) { const next = { ...board }; if (piece === '.') delete next[selected]; else next[selected] = piece; change({ board: next }); setSelected(null); }
+  }
+  const issues = positionIssues(board, turn);
+  const instruction = brush ? (brush === '.' ? 'Tap a piece to erase it.' : `Place ${pieceName(brush)}.`) : selected ? `${selected} · Choose a piece to place, or tap a square to move it.` : 'Choose a piece, then tap a square. Tap a piece, then a square, to move it.';
+  const orientation = flipped ? 'b' : 'w';
+  const squares = [];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) squares.push(orientation === 'w' ? 'abcdefgh'[x] + (8 - y) : 'abcdefgh'[7 - x] + (y + 1));
+  const flagged = new Set(Object.entries(board).filter(([sq, p]) => p.toLowerCase() === 'p' && (sq[1] === '1' || sq[1] === '8')).map(([sq]) => sq));
+  const tool = (label, icon, onClick, disabled = false) => html`<button class="btn small tool" onClick=${onClick} disabled=${disabled}>${icon}<span>${label}</span></button>`;
+  return html`<div class="stack position-editor" data-testid="startingPositionEditor">
+    <div class="spread row"><button class="btn small quiet" onClick=${onCancel}>Cancel</button><h2>Starting position</h2><span style="width:64px"></span></div>
+    <div class="editor-tools">
+      ${tool('Standard', '♙', () => { change({ board: boardOf(START), turn: 'w', castling: 'KQkq' }); setBrush(null); setSelected(null); })}
+      ${tool('Clear', '⌫', () => { change({ board: {}, castling: '' }); setBrush(null); setSelected(null); })}
+      ${tool('Undo', icons.undo, () => { const last = undo.at(-1); if (!last) return; setUndo(undo.slice(0, -1)); setBoard(last.board); setTurn(last.turn); setCastling(last.castling); setSelected(null); setError(''); }, !undo.length)}
+      ${tool('Flip', icons.flip, () => setFlipped(!flipped))}
+    </div>
+    <div class="editor-main">
+      <div class="stack" style="gap:6px;min-width:0">
+        <div class="edit-board" role="grid" aria-label="Starting position board">${squares.map((square, i) => {
+          const piece = board[square], dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
+          return html`<button class=${'edit-sq ' + (dark ? 'dark' : 'light') + (selected === square ? ' sel' : '') + (flagged.has(square) ? ' flag' : '')}
+              aria-label=${square + (piece ? ', ' + pieceName(piece) : ', empty')} onClick=${() => tap(square)}>
+            ${piece ? html`<img src=${new URL(`./pieces/${piece === piece.toUpperCase() ? 'w' : 'b'}${piece.toLowerCase()}.svg`, import.meta.url).href} alt="" draggable="false" />` : null}</button>`;
+        })}</div>
+        <p class="tiny muted">${instruction}</p>
+      </div>
+      <div class="palette" role="group" aria-label="Pieces">
+        ${['K', 'Q', 'R', 'B', 'N', 'P'].map(p => [p, p.toLowerCase()]).flat().map(p => html`<button class=${'pal' + (brush === p ? ' on' : '')} aria-pressed=${brush === p}
+            aria-label=${'Place ' + pieceName(p)} onClick=${() => choose(p)}><img src=${new URL(`./pieces/${p === p.toUpperCase() ? 'w' : 'b'}${p.toLowerCase()}.svg`, import.meta.url).href} alt="" /></button>`)}
+        <button class=${'pal word' + (brush === '.' ? ' on' : '')} aria-pressed=${brush === '.'} onClick=${() => choose('.')}>Erase</button>
+        <button class=${'pal word' + (brush == null ? ' on' : '')} aria-pressed=${brush == null} onClick=${() => { setBrush(null); setSelected(null); }}>Move</button>
+      </div>
+    </div>
+    <div class="setup-card stack" style="gap:8px">
+      <div class="spread row"><strong class="small">To move</strong>
+        <div class="segmented" role="group" aria-label="Side to move" style="width:200px">${[['w', 'White'], ['b', 'Black']].map(([id, name]) => html`<button aria-pressed=${turn === id}
+          onClick=${() => turn !== id && change({ turn: id })} title=${name + ' moves first'}>${name}</button>`)}</div></div>
+      <hr />
+      <strong class="small">Castling</strong>
+      <div class="castling">${[['White', ['K', 'Q']], ['Black', ['k', 'q']]].map(([side, rights]) => html`<div><span class="tiny muted">${side}</span>
+        <div class="segmented">${rights.map(right => { const on = castling.includes(right), available = canCastle(board, right) || on; return html`<button aria-pressed=${on} disabled=${!available}
+          aria-label=${side + (right.toLowerCase() === 'k' ? ' kingside castling' : ' queenside castling')}
+          onClick=${() => change({ castling: on ? castling.replace(right, '') : castling + right })}>${right.toLowerCase() === 'k' ? 'Kingside' : 'Queenside'}</button>`; })}</div></div>`)}</div>
+    </div>
+    <div class="editor-tools two">
+      ${tool('Paste FEN', '⎘', async () => { try { const text = await navigator.clipboard.readText(); if (text.trim()) load(text); else setError('Copy a FEN position first.'); } catch { setPasting(true); } })}
+      ${tool(copied ? 'Copied' : 'Copy FEN', copied ? icons.check : '⧉', async () => { try { await navigator.clipboard.writeText(fenOf(board, turn, castling)); setCopied(true); } catch { setError('Copying isn’t allowed here.'); } })}
+    </div>
+    ${pasting ? html`<input class="field" placeholder="Paste a FEN" aria-label="Starting position (FEN)" onChange=${e => load(e.target.value)} />` : null}
+    <div class="issues" aria-live="polite">${error ? html`<p class="small warn">${error}</p>` : issues.slice(0, 2).map(text => html`<p class="small warn">${text}</p>`)}</div>
+    <button class="btn primary wide" disabled=${issues.length > 0} onClick=${() => onDone(fenOf(board, turn, castling))}>Use this position</button>
   </div>`;
 }
 
@@ -300,7 +479,7 @@ export function ComputerGame() {
     };
     const { openingOf } = await import('./openings.js');
     record.opening = rootOf(g) === START ? openingOf(START, g.moves)?.name ?? null : null;
-    setEnded({ record, word: outcomeWord, reason, mode: kind });
+    setEnded({ record, word: outcomeWord, reason, mode: kind, bottom: g.bottom });
     playSound('end');
     if (resultText !== '*') import('./music.js').then(m => m.playOutcome(kind === 'computer' ? outcomeWord : resultText === '1/2-1/2' ? 'draw' : 'win'));
     if (g.moves.length >= 2) await saveGame(record);
@@ -368,7 +547,10 @@ export function ComputerGame() {
   }
   function resign() {
     const side = mode === 'computer' ? game.color : turn;
-    if (!confirm(mode === 'computer' ? 'Resign this game?' : `${side === 'w' ? 'White' : 'Black'} resigns?`)) return;
+    openDialog(() => html`<${Confirm} title=${mode === 'computer' ? 'Resign this game?' : `Resign as ${side === 'w' ? 'White' : 'Black'}?`}
+      text="Your moves and analysis will stay in your library." action="Resign" onConfirm=${() => resigned(side)} />`);
+  }
+  function resigned(side) {
     abort.current?.abort();
     const winner = side === 'w' ? 'b' : 'w';
     // A winner without mating material can't win: the game is drawn.
@@ -402,7 +584,7 @@ export function ComputerGame() {
   }
   const won = { win: 'You won', loss: 'You lost', draw: 'Draw' };
   if (ended) {
-    const base = ended.mode === 'computer' ? ended.record.color : 'w';
+    const base = ended.mode === 'computer' ? ended.record.color : ended.mode === 'two' ? ended.bottom ?? 'w' : 'w';
     const orientation = flipped ? (base === 'w' ? 'b' : 'w') : base;
     const r = ended.record.result;
     const title = ended.mode === 'computer' ? won[ended.word] : r === '*' ? 'Practice ended' : r === '1/2-1/2' ? 'Draw' : r === '1-0' ? 'White won' : 'Black won';
@@ -416,7 +598,7 @@ export function ComputerGame() {
         </div>`} />`;
   }
   if (!game) return html`<div class="page"><${TitleBar} title="Play" backTo="/play" /><div class="card pad stack"><p>No game in progress.</p><${NewGame} /></div></div>`;
-  const base = mode === 'computer' ? game.color : 'w';
+  const base = mode === 'computer' ? game.color : mode === 'two' ? game.bottom ?? 'w' : 'w';
   const orientation = flipped ? (base === 'w' ? 'b' : 'w') : base;
   const shownMoves = view != null ? game.moves.slice(0, view) : game.moves;
   const fen = replay(root, shownMoves).fen();
@@ -430,7 +612,7 @@ export function ComputerGame() {
   const line = side => html`<div class="player-line spread row"><span>${label(side)}</span>${clockFor(side)}</div>`;
   const best = analysis?.lines?.[0];
   const score = best ? (Math.abs(best.score) >= 999000 ? `${best.score > 0 ? '' : '−'}M${Math.ceil((1000000 - Math.abs(best.score)) / 2)}` : `${best.score >= 0 ? '+' : ''}${(best.score / 100).toFixed(2)}`) : null;
-  const canUndo = game.moves.length && view == null && (mode !== 'two' || game.allowUndo);
+  const canUndo = game.moves.length && view == null && game.allowUndo !== false;
   const canHint = mode !== 'two' && !thinking && !computerTurn && view == null && !result && (hint?.ply !== game.moves.length || hint.step < 3);
   // The grade feedback talks about: against the computer it stays with the player's own move while the reply is on the board.
   const feedbackPly = mode === 'computer' && game.moves.length && replay(root, game.moves.slice(0, -1)).turn() !== game.color ? game.moves.length - 1 : game.moves.length;
@@ -464,7 +646,7 @@ export function ComputerGame() {
     { label: 'Flip board', icon: icons.flip, onSelect: () => setFlipped(!flipped) },
     { label: 'Board & pieces', icon: icons.palette, onSelect: () => openDialog(() => html`<div class="stack"><h2>Board & pieces</h2><${BoardStyleOptions} /><button class="btn primary wide" onClick=${closeDialog}>Done</button></div>`) },
     mode === 'solo' ? 'divider' : null,
-    mode === 'solo' ? { label: 'End practice', icon: icons.flag, danger: true, onSelect: () => { if (confirm('End this practice game?')) finish('*', 'Ended'); } } : null,
+    mode === 'solo' ? { label: 'End practice', icon: icons.flag, danger: true, onSelect: () => openDialog(() => html`<${Confirm} title="End practice?" text="Your moves stay in your library." action="End practice" onConfirm=${() => finish('*', 'Ended')} />`) } : null,
   ]} />`;
   return html`<${BoardFrame} title=${MODES.find(m => m.id === mode)?.title ?? 'Play'} backTo="/play" right=${{ wide: true, content: html`${endMenu}${gameMenu}` }}
     board=${html`${line(top)}
@@ -483,7 +665,7 @@ export function ComputerGame() {
         : html`<div class="board-actions">
         <button class="btn tile" onClick=${() => chooseFeedback(nextFeedback, mode)} aria-label="Move feedback" aria-pressed=${feedback !== 'off'}
           title=${feedbackInfo.explanation + '. Tap for ' + nextFeedback + '.'}><span class=${'tile-icon feedback ' + feedback}>${icons['feedback' + feedbackInfo.title]}</span><span>Feedback<small>${feedbackInfo.title}</small></span></button>
-        ${mode !== 'two' ? html`<button class="btn tile" onClick=${showHint} disabled=${!canHint}><span class="tile-icon">${icons.bulb}</span><span>Hint${hintShown ? html`<small>${hintShown.step} of 3</small>` : null}</span></button>` : null}
-        ${mode !== 'two' || game.allowUndo ? html`<button class="btn tile" onClick=${takeback} disabled=${!canUndo}><span class="tile-icon">${icons.undo}</span><span>Undo</span></button>` : null}
+        ${mode !== 'two' && game.allowHints !== false ? html`<button class="btn tile" onClick=${showHint} disabled=${!canHint}><span class="tile-icon">${icons.bulb}</span><span>Hint${hintShown ? html`<small>${hintShown.step} of 3</small>` : null}</span></button>` : null}
+        ${game.allowUndo !== false ? html`<button class="btn tile" onClick=${takeback} disabled=${!canUndo}><span class="tile-icon">${icons.undo}</span><span>Undo</span></button>` : null}
       </div>`}`} />`;
 }
