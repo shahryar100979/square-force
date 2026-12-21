@@ -12,7 +12,7 @@ export const LIMITS = { lessons: 10, reviews: 2, bonusLessons: 3, bonusReviews: 
 export const DEVICE = readDevice('device', null) ?? (() => { const id = 'web-' + crypto.randomUUID().slice(0, 8); writeDevice('device', id); return id; })();
 
 /** done: id → first date; started: id → first date; watched: id → true (a watched solution never solves it). */
-export const lessons = persisted('lessons', { done: {}, started: {}, watched: {}, recalled: {} });
+export const lessons = persisted('lessons', { done: {}, started: {}, watched: {}, recalled: {}, marked: {}, resume: {} });
 /**
  * solved: clean solves; completed: finished at all; failed: last miss — each id → date.
  * counts: day → { device → puzzles completed }; recent/review/exposed choose the next puzzle;
@@ -66,13 +66,31 @@ export function startLesson(id) {
 }
 export function finishLesson(id) {
   const value = lessons.get();
-  if (!value.done[id]) lessons.set({ ...value, done: { ...value.done, [id]: new Date().toISOString() } });
+  const { [id]: mark, ...marked } = value.marked ?? {};
+  // Finishing again after a reset counts as studied again.
+  if (!value.done[id] || mark === false) lessons.set({ ...value, done: value.done[id] ? value.done : { ...value.done, [id]: new Date().toISOString() }, marked: mark === false ? marked : value.marked });
 }
 /** "Try alone" at the end of a lesson: when it was first answered, and whether a hint or a wrong move came first. */
 export function recallLesson(id, assisted) {
   const value = lessons.get();
   if (!value.recalled?.[id]) lessons.set({ ...value, recalled: { ...value.recalled, [id]: { at: new Date().toISOString(), assisted } } });
 }
+/** Marks a lesson studied or not by hand (local, as in the apps). Studied lessons count as done everywhere here. */
+export function markStudied(id, studied) {
+  const value = lessons.get();
+  const marked = { ...(value.marked ?? {}), [id]: studied };
+  lessons.set({ ...value, marked, ...(studied && !value.done[id] ? { done: { ...value.done, [id]: new Date().toISOString() } } : {}) });
+}
+/** Starts a lesson from the beginning; practice scores and the first finish date are kept. */
+export function resetStudy(id) {
+  const value = lessons.get();
+  const { [id]: _r, ...recalled } = value.recalled ?? {};
+  const { [id]: _w, ...watched } = value.watched ?? {};
+  const { [id]: _p, ...resume } = value.resume ?? {};
+  // Done dates sync as first finishes and stay; here the lesson shows as not studied until finished again.
+  lessons.set({ ...value, recalled, watched, resume, marked: { ...(value.marked ?? {}), [id]: false } });
+}
+
 export function watchedLesson(id) {
   const value = lessons.get();
   if (!value.watched[id]) lessons.set({ ...value, watched: { ...value.watched, [id]: true } });

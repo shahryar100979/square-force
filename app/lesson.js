@@ -13,6 +13,7 @@ export function LessonPage({ id }) {
   const { data: alternatives } = useData('./data/alternatives.json');
   const [allowed, setAllowed] = useState(null);
   const [trying, setTrying] = useState(false);
+  const [round, setRound] = useState(0);
   const lesson = list?.find(l => l.id === id);
   useEffect(() => {
     if (!lesson) return;
@@ -32,8 +33,8 @@ export function LessonPage({ id }) {
     ? html`<${TaskLesson} key=${'recall-' + lesson.id} lesson=${lesson} tasks=${[lesson.recall]} recall=${true} next=${next} backTo=${backTo} onBack=${() => setTrying(false)} />`
     : html`<${LineRecall} key=${'recall-' + lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} onBack=${() => setTrying(false)} />`;
   return lesson.tasks
-    ? html`<${TaskLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} onTry=${onTry} />`
-    : html`<${LineLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} onTry=${onTry} />`;
+    ? html`<${TaskLesson} key=${lesson.id + round} lesson=${lesson} next=${next} backTo=${backTo} onTry=${onTry} onRestart=${() => setRound(round + 1)} />`
+    : html`<${LineLesson} key=${lesson.id + round} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} onTry=${onTry} onRestart=${() => setRound(round + 1)} />`;
 }
 
 // "Try alone", as on iPhone: once a lesson is finished the first time, the learner answers one position without
@@ -96,6 +97,8 @@ function LineRecall({ lesson, next, backTo, alternatives, onBack }) {
 }
 
 /** The frame every board page shares: the board, then the coach and controls in fixed slots. */
+const restartButton = onRestart => onRestart ? html`<button class="icon-btn" aria-label="Restart lesson" title="Restart lesson" onClick=${onRestart}>${icons.undo}</button>` : null;
+
 export function BoardFrame({ title, backTo, board, side, right }) {
   return html`<div class="page wide">
     <${TitleBar} title=${title} backTo=${backTo} right=${right} />
@@ -127,7 +130,7 @@ export function MoveStrip({ root, moves, ply = moves.length, onSelect, grades })
 import { GRADE_COLORS } from './board.js';
 function gradeColor(label) { return GRADE_COLORS[label] ?? '#999'; }
 
-function LineLesson({ lesson, next, backTo, alternatives, onTry }) {
+function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart }) {
   const root = lesson.fen, line = lesson.example ?? [], side = lessonSide(lesson);
   const [ply, setPly] = useState(0);
   const [temp, setTemp] = useState(null); // a move shown for a moment: {move, kind}
@@ -206,7 +209,7 @@ function LineLesson({ lesson, next, backTo, alternatives, onTry }) {
         <button class="btn" onClick=${() => setHint(true)} disabled=${!learnerTurn || hint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>
         <button class="btn" onClick=${() => { watched.current = true; setPlaying(true); }} disabled=${playing}>Solution</button>
       </div>`;
-  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo}
+  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo} right=${restartButton(onRestart)}
     board=${html`<div style="position:relative"><${Board} fen=${fen} orientation=${side} movable=${learnerTurn && !temp && !playing ? side : null}
       onMove=${move} lastMove=${lastMove} arrows=${arrows} label=${lesson.title + ' board'} />
       ${!learnerTurn && !done ? html`<span class="turn-note">${turnAt(ply) === 'w' ? 'White' : 'Black'} to move</span>` : null}</div>`}
@@ -272,7 +275,7 @@ function checkTask(task, before, move, after, reply) {
   }
 }
 
-function TaskLesson({ lesson, next, backTo, onTry, onBack, tasks = lesson.tasks, recall = false }) {
+function TaskLesson({ lesson, next, backTo, onTry, onBack, onRestart, tasks = lesson.tasks, recall = false }) {
   const [index, setIndex] = useState(0);
   const [history, setHistory] = useState(null); // {root, moves}
   const [phase, setPhase] = useState('setup'); // setup | move | wrong | solved
@@ -309,7 +312,7 @@ function TaskLesson({ lesson, next, backTo, onTry, onBack, tasks = lesson.tasks,
     orientation=${tasks[0].fen.split(' ')[1]} text="Review the lesson or continue learning." onBack=${onBack} />`;
   if (complete) {
     const last = tasks[tasks.length - 1];
-    return html`<${BoardFrame} title=${lesson.title} backTo=${backTo}
+    return html`<${BoardFrame} title=${lesson.title} backTo=${backTo} right=${restartButton(onRestart)}
       board=${html`<${Board} fen=${history ? replay(history.root, history.moves).fen() : last.fen} orientation=${last.fen.split(' ')[1]} />`}
       side=${html`<${Coach} title="Lesson complete" text=${lesson.focus} tone="good" />
         <div class="board-actions"><button class="btn" onClick=${() => setIndex(0)}>Again</button>
@@ -363,7 +366,7 @@ function TaskLesson({ lesson, next, backTo, onTry, onBack, tasks = lesson.tasks,
 
   const arrows = hint && phase === 'move' && task.hint ? [{ from: task.hint.slice(0, 2), to: task.hint.slice(2, 4) }] : [];
   const last = history?.moves.length ? history.moves[history.moves.length - 1] : null;
-  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo}
+  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo} right=${restartButton(onRestart)}
     board=${html`<${Board} fen=${game.fen()} orientation=${side} movable=${phase === 'move' ? side : null} onMove=${move} lastMove=${last} arrows=${arrows} label=${lesson.title + ' board'} />`}
     side=${html`<${Coach} title=${coach.title} text=${coach.text} tone=${coach.tone} />
       <div class="row" style="justify-content:center;gap:6px" aria-label=${`Step ${index + 1} of ${tasks.length}`}>
