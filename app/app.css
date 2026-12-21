@@ -327,3 +327,7 @@ input[type=range] { width: 100%; accent-color: var(--primary); }
 .pro-tag { font-size: 12px; font-weight: 700; color: var(--pro); border: 1px solid var(--pro); border-radius: 999px; padding: 2px 8px; flex: none; }
 .plan-pro { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); text-decoration: none; color: var(--pro); font-weight: 600; }
 a.btn.disabled { opacity: .4; pointer-events: none; }
+.player-line.spread { justify-content: space-between; }
+.clock { font-variant-numeric: tabular-nums; font-weight: 700; padding: 3px 10px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); min-width: 64px; text-align: center; }
+.clock.running { background: var(--text); color: var(--bg, #fff); }
+.clock.low.running { background: var(--bad); color: #fff; }
