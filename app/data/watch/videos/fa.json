@@ -1,0 +1,855 @@
+[
+  {
+    "id": "video-0035",
+    "youtubeId": "PBcA4TRPa4I",
+    "url": "https://www.youtube.com/watch?v=PBcA4TRPa4I",
+    "title": "آموزش شروع بازی لندن! قسمت اول: دام ها و ایده های اصلی",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "london-system",
+      "openings",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1402,
+    "priority": 45,
+    "featured": false,
+    "shortTitle": "لندن ۱: دام‌ها و ایده‌های اصلی"
+  },
+  {
+    "id": "video-0036",
+    "youtubeId": "6WXSHmRdMow",
+    "url": "https://www.youtube.com/watch?v=6WXSHmRdMow",
+    "title": "آموزش کامل شروع بازی کاتالان!! با این گشایش تبدیل به کابوس میشی برای حریفات",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "positional-chess"
+    ],
+    "subtopics": [
+      "catalan"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1448,
+    "priority": 46,
+    "featured": false,
+    "shortTitle": "آموزش کامل گشایش کاتالان"
+  },
+  {
+    "id": "video-0037",
+    "youtubeId": "u6Gg1xBD2WU",
+    "url": "https://www.youtube.com/watch?v=u6Gg1xBD2WU",
+    "title": "آموزش کامل شروع بازی گامبی اوانس در شطرنج! حمله ای ترین شروع بازی کاسپارف و فیشر و آندرسون ",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "italian-game",
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "evans-gambit"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1930,
+    "priority": 47,
+    "featured": false,
+    "shortTitle": "گامبی اوانس: آموزش کامل"
+  },
+  {
+    "id": "video-0038",
+    "youtubeId": "VCbtthk80rw",
+    "url": "https://www.youtube.com/watch?v=VCbtthk80rw",
+    "title": "آموزش شطرنج حرفه ای! بهترین روش‌ حمله به شاه در شطرنج ( حمله پیلزبری)!!!!",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1843,
+    "priority": 48,
+    "featured": false,
+    "shortTitle": "حمله به شاه: روش پیلزبری"
+  },
+  {
+    "id": "video-0039",
+    "youtubeId": "UxU8Oiji5L8",
+    "url": "https://www.youtube.com/watch?v=UxU8Oiji5L8",
+    "title": "آموزش آخر بازی شطرنج || جلسه اول|| جادوی کاپابلانکا",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1243,
+    "priority": 1,
+    "featured": true,
+    "shortTitle": "آخربازی ۱: جادوی کاپابلانکا"
+  },
+  {
+    "id": "video-0040",
+    "youtubeId": "_Blsn_ZVR6Q",
+    "url": "https://www.youtube.com/watch?v=_Blsn_ZVR6Q",
+    "title": "آموزش آخر بازی شطرنج || جلسه پنجم||  استاد تمام آخربازی",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2369,
+    "priority": 50,
+    "featured": false,
+    "shortTitle": "آخربازی ۵: تکنیک‌های استادانه"
+  },
+  {
+    "id": "video-0041",
+    "youtubeId": "bqqJhBa_i08",
+    "url": "https://www.youtube.com/watch?v=bqqJhBa_i08",
+    "title": "آموزش آخر بازی شطرنج || جلسه چهارم||  طرح ریزی",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1122,
+    "priority": 51,
+    "featured": false,
+    "shortTitle": "آخربازی ۴: طرح‌ریزی"
+  },
+  {
+    "id": "video-0042",
+    "youtubeId": "D-_MQXrHM4A",
+    "url": "https://www.youtube.com/watch?v=D-_MQXrHM4A",
+    "title": "آموزش آخر بازی شطرنج|| جلسه سوم|| تبدیل برتری به برد",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1992,
+    "priority": 52,
+    "featured": false,
+    "shortTitle": "آخربازی ۳: تبدیل برتری به برد"
+  },
+  {
+    "id": "video-0043",
+    "youtubeId": "Bb6fAVojCMc",
+    "url": "https://www.youtube.com/watch?v=Bb6fAVojCMc",
+    "title": "از آخر بازی ترسی نداشته باش! اصل شطرنج اونجاست!",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 541,
+    "priority": 53,
+    "featured": false,
+    "shortTitle": "اصول آخربازی بدون ترس"
+  },
+  {
+    "id": "video-0044",
+    "youtubeId": "__mNkMFjoPs",
+    "url": "https://www.youtube.com/watch?v=__mNkMFjoPs",
+    "title": "آموزش آخر بازی شطرنج|| جلسه دوم|| غولی به نام کاپابلانکا",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1953,
+    "priority": 54,
+    "featured": false,
+    "shortTitle": "آخربازی ۲: درس‌های کاپابلانکا"
+  },
+  {
+    "id": "video-0045",
+    "youtubeId": "X5m4PyCDx5g",
+    "url": "https://www.youtube.com/watch?v=X5m4PyCDx5g",
+    "title": "آموزش شطرنج از صفر تا صد ||جلسه چهارم|| اهمیت زمان در شروع بازی",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "fundamentals",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1395,
+    "priority": 55,
+    "featured": false,
+    "shortTitle": "شطرنج ۴: اهمیت زمان در شروع بازی"
+  },
+  {
+    "id": "video-0098",
+    "youtubeId": "mSYge17TOqI",
+    "url": "https://www.youtube.com/watch?v=mSYge17TOqI",
+    "title": "کلاس آموزشی شطرنج پوزیسیونی از مگنوس کارلسن",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1443,
+    "priority": 108,
+    "featured": false,
+    "shortTitle": "شطرنج پوزیسیونی با کارلسن"
+  },
+  {
+    "id": "video-0099",
+    "youtubeId": "-C-Ey898DXM",
+    "url": "https://www.youtube.com/watch?v=-C-Ey898DXM",
+    "title": "محاسبات فوق العاده برترین بازیکن شطرنج جهان مگنوس کارلسن",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "calculation",
+      "tactics",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 692,
+    "priority": 109,
+    "featured": false,
+    "shortTitle": "محاسبه با مگنوس کارلسن"
+  },
+  {
+    "id": "video-0100",
+    "youtubeId": "Bkn4mIZlf4I",
+    "url": "https://www.youtube.com/watch?v=Bkn4mIZlf4I",
+    "title": "تکنیک اصلی مگنوس کارلسن چیست؟ راز پیروزی برترین بازیکن جهان",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1832,
+    "priority": 110,
+    "featured": false,
+    "shortTitle": "تکنیک‌های برنده کارلسن"
+  },
+  {
+    "id": "video-0237",
+    "youtubeId": "N_Mo01T1cwo",
+    "url": "https://www.youtube.com/watch?v=N_Mo01T1cwo",
+    "title": "چگونه در شطرنج پیشرفت کنیم؟ راز ۲۷۰۰ شدن!",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1700,
+    "priority": 237,
+    "featured": false,
+    "shortTitle": "چگونه در شطرنج پیشرفت کنیم؟"
+  },
+  {
+    "id": "video-0238",
+    "youtubeId": "VI-ObZS0nRM",
+    "url": "https://www.youtube.com/watch?v=VI-ObZS0nRM",
+    "title": "آموزش شطرنج حرفه ای! بهترین روش حمله به شاه در شطرنج (روش اشپیلمن)",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "attacking",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1881,
+    "priority": 238,
+    "featured": false,
+    "shortTitle": "حمله به شاه: روش اشپیلمن"
+  },
+  {
+    "id": "video-0239",
+    "youtubeId": "0wfM-xBXPWw",
+    "url": "https://www.youtube.com/watch?v=0wfM-xBXPWw",
+    "title": "آموزش شطرنج حرفه ای: چگونه مثل بابی فیشر شروع بازی را حمله ای بازی کنیم؟؟!",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1100,
+    "priority": 239,
+    "featured": false,
+    "shortTitle": "شروع بازی تهاجمی به سبک فیشر"
+  },
+  {
+    "id": "video-0240",
+    "youtubeId": "k1R3CxsSE-k",
+    "url": "https://www.youtube.com/watch?v=k1R3CxsSE-k",
+    "title": "بهترین شروع بازی شطرنج توسط بابی فیشر!! حمله ای٫ خطرناک و پر از دام و تاکتیک😎😎😎",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "attacking",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1474,
+    "priority": 240,
+    "featured": false,
+    "shortTitle": "شروع بازی فیشر: دام‌ها و تاکتیک‌ها"
+  },
+  {
+    "id": "video-0241",
+    "youtubeId": "lWwmBDDVPek",
+    "url": "https://www.youtube.com/watch?v=lWwmBDDVPek",
+    "title": "آموزش شطرنج حرفه ای! بهترین استراتژی برد سریع در شطرنج",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "strategy",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1130,
+    "priority": 241,
+    "featured": false,
+    "shortTitle": "استراتژی برد سریع در شطرنج"
+  },
+  {
+    "id": "video-0242",
+    "youtubeId": "SCCHHSjrViQ",
+    "url": "https://www.youtube.com/watch?v=SCCHHSjrViQ",
+    "title": "آموزش شطرنج حرفه ای! حمله به شاه با پیاده g به سبک فیشر و کارلسن!!",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "attacking",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1089,
+    "priority": 242,
+    "featured": false,
+    "shortTitle": "حمله به شاه با پیاده g"
+  },
+  {
+    "id": "video-0243",
+    "youtubeId": "VYC6yw2ltms",
+    "url": "https://www.youtube.com/watch?v=VYC6yw2ltms",
+    "title": "آموزش آخربازی در شطرنج! نکات طلایی و صفر تا صد آخربازی پیاده ای در شطرنج",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 842,
+    "priority": 243,
+    "featured": false,
+    "shortTitle": "آخربازی پیاده: اصول و نکات کلیدی"
+  },
+  {
+    "id": "video-0244",
+    "youtubeId": "y7tAM4Y-xwA",
+    "url": "https://www.youtube.com/watch?v=y7tAM4Y-xwA",
+    "title": "با این شروع بازی همیشه دفاع سیسیلی رو نابود کن || پر از دام های خطرناک",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 975,
+    "priority": 244,
+    "featured": false,
+    "shortTitle": "مقابله با دفاع سیسیلی: دام‌های شروع بازی"
+  },
+  {
+    "id": "video-0245",
+    "youtubeId": "iO3JdrA0iAM",
+    "url": "https://www.youtube.com/watch?v=iO3JdrA0iAM",
+    "title": "طرح برنده کاسپارف در شروع بازی ایتالیایی || آموزش طرح ریزی در وسط بازی",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "italian-game",
+      "middlegames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 846,
+    "priority": 245,
+    "featured": false,
+    "shortTitle": "گشایش ایتالیایی: طرح‌ریزی به سبک کاسپارف"
+  },
+  {
+    "id": "video-0246",
+    "youtubeId": "jLFh5-r-Hs8",
+    "url": "https://www.youtube.com/watch?v=jLFh5-r-Hs8",
+    "title": "گامبی مرگبار آلبین || بررسی کل دام ها و شاخه های مهم || بهترین شروع بازی در مقابل گامبی وزیر",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 909,
+    "priority": 246,
+    "featured": false,
+    "shortTitle": "گامبی آلبین: دام‌ها و شاخه‌ها"
+  },
+  {
+    "id": "video-0247",
+    "youtubeId": "uY3sqLeq9wg",
+    "url": "https://www.youtube.com/watch?v=uY3sqLeq9wg",
+    "title": "کشف خطرناک در شروع بازی ایتالیایی || حریفت هر کاری کنه میبری!!!",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "italian-game",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 694,
+    "priority": 247,
+    "featured": false,
+    "shortTitle": "گشایش ایتالیایی: یک ایده تاکتیکی"
+  },
+  {
+    "id": "video-0248",
+    "youtubeId": "zR2WlwOUfZ8",
+    "url": "https://www.youtube.com/watch?v=zR2WlwOUfZ8",
+    "title": "بهترین شروع بازی برای سفید در مقابل دفاع فرانسه و دفاع سیسیلی || هر کاری کنه میبری!",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "french-defense",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1104,
+    "priority": 248,
+    "featured": false,
+    "shortTitle": "سفید در مقابل دفاع فرانسه و سیسیلی"
+  },
+  {
+    "id": "video-0249",
+    "youtubeId": "dx1h_T9bNJE",
+    "url": "https://www.youtube.com/watch?v=dx1h_T9bNJE",
+    "title": "نابود کردن دفاع فرانسه مثل آب خوردن || بهترین شروع بازی برای سفید",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 550,
+    "priority": 249,
+    "featured": false,
+    "shortTitle": "سفید در مقابل دفاع فرانسه"
+  },
+  {
+    "id": "video-0250",
+    "youtubeId": "dtrTbXkkeoY",
+    "url": "https://www.youtube.com/watch?v=dtrTbXkkeoY",
+    "title": "آموزش شروع بازی سیسیلی برای سفید | هجومی، پر از دام و آسان",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 743,
+    "priority": 250,
+    "featured": false,
+    "shortTitle": "سیسیلی برای سفید: شروع بازی هجومی"
+  },
+  {
+    "id": "video-0251",
+    "youtubeId": "kEbQHPbTan0",
+    "url": "https://www.youtube.com/watch?v=kEbQHPbTan0",
+    "title": "آموزش شروع بازی لندن! بهترین شروع بازی در مقابل دفاع هندی شاه",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "london-system",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 982,
+    "priority": 251,
+    "featured": false,
+    "shortTitle": "لندن در مقابل دفاع هندی شاه"
+  },
+  {
+    "id": "video-0252",
+    "youtubeId": "bu9OzC7lbdo",
+    "url": "https://www.youtube.com/watch?v=bu9OzC7lbdo",
+    "title": "شروع بازی لندن برای سفید در مقابل دفاع هلندی || حمله ای، تاکتیکی و پر از دام",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 644,
+    "priority": 252,
+    "featured": false,
+    "shortTitle": "لندن در مقابل دفاع هلندی"
+  },
+  {
+    "id": "video-0253",
+    "youtubeId": "MJOxTbJGoC4",
+    "url": "https://www.youtube.com/watch?v=MJOxTbJGoC4",
+    "title": "بهترین شروع بازی برای سیاه توسط پرهام مقصودلو! آموزش کامل دفاع سیسیلی",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1391,
+    "priority": 253,
+    "featured": false,
+    "shortTitle": "دفاع سیسیلی: درس‌های پرهام مقصودلو"
+  },
+  {
+    "id": "video-0254",
+    "youtubeId": "lyosZnZl_U8",
+    "url": "https://www.youtube.com/watch?v=lyosZnZl_U8",
+    "title": "علیرضا فیروزجا و هیکارو ناکامورا انسان نیستن! بهترین شروع بازی برای سیاه، دفاع هندی شاه",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1365,
+    "priority": 254,
+    "featured": false,
+    "shortTitle": "دفاع هندی شاه: فیروزجا و ناکامورا"
+  },
+  {
+    "id": "video-0255",
+    "youtubeId": "7shpTh-bYiw",
+    "url": "https://www.youtube.com/watch?v=7shpTh-bYiw",
+    "title": "آموزش بهترین شروع بازی برای سیاه از نظر کاسپارف!! آموزش دفاع هندی شاه",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1636,
+    "priority": 255,
+    "featured": false,
+    "shortTitle": "دفاع هندی شاه: درس‌های کاسپارف"
+  },
+  {
+    "id": "video-0256",
+    "youtubeId": "_ad0rsXtxr8",
+    "url": "https://www.youtube.com/watch?v=_ad0rsXtxr8",
+    "title": "آموزش کامل ضدحمله ترکسلر!! بهترین شروع بازی برای سیاه",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1359,
+    "priority": 256,
+    "featured": false,
+    "shortTitle": "ضدحمله ترکسلر: آموزش کامل"
+  },
+  {
+    "id": "video-0257",
+    "youtubeId": "ogygAAgtDgY",
+    "url": "https://www.youtube.com/watch?v=ogygAAgtDgY",
+    "title": "آموزش شکست دادن دفاع فرانسه | بهترین نقشه برای سفید🔥🔥",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1195,
+    "priority": 257,
+    "featured": false,
+    "shortTitle": "مقابله با دفاع فرانسه: نقشه سفید"
+  },
+  {
+    "id": "video-0258",
+    "youtubeId": "o18kaY_VlLk",
+    "url": "https://www.youtube.com/watch?v=o18kaY_VlLk",
+    "title": "آموزش حمله مرگبار مارشال!! بهترین شروع بازی برای سیاه در شطرنج",
+    "channelId": "adib-academy",
+    "channelName": "Adib Chess Academy",
+    "language": "fa",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1857,
+    "priority": 258,
+    "featured": false,
+    "shortTitle": "حمله مارشال: آموزش کامل"
+  },
+  {
+    "id": "video-0259",
+    "youtubeId": "S4DwbdeBwh0",
+    "url": "https://www.youtube.com/watch?v=S4DwbdeBwh0",
+    "title": "بازی انتقامی با ربات مرد مرموز(یک شطرنج کامل)!",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3612,
+    "priority": 259,
+    "featured": false,
+    "shortTitle": "بازی آموزشی با مرد مرموز"
+  },
+  {
+    "id": "video-0260",
+    "youtubeId": "xjl_EewOeBk",
+    "url": "https://www.youtube.com/watch?v=xjl_EewOeBk",
+    "title": "بازی با مرد نقاب دار دنیای شطرنج. آموزش شطرنج حرفه ای (قسمت هشتم)",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1752,
+    "priority": 260,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۸: مرد نقاب‌دار"
+  },
+  {
+    "id": "video-0261",
+    "youtubeId": "aimfugS-Ks4",
+    "url": "https://www.youtube.com/watch?v=aimfugS-Ks4",
+    "title": "نابود کردن شاه دشمن! قسمت ششم آموزش شطرنج حرفه ای: ریتینگ 2300",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "attacking",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2063,
+    "priority": 261,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۶: حمله به شاه"
+  },
+  {
+    "id": "video-0262",
+    "youtubeId": "j-_e37YkCQg",
+    "url": "https://www.youtube.com/watch?v=j-_e37YkCQg",
+    "title": "تنبیه اساتید تقلبی شطرنج!! شطرنج حرفه ای 5",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1637,
+    "priority": 262,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۵: بازی آموزشی"
+  },
+  {
+    "id": "video-0263",
+    "youtubeId": "kA8pTwMOofs",
+    "url": "https://www.youtube.com/watch?v=kA8pTwMOofs",
+    "title": "همه آن چیزی که لازمه از شطرنج بدونی! شطرنج حرفه ای بخش 4",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "improvement",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3513,
+    "priority": 263,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۴: اصول و مهارت‌ها"
+  },
+  {
+    "id": "video-0264",
+    "youtubeId": "0zQ5qtq0cP4",
+    "url": "https://www.youtube.com/watch?v=0zQ5qtq0cP4",
+    "title": "چگونه ریتینگ 1800 را ببریم؟ آموزش شطرنج حرفه ای قسمت سوم : حمله!",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "attacking",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1204,
+    "priority": 264,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۳: حمله در ریتینگ ۱۸۰۰"
+  },
+  {
+    "id": "video-0265",
+    "youtubeId": "edO4CrlP9j8",
+    "url": "https://www.youtube.com/watch?v=edO4CrlP9j8",
+    "title": "چگونه ریتینگ 1600 را ببریم؟ آموزش شطرنج حرفه ای قسمت دوم",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2824,
+    "priority": 265,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۲: بازی در ریتینگ ۱۶۰۰"
+  },
+  {
+    "id": "video-0266",
+    "youtubeId": "HOG0SYjnW6w",
+    "url": "https://www.youtube.com/watch?v=HOG0SYjnW6w",
+    "title": "آموزش شطرنج حرفه ای قسمت اول: مهم ترین اصول",
+    "channelId": "enjoy-chess",
+    "channelName": "Enjoy Chess        لذت شطرنج",
+    "language": "fa",
+    "topics": [
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 725,
+    "priority": 266,
+    "featured": false,
+    "shortTitle": "شطرنج حرفه‌ای ۱: اصول مهم"
+  }
+]

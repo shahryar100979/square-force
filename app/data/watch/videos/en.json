@@ -1,0 +1,6799 @@
+[
+  {
+    "id": "video-0001",
+    "youtubeId": "GFWI3gkizZg",
+    "url": "https://www.youtube.com/watch?v=GFWI3gkizZg",
+    "title": "Ruy Lopez - Ideas, Principles and Common Variations ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "ruy-lopez",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1079,
+    "priority": 11,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: ideas and variations"
+  },
+  {
+    "id": "video-0002",
+    "youtubeId": "impkeLfyyVM",
+    "url": "https://www.youtube.com/watch?v=impkeLfyyVM",
+    "title": "Sicilian Defense (introduction, ideas & variations) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2397,
+    "priority": 30,
+    "featured": true,
+    "shortTitle": "Sicilian Defense: the essentials"
+  },
+  {
+    "id": "video-0003",
+    "youtubeId": "Jiz7KLKjLas",
+    "url": "https://www.youtube.com/watch?v=Jiz7KLKjLas",
+    "title": "Caro-Kann Defense (introduction, main variations & ideas) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "caro-kann",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1564,
+    "priority": 13,
+    "featured": false,
+    "shortTitle": "Caro-Kann: ideas and variations"
+  },
+  {
+    "id": "video-0004",
+    "youtubeId": "m9uHKJ1WgbM",
+    "url": "https://www.youtube.com/watch?v=m9uHKJ1WgbM",
+    "title": "Caro-Kann Defense - Advance Variation in Depth ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "caro-kann",
+      "openings",
+      "pawn-structures"
+    ],
+    "subtopics": [
+      "advance-variation"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1217,
+    "priority": 14,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Advance Variation"
+  },
+  {
+    "id": "video-0005",
+    "youtubeId": "dP4qtaUAhWM",
+    "url": "https://www.youtube.com/watch?v=dP4qtaUAhWM",
+    "title": "Italian Game | Opening Basics and Common Variations",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "italian-game",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1309,
+    "priority": 30,
+    "featured": true,
+    "shortTitle": "Italian Game: the essentials"
+  },
+  {
+    "id": "video-0006",
+    "youtubeId": "pig559oP5OM",
+    "url": "https://www.youtube.com/watch?v=pig559oP5OM",
+    "title": "Introduction to the French Defense ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "french-defense",
+      "openings",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1269,
+    "priority": 16,
+    "featured": false,
+    "shortTitle": "French Defense: the essentials"
+  },
+  {
+    "id": "video-0007",
+    "youtubeId": "4x5Y62g4UhI",
+    "url": "https://www.youtube.com/watch?v=4x5Y62g4UhI",
+    "title": "Giuoco Piano | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "italian-game",
+      "openings"
+    ],
+    "subtopics": [
+      "giuoco-piano"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1816,
+    "priority": 17,
+    "featured": false,
+    "shortTitle": "Italian Game: Giuoco Piano"
+  },
+  {
+    "id": "video-0008",
+    "youtubeId": "PgTB1fcxNns",
+    "url": "https://www.youtube.com/watch?v=PgTB1fcxNns",
+    "title": "The Evans Gambit | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "italian-game",
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "evans-gambit"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2216,
+    "priority": 18,
+    "featured": false,
+    "shortTitle": "Italian Game: Evans Gambit"
+  },
+  {
+    "id": "video-0009",
+    "youtubeId": "CSA9se6t82I",
+    "url": "https://www.youtube.com/watch?v=CSA9se6t82I",
+    "title": "How to Checkmate with King and Queen - Beginner to Chess Master #1",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "endgames",
+      "queen-endgames",
+      "checkmating-patterns"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 367,
+    "priority": 19,
+    "featured": false,
+    "shortTitle": "How to Checkmate with King and Queen"
+  },
+  {
+    "id": "video-0010",
+    "youtubeId": "UMSAhUzyqyI",
+    "url": "https://www.youtube.com/watch?v=UMSAhUzyqyI",
+    "title": "The Relative Value of Chess Pieces - Beginner to Chess Master #2",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 549,
+    "priority": 20,
+    "featured": false,
+    "shortTitle": "The Relative Value of Chess Pieces"
+  },
+  {
+    "id": "video-0011",
+    "youtubeId": "iNCZVy9INuc",
+    "url": "https://www.youtube.com/watch?v=iNCZVy9INuc",
+    "title": "A Scientific Approach to Understanding Chess - Beginner to Chess Master #3",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 686,
+    "priority": 21,
+    "featured": false,
+    "shortTitle": "Understanding chess scientifically"
+  },
+  {
+    "id": "video-0012",
+    "youtubeId": "8ogP8mTKEds",
+    "url": "https://www.youtube.com/watch?v=8ogP8mTKEds",
+    "title": "Types of Files | Chess Terminology - Beginner to Chess Master #4",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 495,
+    "priority": 22,
+    "featured": false,
+    "shortTitle": "Types of Files | Chess Terminology"
+  },
+  {
+    "id": "video-0013",
+    "youtubeId": "pOjzvVVrxWw",
+    "url": "https://www.youtube.com/watch?v=pOjzvVVrxWw",
+    "title": "What to do in a chess opening? - Beginner to Chess Master #5",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "openings",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1700,
+    "priority": 23,
+    "featured": false,
+    "shortTitle": "What to do in a chess opening?"
+  },
+  {
+    "id": "video-0014",
+    "youtubeId": "3xuSaODwiHk",
+    "url": "https://www.youtube.com/watch?v=3xuSaODwiHk",
+    "title": "How to Checkmate in 4 Moves (Scholar's Mate) - Beginner to Chess Master #6",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "checkmating-patterns",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 616,
+    "priority": 24,
+    "featured": false,
+    "shortTitle": "Scholar’s Mate: checkmate in 4 moves"
+  },
+  {
+    "id": "video-0015",
+    "youtubeId": "R0gzvT0IO0M",
+    "url": "https://www.youtube.com/watch?v=R0gzvT0IO0M",
+    "title": "How to Checkmate with King and Rook - Beginner to Chess Master #7",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "endgames",
+      "rook-endgames",
+      "checkmating-patterns"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 412,
+    "priority": 25,
+    "featured": false,
+    "shortTitle": "How to Checkmate with King and Rook"
+  },
+  {
+    "id": "video-0016",
+    "youtubeId": "gDrWXhGPkhI",
+    "url": "https://www.youtube.com/watch?v=gDrWXhGPkhI",
+    "title": "How do you promote a pawn? - Beginner to Chess Master #8",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 913,
+    "priority": 26,
+    "featured": false,
+    "shortTitle": "How do you promote a pawn?"
+  },
+  {
+    "id": "video-0017",
+    "youtubeId": "phbYrGwgjHk",
+    "url": "https://www.youtube.com/watch?v=phbYrGwgjHk",
+    "title": "Chess Tactics | Terminology - Beginner to Chess Master #9",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1255,
+    "priority": 1,
+    "featured": true,
+    "shortTitle": "Chess Tactics | Terminology"
+  },
+  {
+    "id": "video-0018",
+    "youtubeId": "T0-PfqdJhQI",
+    "url": "https://www.youtube.com/watch?v=T0-PfqdJhQI",
+    "title": "Chess Pawn Basics | Terminology - Beginner to Chess Master #10",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1214,
+    "priority": 28,
+    "featured": false,
+    "shortTitle": "Chess Pawn Basics | Terminology"
+  },
+  {
+    "id": "video-0019",
+    "youtubeId": "c3B34oKM0oI",
+    "url": "https://www.youtube.com/watch?v=c3B34oKM0oI",
+    "title": "The Element of Time in Chess - Beginner to Chess Master #11",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "middlegames",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3632,
+    "priority": 29,
+    "featured": false,
+    "shortTitle": "The Element of Time in Chess"
+  },
+  {
+    "id": "video-0020",
+    "youtubeId": "KxdZxKkdmHA",
+    "url": "https://www.youtube.com/watch?v=KxdZxKkdmHA",
+    "title": "An Introduction to Chess Thinking - Beginner to Chess Master #12",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1477,
+    "priority": 30,
+    "featured": false,
+    "shortTitle": "An Introduction to Chess Thinking"
+  },
+  {
+    "id": "video-0021",
+    "youtubeId": "dKUG7qm4ZkM",
+    "url": "https://www.youtube.com/watch?v=dKUG7qm4ZkM",
+    "title": "What are Chess Holes? - Beginner to Chess Master #13",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "positional-chess",
+      "pawn-structures",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4233,
+    "priority": 31,
+    "featured": false,
+    "shortTitle": "What are Chess Holes?"
+  },
+  {
+    "id": "video-0022",
+    "youtubeId": "851pCMJv2Sg",
+    "url": "https://www.youtube.com/watch?v=851pCMJv2Sg",
+    "title": "The Power of the Pin - Beginner to Chess Master #14",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2211,
+    "priority": 32,
+    "featured": false,
+    "shortTitle": "The Power of the Pin"
+  },
+  {
+    "id": "video-0023",
+    "youtubeId": "k3TYlvTK31E",
+    "url": "https://www.youtube.com/watch?v=k3TYlvTK31E",
+    "title": "Target Practice - Beginner to Chess Master #15",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3267,
+    "priority": 33,
+    "featured": false,
+    "shortTitle": "Target Practice"
+  },
+  {
+    "id": "video-0024",
+    "youtubeId": "mEypLNcdjOY",
+    "url": "https://www.youtube.com/watch?v=mEypLNcdjOY",
+    "title": "Queen vs Pawn Endgame + Quiz - Beginner to Chess Master #16",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "queen-endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2876,
+    "priority": 34,
+    "featured": false,
+    "shortTitle": "Queen vs Pawn Endgame + Quiz"
+  },
+  {
+    "id": "video-0025",
+    "youtubeId": "EfAixyYCy04",
+    "url": "https://www.youtube.com/watch?v=EfAixyYCy04",
+    "title": "What is a Wrong Colored Bishop? + Quiz - Beginner to Chess Master #17",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1313,
+    "priority": 35,
+    "featured": false,
+    "shortTitle": "What is a Wrong Colored Bishop? + Quiz"
+  },
+  {
+    "id": "video-0026",
+    "youtubeId": "bO_Ohp0-jls",
+    "url": "https://www.youtube.com/watch?v=bO_Ohp0-jls",
+    "title": "Can the King enter the box? - Beginner to Chess Master #18",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 303,
+    "priority": 36,
+    "featured": false,
+    "shortTitle": "Can the King enter the box?"
+  },
+  {
+    "id": "video-0027",
+    "youtubeId": "V1QXsV9SKlk",
+    "url": "https://www.youtube.com/watch?v=V1QXsV9SKlk",
+    "title": "Learn the Lucena Position (The Shield) - Beginner to Chess Master #19",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "lucena-position"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1118,
+    "priority": 37,
+    "featured": false,
+    "shortTitle": "Lucena Position: building a shield"
+  },
+  {
+    "id": "video-0028",
+    "youtubeId": "bDhPKG9KT38",
+    "url": "https://www.youtube.com/watch?v=bDhPKG9KT38",
+    "title": "Learn the Philidor Position (Cut-off King) - Beginner to Chess Master #20",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "philidor-position"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 875,
+    "priority": 38,
+    "featured": false,
+    "shortTitle": "Philidor Position: cutting off the king"
+  },
+  {
+    "id": "video-0029",
+    "youtubeId": "WrFyCXDdU0A",
+    "url": "https://www.youtube.com/watch?v=WrFyCXDdU0A",
+    "title": "7th Rank Pawn - Beginner to Chess Master #21",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1374,
+    "priority": 39,
+    "featured": false,
+    "shortTitle": "7th Rank Pawn"
+  },
+  {
+    "id": "video-0030",
+    "youtubeId": "UikueUHFWlI",
+    "url": "https://www.youtube.com/watch?v=UikueUHFWlI",
+    "title": "6th Rank Pawn (Vančura Defense) - Beginner to Chess Master #22",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "vancura-defense"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 1315,
+    "priority": 40,
+    "featured": false,
+    "shortTitle": "6th Rank Pawn (Vančura Defense)"
+  },
+  {
+    "id": "video-0031",
+    "youtubeId": "aEFLHE5E-F8",
+    "url": "https://www.youtube.com/watch?v=aEFLHE5E-F8",
+    "title": "What are Good and Bad Bishops? - Beginner to Chess Master #23",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "positional-chess",
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 7081,
+    "priority": 41,
+    "featured": false,
+    "shortTitle": "What are Good and Bad Bishops?"
+  },
+  {
+    "id": "video-0032",
+    "youtubeId": "xdC7bZo2STg",
+    "url": "https://www.youtube.com/watch?v=xdC7bZo2STg",
+    "title": "Basic Checkmate Patterns 1 of 3 - Beginner to Chess Master #24",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "checkmating-patterns",
+      "tactics",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1057,
+    "priority": 42,
+    "featured": false,
+    "shortTitle": "Basic Checkmate Patterns 1 of 3"
+  },
+  {
+    "id": "video-0033",
+    "youtubeId": "rKXGXFhxT3Q",
+    "url": "https://www.youtube.com/watch?v=rKXGXFhxT3Q",
+    "title": "Basic Checkmate Patterns 2 of 3 - Beginner to Chess Master #25",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "checkmating-patterns",
+      "tactics",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1123,
+    "priority": 43,
+    "featured": false,
+    "shortTitle": "Basic Checkmate Patterns 2 of 3"
+  },
+  {
+    "id": "video-0034",
+    "youtubeId": "gtdcWYWn1Go",
+    "url": "https://www.youtube.com/watch?v=gtdcWYWn1Go",
+    "title": "Basic Checkmate Patterns 3 of 3 - Beginner to Chess Master #26",
+    "channelId": "chess-network",
+    "channelName": "ChessNetwork",
+    "language": "en",
+    "topics": [
+      "checkmating-patterns",
+      "tactics",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 859,
+    "priority": 44,
+    "featured": false,
+    "shortTitle": "Basic Checkmate Patterns 3 of 3"
+  },
+  {
+    "id": "video-0060",
+    "youtubeId": "mhUoe2JBxco",
+    "url": "https://www.youtube.com/watch?v=mhUoe2JBxco",
+    "title": "Principles of Chess Endgames | King Activity",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1762,
+    "priority": 70,
+    "featured": false,
+    "shortTitle": "Endgames: king activity"
+  },
+  {
+    "id": "video-0061",
+    "youtubeId": "QUqq7wSLE78",
+    "url": "https://www.youtube.com/watch?v=QUqq7wSLE78",
+    "title": "Introduction to Pawn Endgames | Principles of Chess Endgames | GM Naroditsky",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1815,
+    "priority": 71,
+    "featured": false,
+    "shortTitle": "Pawn endgames: the essentials"
+  },
+  {
+    "id": "video-0062",
+    "youtubeId": "Fxjthnv7mBQ",
+    "url": "https://www.youtube.com/watch?v=Fxjthnv7mBQ",
+    "title": "Advanced Pawn Endgame Concepts | Beginner to Master | Principles of Chess Endgames | GM Naroditsky",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 4116,
+    "priority": 72,
+    "featured": false,
+    "shortTitle": "Advanced pawn endgames"
+  },
+  {
+    "id": "video-0063",
+    "youtubeId": "W0Lw4ox_n_M",
+    "url": "https://www.youtube.com/watch?v=W0Lw4ox_n_M",
+    "title": "Understanding Passed Pawns | Principles of Chess Endgames | GM Naroditsky",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "pawn-structures",
+      "pawn-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3250,
+    "priority": 73,
+    "featured": false,
+    "shortTitle": "Understanding passed pawns"
+  },
+  {
+    "id": "video-0064",
+    "youtubeId": "NKBbyDDzzmw",
+    "url": "https://www.youtube.com/watch?v=NKBbyDDzzmw",
+    "title": "Mastering Positional Chess | Grandmaster Daniel Naroditsky",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2605,
+    "priority": 74,
+    "featured": false,
+    "shortTitle": "Mastering positional chess"
+  },
+  {
+    "id": "video-0065",
+    "youtubeId": "hetJTjwGt3A",
+    "url": "https://www.youtube.com/watch?v=hetJTjwGt3A",
+    "title": "Grandmaster Explains How To Handle Closed Chess Positions",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "positional-chess",
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1480,
+    "priority": 75,
+    "featured": false,
+    "shortTitle": "Handling closed positions"
+  },
+  {
+    "id": "video-0066",
+    "youtubeId": "iuNHBypLG_4",
+    "url": "https://www.youtube.com/watch?v=iuNHBypLG_4",
+    "title": "Unlocking the Secrets of Grandmaster-Level Chess Puzzles | Tips & Strategies | GM Naroditsky",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 2700,
+    "priority": 76,
+    "featured": false,
+    "shortTitle": "Solving grandmaster-level puzzles"
+  },
+  {
+    "id": "video-0067",
+    "youtubeId": "D8yxw4t4F3A",
+    "url": "https://www.youtube.com/watch?v=D8yxw4t4F3A",
+    "title": "The Most Common Chess Mistakes: Missing Endgame Tactics",
+    "channelId": "naroditsky",
+    "channelName": "Daniel Naroditsky",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "tactics",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 718,
+    "priority": 77,
+    "featured": false,
+    "shortTitle": "Spotting endgame tactics"
+  },
+  {
+    "id": "video-0068",
+    "youtubeId": "nFVeGLEWoiY",
+    "url": "https://www.youtube.com/watch?v=nFVeGLEWoiY",
+    "title": "Middlegame King Maneuvers | Grandmaster's Choice - GM Alex Shabalov",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "king-safety",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 3540,
+    "priority": 78,
+    "featured": false,
+    "shortTitle": "Middlegame king maneuvers"
+  },
+  {
+    "id": "video-0069",
+    "youtubeId": "_ijunCGyTmI",
+    "url": "https://www.youtube.com/watch?v=_ijunCGyTmI",
+    "title": "Checkmating Attacks | Mastering the Middlegame - GM Ben Finegold",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "attacking",
+      "checkmating-patterns"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2557,
+    "priority": 79,
+    "featured": false,
+    "shortTitle": "Checkmating attacks"
+  },
+  {
+    "id": "video-0070",
+    "youtubeId": "Ng1Wj87dWHk",
+    "url": "https://www.youtube.com/watch?v=Ng1Wj87dWHk",
+    "title": "Calculate & Evaluate Like a Grandmaster | Masters Class - GM Emilio Cordova",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 3923,
+    "priority": 80,
+    "featured": false,
+    "shortTitle": "Grandmaster calculation and evaluation"
+  },
+  {
+    "id": "video-0071",
+    "youtubeId": "tfoT-8BQp1Y",
+    "url": "https://www.youtube.com/watch?v=tfoT-8BQp1Y",
+    "title": "Middlegame Planning | Mastering the Middlegame - GM Josh Friedel",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2772,
+    "priority": 81,
+    "featured": false,
+    "shortTitle": "Middlegame planning"
+  },
+  {
+    "id": "video-0072",
+    "youtubeId": "enR0ntHVjG8",
+    "url": "https://www.youtube.com/watch?v=enR0ntHVjG8",
+    "title": "Karpov and his Ruy Lopez | Mastering the Middlegame - GM Ben Finegold",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "ruy-lopez",
+      "middlegames",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2953,
+    "priority": 82,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Karpov’s middlegames"
+  },
+  {
+    "id": "video-0073",
+    "youtubeId": "049NnoR1LGE",
+    "url": "https://www.youtube.com/watch?v=049NnoR1LGE",
+    "title": "Block Center Positions - GM Ben Finegold - 2013.07.11",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "pawn-structures",
+      "positional-chess",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2738,
+    "priority": 83,
+    "featured": false,
+    "shortTitle": "Blocked center positions"
+  },
+  {
+    "id": "video-0074",
+    "youtubeId": "Nf6Nhce5Cyk",
+    "url": "https://www.youtube.com/watch?v=Nf6Nhce5Cyk",
+    "title": "Beginner's Guide to Calculation and Move Selection | Beginner Breakdown",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 3672,
+    "priority": 84,
+    "featured": false,
+    "shortTitle": "Calculation and move selection"
+  },
+  {
+    "id": "video-0075",
+    "youtubeId": "RE5XutM9D7c",
+    "url": "https://www.youtube.com/watch?v=RE5XutM9D7c",
+    "title": "Advanced Game Analysis - GM Ben Finegold - 2014.01.29",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "game-analysis",
+      "calculation",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 3000,
+    "priority": 85,
+    "featured": false,
+    "shortTitle": "Advanced game analysis"
+  },
+  {
+    "id": "video-0076",
+    "youtubeId": "da5yeTPOEag",
+    "url": "https://www.youtube.com/watch?v=da5yeTPOEag",
+    "title": "The Classical King's Indian Defence - Chess Openings Explained",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "kings-indian",
+      "openings",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3199,
+    "priority": 86,
+    "featured": false,
+    "shortTitle": "King’s Indian: Classical Variation"
+  },
+  {
+    "id": "video-0077",
+    "youtubeId": "o7ALEPcUaSU",
+    "url": "https://www.youtube.com/watch?v=o7ALEPcUaSU",
+    "title": "Top 18 Attacking Principles/Concepts In Chess - How To Attack Correctly - How To Sacrifice Pieces!",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "tactics",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1882,
+    "priority": 87,
+    "featured": false,
+    "shortTitle": "18 attacking principles"
+  },
+  {
+    "id": "video-0078",
+    "youtubeId": "XUTsWcWyYnw",
+    "url": "https://www.youtube.com/watch?v=XUTsWcWyYnw",
+    "title": "Master Tips To Defend In Chess - 10 Ways To Defend - How To Defend Your King In Chess, Chess Defense",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "defense",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 965,
+    "priority": 88,
+    "featured": false,
+    "shortTitle": "10 ways to defend"
+  },
+  {
+    "id": "video-0079",
+    "youtubeId": "3omrdCztGnE",
+    "url": "https://www.youtube.com/watch?v=3omrdCztGnE",
+    "title": "Pawn Storm Principles You Need To Know",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "pawn-structures",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 668,
+    "priority": 89,
+    "featured": false
+  },
+  {
+    "id": "video-0080",
+    "youtubeId": "Yh3g6Nx8Nz8",
+    "url": "https://www.youtube.com/watch?v=Yh3g6Nx8Nz8",
+    "title": "Attacking The Castled King Tactics! Concepts + Examples of Checkmating Your Opponent's Castled King",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1113,
+    "priority": 90,
+    "featured": false,
+    "shortTitle": "Attacking the castled king"
+  },
+  {
+    "id": "video-0081",
+    "youtubeId": "XTNplr3nwck",
+    "url": "https://www.youtube.com/watch?v=XTNplr3nwck",
+    "title": "Discovered Attack Chess Tactic - Concepts, Principles and Examples",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 987,
+    "priority": 91,
+    "featured": false,
+    "shortTitle": "Discovered attacks: ideas and examples"
+  },
+  {
+    "id": "video-0082",
+    "youtubeId": "Yv_E1BaghTY",
+    "url": "https://www.youtube.com/watch?v=Yv_E1BaghTY",
+    "title": "How To DESTROY The Fianchetto Setup - 4 Strategies You Can Use Right Away",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 526,
+    "priority": 92,
+    "featured": false,
+    "shortTitle": "4 ways to attack the fianchetto"
+  },
+  {
+    "id": "video-0083",
+    "youtubeId": "u1Ub5bURQKE",
+    "url": "https://www.youtube.com/watch?v=u1Ub5bURQKE",
+    "title": "Target Audience:  Under 1800 Rated Chess Players - You MUST KNOW These Tactical Chess Ideas!",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 956,
+    "priority": 93,
+    "featured": false,
+    "shortTitle": "Tactical ideas for players under 1800"
+  },
+  {
+    "id": "video-0084",
+    "youtubeId": "6IegDENuxU4",
+    "url": "https://www.youtube.com/watch?v=6IegDENuxU4",
+    "title": "How To Learn & Study Chess Openings",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "openings",
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "all",
+    "durationSeconds": 1361,
+    "priority": 94,
+    "featured": false
+  },
+  {
+    "id": "video-0085",
+    "youtubeId": "7HAjEZNAO6c",
+    "url": "https://www.youtube.com/watch?v=7HAjEZNAO6c",
+    "title": "Gotham Chess Guide Part 5: 1800+ | Know your theory, know your tactics",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "openings",
+      "tactics",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 3899,
+    "priority": 95,
+    "featured": false,
+    "shortTitle": "1800+: theory and tactics"
+  },
+  {
+    "id": "video-0086",
+    "youtubeId": "9Ga9dP3bvN8",
+    "url": "https://www.youtube.com/watch?v=9Ga9dP3bvN8",
+    "title": "How To Calculate In Chess",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1922,
+    "priority": 1,
+    "featured": true
+  },
+  {
+    "id": "video-0087",
+    "youtubeId": "wWkL_40ZPa4",
+    "url": "https://www.youtube.com/watch?v=wWkL_40ZPa4",
+    "title": "Gotham Chess Guide Part 6: 2000+ | Defensive Masterclass",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "defense",
+      "king-safety",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 3429,
+    "priority": 97,
+    "featured": false,
+    "shortTitle": "2000+: defensive masterclass"
+  },
+  {
+    "id": "video-0088",
+    "youtubeId": "u8MKyE9Qt8I",
+    "url": "https://www.youtube.com/watch?v=u8MKyE9Qt8I",
+    "title": "Chess Tips: How To Make a Plan",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "middlegames",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 685,
+    "priority": 1,
+    "featured": true
+  },
+  {
+    "id": "video-0089",
+    "youtubeId": "3XakzNhLw5E",
+    "url": "https://www.youtube.com/watch?v=3XakzNhLw5E",
+    "title": "Gotham Chess Guide Part 3: 1400+ | Opening Mistakes & Middlegames",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "openings",
+      "middlegames",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3199,
+    "priority": 99,
+    "featured": false,
+    "shortTitle": "1400+: openings and middlegames"
+  },
+  {
+    "id": "video-0090",
+    "youtubeId": "yfDREcw5GBM",
+    "url": "https://www.youtube.com/watch?v=yfDREcw5GBM",
+    "title": "Gotham Chess Guide Part 4: 1600+ | Outplaying the Opponent",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4079,
+    "priority": 100,
+    "featured": false,
+    "shortTitle": "1600+: outplaying your opponent"
+  },
+  {
+    "id": "video-0091",
+    "youtubeId": "nXyJdetptXg",
+    "url": "https://www.youtube.com/watch?v=nXyJdetptXg",
+    "title": "35 Vital Chess Principles | Opening, Middlegame, and Endgame Principles - Chess Strategy and Ideas",
+    "channelId": "chess-vibes",
+    "channelName": "Chess Vibes",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "openings",
+      "middlegames",
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1131,
+    "priority": 101,
+    "featured": false,
+    "shortTitle": "35 essential chess principles"
+  },
+  {
+    "id": "video-0092",
+    "youtubeId": "OCSbzArwB10",
+    "url": "https://www.youtube.com/watch?v=OCSbzArwB10",
+    "title": "How To Play Chess: The Ultimate Beginner Guide",
+    "channelId": "gotham-chess",
+    "channelName": "GothamChess",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "openings",
+      "tactics",
+      "endgames",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1887,
+    "priority": 1,
+    "featured": true,
+    "shortTitle": "Chess basics for beginners"
+  },
+  {
+    "id": "video-0093",
+    "youtubeId": "DlXXfcXcF5o",
+    "url": "https://www.youtube.com/watch?v=DlXXfcXcF5o",
+    "title": "Introduction to the Queen's Gambit Accepted",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "queens-gambit",
+      "openings"
+    ],
+    "subtopics": [
+      "accepted"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 771,
+    "priority": 103,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Accepted: the essentials"
+  },
+  {
+    "id": "video-0094",
+    "youtubeId": "mND6TK5dSKQ",
+    "url": "https://www.youtube.com/watch?v=mND6TK5dSKQ",
+    "title": "Introduction to the King’s Indian Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "kings-indian",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1127,
+    "priority": 104,
+    "featured": false,
+    "shortTitle": "King’s Indian: the essentials"
+  },
+  {
+    "id": "video-0095",
+    "youtubeId": "CMy65JeSShw",
+    "url": "https://www.youtube.com/watch?v=CMy65JeSShw",
+    "title": "Introduction to the Queen’s Gambit Declined",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "queens-gambit",
+      "openings",
+      "pawn-structures"
+    ],
+    "subtopics": [
+      "declined"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1143,
+    "priority": 105,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Declined: the essentials"
+  },
+  {
+    "id": "video-0096",
+    "youtubeId": "S_OYdWbJMKM",
+    "url": "https://www.youtube.com/watch?v=S_OYdWbJMKM",
+    "title": "Introduction to the London System",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1786,
+    "priority": 106,
+    "featured": false,
+    "shortTitle": "London System: the essentials"
+  },
+  {
+    "id": "video-0097",
+    "youtubeId": "sJzWUKZKIuE",
+    "url": "https://www.youtube.com/watch?v=sJzWUKZKIuE",
+    "title": "How to choose Chess Openings based on your Rating",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "all",
+    "durationSeconds": 1250,
+    "priority": 107,
+    "featured": false,
+    "shortTitle": "Choosing openings for your rating"
+  },
+  {
+    "id": "video-0101",
+    "youtubeId": "SoZPZdnYYk8",
+    "url": "https://www.youtube.com/watch?v=SoZPZdnYYk8",
+    "title": "Opposition | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1310,
+    "priority": 101,
+    "featured": false,
+    "shortTitle": "Opposition"
+  },
+  {
+    "id": "video-0102",
+    "youtubeId": "oX_pq-2kiJI",
+    "url": "https://www.youtube.com/watch?v=oX_pq-2kiJI",
+    "title": "Knight and Bishop Checkmate | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "checkmating-patterns"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 1807,
+    "priority": 102,
+    "featured": false,
+    "shortTitle": "Knight and Bishop Checkmate"
+  },
+  {
+    "id": "video-0103",
+    "youtubeId": "A7Mn-dYMNTQ",
+    "url": "https://www.youtube.com/watch?v=A7Mn-dYMNTQ",
+    "title": "Checkmating With Two Bishops | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "checkmating-patterns"
+    ],
+    "subtopics": [],
+    "difficulty": "advanced",
+    "durationSeconds": 1110,
+    "priority": 103,
+    "featured": false,
+    "shortTitle": "Checkmating With Two Bishops"
+  },
+  {
+    "id": "video-0104",
+    "youtubeId": "CJOiJzsKECQ",
+    "url": "https://www.youtube.com/watch?v=CJOiJzsKECQ",
+    "title": "King and Pawn Versus King | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1994,
+    "priority": 104,
+    "featured": false,
+    "shortTitle": "King and Pawn Versus King"
+  },
+  {
+    "id": "video-0105",
+    "youtubeId": "0jmpxtk6Fws",
+    "url": "https://www.youtube.com/watch?v=0jmpxtk6Fws",
+    "title": "King and Two Pawns Versus King | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 806,
+    "priority": 105,
+    "featured": false,
+    "shortTitle": "King and Two Pawns Versus King"
+  },
+  {
+    "id": "video-0106",
+    "youtubeId": "AyK_8WTL7C8",
+    "url": "https://www.youtube.com/watch?v=AyK_8WTL7C8",
+    "title": "King and Pawn vs King and Pawn | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1574,
+    "priority": 106,
+    "featured": false,
+    "shortTitle": "King and Pawn vs King and Pawn"
+  },
+  {
+    "id": "video-0107",
+    "youtubeId": "8CDhJGJRfOA",
+    "url": "https://www.youtube.com/watch?v=8CDhJGJRfOA",
+    "title": "Triangulation | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 781,
+    "priority": 107,
+    "featured": false,
+    "shortTitle": "Triangulation"
+  },
+  {
+    "id": "video-0108",
+    "youtubeId": "G15C1Qudpx4",
+    "url": "https://www.youtube.com/watch?v=G15C1Qudpx4",
+    "title": "Pawn Breaks | Chess Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1686,
+    "priority": 108,
+    "featured": false,
+    "shortTitle": "Pawn Breaks"
+  },
+  {
+    "id": "video-0109",
+    "youtubeId": "qftbzl1dZws",
+    "url": "https://www.youtube.com/watch?v=qftbzl1dZws",
+    "title": "Philidor Position - Rook and Pawn Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 609,
+    "priority": 109,
+    "featured": false,
+    "shortTitle": "Rook endgames: Philidor Position"
+  },
+  {
+    "id": "video-0110",
+    "youtubeId": "VOVCZbJAdTU",
+    "url": "https://www.youtube.com/watch?v=VOVCZbJAdTU",
+    "title": "Lucena Position – Rook and Pawn Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 754,
+    "priority": 110,
+    "featured": false
+  },
+  {
+    "id": "video-0111",
+    "youtubeId": "r_NmG8wmcLo",
+    "url": "https://www.youtube.com/watch?v=r_NmG8wmcLo",
+    "title": "Vancura Position – Rook and Pawn Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 748,
+    "priority": 111,
+    "featured": false,
+    "shortTitle": "Rook endgames: Vancura Position"
+  },
+  {
+    "id": "video-0112",
+    "youtubeId": "BAGd1XDuPzw",
+    "url": "https://www.youtube.com/watch?v=BAGd1XDuPzw",
+    "title": "Kling and Horwitz Defensive Technique – Rook and Pawn Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 945,
+    "priority": 112,
+    "featured": false,
+    "shortTitle": "Rook endgames: Kling and Horwitz defense"
+  },
+  {
+    "id": "video-0113",
+    "youtubeId": "ApSckfOt43A",
+    "url": "https://www.youtube.com/watch?v=ApSckfOt43A",
+    "title": "Queen vs Rook Endgame – How to win and how to fight for a draw.",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "queen-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1160,
+    "priority": 113,
+    "featured": false,
+    "shortTitle": "Queen vs rook: winning and drawing"
+  },
+  {
+    "id": "video-0114",
+    "youtubeId": "PuwlB7vgr1M",
+    "url": "https://www.youtube.com/watch?v=PuwlB7vgr1M",
+    "title": "Rook vs Bishop Endgame – How to draw it without thinking!",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1157,
+    "priority": 114,
+    "featured": false,
+    "shortTitle": "Rook vs bishop: the drawing technique"
+  },
+  {
+    "id": "video-0115",
+    "youtubeId": "vrjEpMBn9ZU",
+    "url": "https://www.youtube.com/watch?v=vrjEpMBn9ZU",
+    "title": "Rook vs Knight Endgame",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 986,
+    "priority": 115,
+    "featured": false
+  },
+  {
+    "id": "video-0116",
+    "youtubeId": "jNdNIPGjyM8",
+    "url": "https://www.youtube.com/watch?v=jNdNIPGjyM8",
+    "title": "Knight vs Pawn Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1512,
+    "priority": 116,
+    "featured": false
+  },
+  {
+    "id": "video-0117",
+    "youtubeId": "KJ1jGqtIt2w",
+    "url": "https://www.youtube.com/watch?v=KJ1jGqtIt2w",
+    "title": "The Principle of Two Weaknesses in the Endgame",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2275,
+    "priority": 117,
+    "featured": false,
+    "shortTitle": "Endgames: two weaknesses"
+  },
+  {
+    "id": "video-0118",
+    "youtubeId": "APLm0oglvlo",
+    "url": "https://www.youtube.com/watch?v=APLm0oglvlo",
+    "title": "Exchanges in the Endgame (and why they mustn’t be taken lightly)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1743,
+    "priority": 118,
+    "featured": false,
+    "shortTitle": "Exchanges in the endgame"
+  },
+  {
+    "id": "video-0119",
+    "youtubeId": "Ji8NjJknEjY",
+    "url": "https://www.youtube.com/watch?v=Ji8NjJknEjY",
+    "title": "Queen vs Pawn Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "queen-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1040,
+    "priority": 119,
+    "featured": false
+  },
+  {
+    "id": "video-0120",
+    "youtubeId": "RA8ATQGzHps",
+    "url": "https://www.youtube.com/watch?v=RA8ATQGzHps",
+    "title": "Creating Plans in the Endgame",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1213,
+    "priority": 120,
+    "featured": false
+  },
+  {
+    "id": "video-0121",
+    "youtubeId": "f2ASOe8za3w",
+    "url": "https://www.youtube.com/watch?v=f2ASOe8za3w",
+    "title": "8 Most Important Rook Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2601,
+    "priority": 121,
+    "featured": false
+  },
+  {
+    "id": "video-0122",
+    "youtubeId": "WImkOi5rugE",
+    "url": "https://www.youtube.com/watch?v=WImkOi5rugE",
+    "title": "7 Most Important Chess Endgame Principles",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1999,
+    "priority": 122,
+    "featured": false,
+    "shortTitle": "7 essential endgame principles"
+  },
+  {
+    "id": "video-0123",
+    "youtubeId": "b2nP8UeA-r4",
+    "url": "https://www.youtube.com/watch?v=b2nP8UeA-r4",
+    "title": "Navigating complex King and Pawn endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2390,
+    "priority": 123,
+    "featured": false,
+    "shortTitle": "Complex king and pawn endgames"
+  },
+  {
+    "id": "video-0124",
+    "youtubeId": "jUwhZIbp_yg",
+    "url": "https://www.youtube.com/watch?v=jUwhZIbp_yg",
+    "title": "Theory and Strategy of Major Piece Endgames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames",
+      "queen-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2115,
+    "priority": 124,
+    "featured": false,
+    "shortTitle": "Major-piece endgames: theory and plans"
+  },
+  {
+    "id": "video-0125",
+    "youtubeId": "jEehFvnO3ZA",
+    "url": "https://www.youtube.com/watch?v=jEehFvnO3ZA",
+    "title": "Weak Squares and Outposts | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1534,
+    "priority": 125,
+    "featured": false,
+    "shortTitle": "Weak Squares and Outposts"
+  },
+  {
+    "id": "video-0126",
+    "youtubeId": "ibe2x66VEdQ",
+    "url": "https://www.youtube.com/watch?v=ibe2x66VEdQ",
+    "title": "Pawn Breakthroughs | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1274,
+    "priority": 126,
+    "featured": false,
+    "shortTitle": "Pawn Breakthroughs"
+  },
+  {
+    "id": "video-0127",
+    "youtubeId": "9PrGtLmfsnQ",
+    "url": "https://www.youtube.com/watch?v=9PrGtLmfsnQ",
+    "title": "Creating Strategic Plans | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1707,
+    "priority": 127,
+    "featured": false,
+    "shortTitle": "Creating Strategic Plans"
+  },
+  {
+    "id": "video-0128",
+    "youtubeId": "6BdxKQvtbbg",
+    "url": "https://www.youtube.com/watch?v=6BdxKQvtbbg",
+    "title": "Trading Pieces | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1480,
+    "priority": 128,
+    "featured": false,
+    "shortTitle": "Trading Pieces"
+  },
+  {
+    "id": "video-0129",
+    "youtubeId": "pEsA1eB8RBI",
+    "url": "https://www.youtube.com/watch?v=pEsA1eB8RBI",
+    "title": "How to Calculate Variations | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1386,
+    "priority": 129,
+    "featured": false,
+    "shortTitle": "How to Calculate Variations"
+  },
+  {
+    "id": "video-0130",
+    "youtubeId": "Z4XHtNZNKd4",
+    "url": "https://www.youtube.com/watch?v=Z4XHtNZNKd4",
+    "title": "Pawn Majorities | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 967,
+    "priority": 130,
+    "featured": false,
+    "shortTitle": "Pawn Majorities"
+  },
+  {
+    "id": "video-0131",
+    "youtubeId": "IAQife0dSqc",
+    "url": "https://www.youtube.com/watch?v=IAQife0dSqc",
+    "title": "The Minority Attack | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 745,
+    "priority": 131,
+    "featured": false,
+    "shortTitle": "The Minority Attack"
+  },
+  {
+    "id": "video-0132",
+    "youtubeId": "sl6DenC3zQc",
+    "url": "https://www.youtube.com/watch?v=sl6DenC3zQc",
+    "title": "Power of the Passed Pawn | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1379,
+    "priority": 132,
+    "featured": false,
+    "shortTitle": "Power of the Passed Pawn"
+  },
+  {
+    "id": "video-0133",
+    "youtubeId": "eD2XnXvwvDo",
+    "url": "https://www.youtube.com/watch?v=eD2XnXvwvDo",
+    "title": "How to Improve Pieces | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1172,
+    "priority": 133,
+    "featured": false,
+    "shortTitle": "How to Improve Pieces"
+  },
+  {
+    "id": "video-0134",
+    "youtubeId": "McrLMf1fMk8",
+    "url": "https://www.youtube.com/watch?v=McrLMf1fMk8",
+    "title": "The Backward Pawn | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 875,
+    "priority": 134,
+    "featured": false,
+    "shortTitle": "The Backward Pawn"
+  },
+  {
+    "id": "video-0135",
+    "youtubeId": "mo_brhZfj1k",
+    "url": "https://www.youtube.com/watch?v=mo_brhZfj1k",
+    "title": "The Greek Gift Sacrifice | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "attacking",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1393,
+    "priority": 135,
+    "featured": false,
+    "shortTitle": "The Greek Gift Sacrifice"
+  },
+  {
+    "id": "video-0136",
+    "youtubeId": "5rEqhhYYOrQ",
+    "url": "https://www.youtube.com/watch?v=5rEqhhYYOrQ",
+    "title": "How to Choose Candidate Moves | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1210,
+    "priority": 136,
+    "featured": false,
+    "shortTitle": "How to Choose Candidate Moves"
+  },
+  {
+    "id": "video-0137",
+    "youtubeId": "7_Qoh8B4b6A",
+    "url": "https://www.youtube.com/watch?v=7_Qoh8B4b6A",
+    "title": "Power of the Bishop Pair | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1100,
+    "priority": 137,
+    "featured": false,
+    "shortTitle": "Power of the Bishop Pair"
+  },
+  {
+    "id": "video-0138",
+    "youtubeId": "Ed7YLNLm8iY",
+    "url": "https://www.youtube.com/watch?v=Ed7YLNLm8iY",
+    "title": "Understanding Pawn Structure | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1500,
+    "priority": 138,
+    "featured": false,
+    "shortTitle": "Understanding Pawn Structure"
+  },
+  {
+    "id": "video-0139",
+    "youtubeId": "DeFOzD5P4ds",
+    "url": "https://www.youtube.com/watch?v=DeFOzD5P4ds",
+    "title": "How to Blunder Less | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1688,
+    "priority": 139,
+    "featured": false,
+    "shortTitle": "How to Blunder Less"
+  },
+  {
+    "id": "video-0140",
+    "youtubeId": "h83Yd-gOE-c",
+    "url": "https://www.youtube.com/watch?v=h83Yd-gOE-c",
+    "title": "Positions with Opposite Side Castling | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "king-safety",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1698,
+    "priority": 140,
+    "featured": false,
+    "shortTitle": "Positions with Opposite Side Castling"
+  },
+  {
+    "id": "video-0141",
+    "youtubeId": "NXsXKIMqSVE",
+    "url": "https://www.youtube.com/watch?v=NXsXKIMqSVE",
+    "title": "How to Evaluate a Position | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1948,
+    "priority": 141,
+    "featured": false,
+    "shortTitle": "How to Evaluate a Position"
+  },
+  {
+    "id": "video-0142",
+    "youtubeId": "wde3C3-hI_E",
+    "url": "https://www.youtube.com/watch?v=wde3C3-hI_E",
+    "title": "Weak Color Complexes | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1196,
+    "priority": 142,
+    "featured": false,
+    "shortTitle": "Weak Color Complexes"
+  },
+  {
+    "id": "video-0143",
+    "youtubeId": "LV0vbgeRVtY",
+    "url": "https://www.youtube.com/watch?v=LV0vbgeRVtY",
+    "title": "Isolated Pawn Positions | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1324,
+    "priority": 143,
+    "featured": false,
+    "shortTitle": "Isolated Pawn Positions"
+  },
+  {
+    "id": "video-0144",
+    "youtubeId": "lEfpEfpey8M",
+    "url": "https://www.youtube.com/watch?v=lEfpEfpey8M",
+    "title": "Closed Center Positions | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1752,
+    "priority": 144,
+    "featured": false,
+    "shortTitle": "Closed Center Positions"
+  },
+  {
+    "id": "video-0145",
+    "youtubeId": "qywQ9r1DeYg",
+    "url": "https://www.youtube.com/watch?v=qywQ9r1DeYg",
+    "title": "Open Center Positions | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1777,
+    "priority": 145,
+    "featured": false,
+    "shortTitle": "Open Center Positions"
+  },
+  {
+    "id": "video-0146",
+    "youtubeId": "PJIWbdoXLn8",
+    "url": "https://www.youtube.com/watch?v=PJIWbdoXLn8",
+    "title": "How to Improve at Tactics | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "tactics",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1715,
+    "priority": 146,
+    "featured": false,
+    "shortTitle": "How to Improve at Tactics"
+  },
+  {
+    "id": "video-0147",
+    "youtubeId": "t81S1wLUOcU",
+    "url": "https://www.youtube.com/watch?v=t81S1wLUOcU",
+    "title": "Space Advantage | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1705,
+    "priority": 147,
+    "featured": false,
+    "shortTitle": "Space Advantage"
+  },
+  {
+    "id": "video-0148",
+    "youtubeId": "ECVr3AxWaUQ",
+    "url": "https://www.youtube.com/watch?v=ECVr3AxWaUQ",
+    "title": "Attacking the Uncastled King | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "attacking",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1749,
+    "priority": 148,
+    "featured": false,
+    "shortTitle": "Attacking the Uncastled King"
+  },
+  {
+    "id": "video-0149",
+    "youtubeId": "QgMVXBDJbZg",
+    "url": "https://www.youtube.com/watch?v=QgMVXBDJbZg",
+    "title": "Prophylaxis | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1414,
+    "priority": 149,
+    "featured": false,
+    "shortTitle": "Prophylaxis"
+  },
+  {
+    "id": "video-0150",
+    "youtubeId": "7-k9lBO91Wg",
+    "url": "https://www.youtube.com/watch?v=7-k9lBO91Wg",
+    "title": "Exchange Sacrifice | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1497,
+    "priority": 150,
+    "featured": false,
+    "shortTitle": "Exchange Sacrifice"
+  },
+  {
+    "id": "video-0151",
+    "youtubeId": "aYKuiZ7D4nw",
+    "url": "https://www.youtube.com/watch?v=aYKuiZ7D4nw",
+    "title": "Active Defense and Counterattack | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "defense",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1521,
+    "priority": 151,
+    "featured": false,
+    "shortTitle": "Active Defense and Counterattack"
+  },
+  {
+    "id": "video-0152",
+    "youtubeId": "Kr7dpw2zcXA",
+    "url": "https://www.youtube.com/watch?v=Kr7dpw2zcXA",
+    "title": "Sacrificing Pawns for the Initiative | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1352,
+    "priority": 152,
+    "featured": false,
+    "shortTitle": "Sacrificing Pawns for the Initiative"
+  },
+  {
+    "id": "video-0153",
+    "youtubeId": "eYF_GN3JNVE",
+    "url": "https://www.youtube.com/watch?v=eYF_GN3JNVE",
+    "title": "Restraining and Trapping Bad Pieces | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1312,
+    "priority": 153,
+    "featured": false,
+    "shortTitle": "Restraining and Trapping Bad Pieces"
+  },
+  {
+    "id": "video-0154",
+    "youtubeId": "3VlvllUr4dY",
+    "url": "https://www.youtube.com/watch?v=3VlvllUr4dY",
+    "title": "Anticipating the Endgame | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1450,
+    "priority": 154,
+    "featured": false,
+    "shortTitle": "Anticipating the Endgame"
+  },
+  {
+    "id": "video-0155",
+    "youtubeId": "RNi1WhlInyE",
+    "url": "https://www.youtube.com/watch?v=RNi1WhlInyE",
+    "title": "The Art of Swindling – How to Fight in Lost Positions",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2086,
+    "priority": 155,
+    "featured": false,
+    "shortTitle": "Fighting back in lost positions"
+  },
+  {
+    "id": "video-0156",
+    "youtubeId": "V6hoSx2QQow",
+    "url": "https://www.youtube.com/watch?v=V6hoSx2QQow",
+    "title": "Blockade and Restriction | Chess Middlegames",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "middlegames",
+      "positional-chess",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1310,
+    "priority": 156,
+    "featured": false,
+    "shortTitle": "Blockade and Restriction"
+  },
+  {
+    "id": "video-0157",
+    "youtubeId": "rd1eKLJ3DGQ",
+    "url": "https://www.youtube.com/watch?v=rd1eKLJ3DGQ",
+    "title": "The Accelerated Dragon ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1455,
+    "priority": 157,
+    "featured": false,
+    "shortTitle": "Sicilian: Accelerated Dragon"
+  },
+  {
+    "id": "video-0158",
+    "youtubeId": "T7qzruXqPsw",
+    "url": "https://www.youtube.com/watch?v=T7qzruXqPsw",
+    "title": "Prins Variation (5.f3) ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1148,
+    "priority": 158,
+    "featured": false,
+    "shortTitle": "Sicilian: Prins Variation (5.f3)"
+  },
+  {
+    "id": "video-0159",
+    "youtubeId": "VGP0qWscORM",
+    "url": "https://www.youtube.com/watch?v=VGP0qWscORM",
+    "title": "The Alapin (c3) ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1291,
+    "priority": 159,
+    "featured": false,
+    "shortTitle": "Sicilian: Alapin Variation (c3)"
+  },
+  {
+    "id": "video-0160",
+    "youtubeId": "hqJOyV9_Bms",
+    "url": "https://www.youtube.com/watch?v=hqJOyV9_Bms",
+    "title": "Grand Prix Attack ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1331,
+    "priority": 160,
+    "featured": false,
+    "shortTitle": "Sicilian: Grand Prix Attack"
+  },
+  {
+    "id": "video-0161",
+    "youtubeId": "BPg1bSeJYNg",
+    "url": "https://www.youtube.com/watch?v=BPg1bSeJYNg",
+    "title": "The Najdorf (part 1) ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2163,
+    "priority": 161,
+    "featured": false,
+    "shortTitle": "Sicilian Najdorf 1"
+  },
+  {
+    "id": "video-0162",
+    "youtubeId": "Ls5I8pC26Zc",
+    "url": "https://www.youtube.com/watch?v=Ls5I8pC26Zc",
+    "title": "The Najdorf (part 2) ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1600,
+    "priority": 162,
+    "featured": false,
+    "shortTitle": "Sicilian Najdorf 2"
+  },
+  {
+    "id": "video-0163",
+    "youtubeId": "9CxgfDX44Ug",
+    "url": "https://www.youtube.com/watch?v=9CxgfDX44Ug",
+    "title": "Sicilian Kan ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1738,
+    "priority": 163,
+    "featured": false,
+    "shortTitle": "Sicilian: Kan Variation"
+  },
+  {
+    "id": "video-0164",
+    "youtubeId": "04mHPHxmdkg",
+    "url": "https://www.youtube.com/watch?v=04mHPHxmdkg",
+    "title": "Kramnik Variation of the Sicilian Defense ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1664,
+    "priority": 164,
+    "featured": false,
+    "shortTitle": "Sicilian: Kramnik Variation"
+  },
+  {
+    "id": "video-0165",
+    "youtubeId": "OTcd3onnOWA",
+    "url": "https://www.youtube.com/watch?v=OTcd3onnOWA",
+    "title": "Smith-Morra Gambit ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1153,
+    "priority": 165,
+    "featured": false,
+    "shortTitle": "Sicilian: Smith-Morra Gambit"
+  },
+  {
+    "id": "video-0166",
+    "youtubeId": "4QYD_MEUmt4",
+    "url": "https://www.youtube.com/watch?v=4QYD_MEUmt4",
+    "title": "Taimanov Variation ⎸Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1358,
+    "priority": 166,
+    "featured": false,
+    "shortTitle": "Sicilian: Taimanov Variation"
+  },
+  {
+    "id": "video-0167",
+    "youtubeId": "iddK1iAVP70",
+    "url": "https://www.youtube.com/watch?v=iddK1iAVP70",
+    "title": "Rossolimo Attack (Pin Variation) | Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2576,
+    "priority": 167,
+    "featured": false,
+    "shortTitle": "Sicilian: Rossolimo Attack"
+  },
+  {
+    "id": "video-0168",
+    "youtubeId": "Q4_OTquKti0",
+    "url": "https://www.youtube.com/watch?v=Q4_OTquKti0",
+    "title": "Sicilian Dragon (part 1), Yugoslav Attack | Sicilian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1868,
+    "priority": 168,
+    "featured": false,
+    "shortTitle": "Sicilian Dragon 1: Yugoslav Attack"
+  },
+  {
+    "id": "video-0169",
+    "youtubeId": "eM1yKnw2g2w",
+    "url": "https://www.youtube.com/watch?v=eM1yKnw2g2w",
+    "title": "Ruy Lopez - Berlin Defense ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1170,
+    "priority": 169,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Berlin Defense"
+  },
+  {
+    "id": "video-0170",
+    "youtubeId": "W72Vw-DxvA0",
+    "url": "https://www.youtube.com/watch?v=W72Vw-DxvA0",
+    "title": "Ruy Lopez - Exchange Variation ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 854,
+    "priority": 170,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Exchange Variation"
+  },
+  {
+    "id": "video-0171",
+    "youtubeId": "OzFVBBVHAZs",
+    "url": "https://www.youtube.com/watch?v=OzFVBBVHAZs",
+    "title": "Master the Marshall Attack ⎸Chess Openings, Ruy Lopez, Marshall (C89)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1190,
+    "priority": 171,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Marshall Attack"
+  },
+  {
+    "id": "video-0172",
+    "youtubeId": "gf-5PDa619E",
+    "url": "https://www.youtube.com/watch?v=gf-5PDa619E",
+    "title": "Ruy Lopez - Archangel (Arkhangelsk) Variation ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 776,
+    "priority": 172,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Archangel Variation"
+  },
+  {
+    "id": "video-0173",
+    "youtubeId": "SK1uQyXUvqE",
+    "url": "https://www.youtube.com/watch?v=SK1uQyXUvqE",
+    "title": "Chigorin Variation of the Closed Ruy Lopez (Spanish Game) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1062,
+    "priority": 173,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Chigorin Variation"
+  },
+  {
+    "id": "video-0174",
+    "youtubeId": "0mOJpBF1VLM",
+    "url": "https://www.youtube.com/watch?v=0mOJpBF1VLM",
+    "title": "Ruy Lopez - Breyer Variation ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1156,
+    "priority": 174,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Breyer Variation"
+  },
+  {
+    "id": "video-0175",
+    "youtubeId": "uT0d4oNck8s",
+    "url": "https://www.youtube.com/watch?v=uT0d4oNck8s",
+    "title": "A complete Spanish Opening Repertoire for White",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4306,
+    "priority": 175,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: a repertoire for White"
+  },
+  {
+    "id": "video-0176",
+    "youtubeId": "whHdhTU8Bts",
+    "url": "https://www.youtube.com/watch?v=whHdhTU8Bts",
+    "title": "28 Ruy Lopez Traps",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4338,
+    "priority": 176,
+    "featured": false
+  },
+  {
+    "id": "video-0177",
+    "youtubeId": "hA3x7rswwX0",
+    "url": "https://www.youtube.com/watch?v=hA3x7rswwX0",
+    "title": "4 Anti-Ruy Lopez setups that made me start playing 1…e5",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2104,
+    "priority": 177,
+    "featured": false,
+    "shortTitle": "4 setups against the Ruy Lopez"
+  },
+  {
+    "id": "video-0178",
+    "youtubeId": "SMIhNIXoMNk",
+    "url": "https://www.youtube.com/watch?v=SMIhNIXoMNk",
+    "title": "Caro-Kann Defense – Exchange Variation (and how to punish it!) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1039,
+    "priority": 178,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Exchange Variation"
+  },
+  {
+    "id": "video-0179",
+    "youtubeId": "hWLTjQ8LMeE",
+    "url": "https://www.youtube.com/watch?v=hWLTjQ8LMeE",
+    "title": "Panov-Botvinnik Attack - Fight the Caro-Kann aggressively ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1126,
+    "priority": 179,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Panov-Botvinnik Attack"
+  },
+  {
+    "id": "video-0180",
+    "youtubeId": "3KvEdj_TcM4",
+    "url": "https://www.youtube.com/watch?v=3KvEdj_TcM4",
+    "title": "Caro-Kann Main Line in depth ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1204,
+    "priority": 180,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Main Line"
+  },
+  {
+    "id": "video-0181",
+    "youtubeId": "0yMkAJ6Pyig",
+    "url": "https://www.youtube.com/watch?v=0yMkAJ6Pyig",
+    "title": "Fantasy Variation of the Caro-Kann ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1009,
+    "priority": 181,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Fantasy Variation"
+  },
+  {
+    "id": "video-0182",
+    "youtubeId": "S5OjT1K_s58",
+    "url": "https://www.youtube.com/watch?v=S5OjT1K_s58",
+    "title": "Two Knights Variation of the Caro-Kann (B11) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1426,
+    "priority": 182,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Two Knights Variation"
+  },
+  {
+    "id": "video-0183",
+    "youtubeId": "SlAa08l1Ync",
+    "url": "https://www.youtube.com/watch?v=SlAa08l1Ync",
+    "title": "13 Caro-Kann Defense Traps",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2991,
+    "priority": 183,
+    "featured": false
+  },
+  {
+    "id": "video-0184",
+    "youtubeId": "YLEmufSFoGk",
+    "url": "https://www.youtube.com/watch?v=YLEmufSFoGk",
+    "title": "Karpov Variation of the Caro-Kann Defense (B17) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1063,
+    "priority": 184,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Karpov Variation"
+  },
+  {
+    "id": "video-0185",
+    "youtubeId": "l0ZANNsyOuk",
+    "url": "https://www.youtube.com/watch?v=l0ZANNsyOuk",
+    "title": "A Complete (uncommon) Caro-Kann Opening Repertoire for Black",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2419,
+    "priority": 185,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Black’s uncommon repertoire"
+  },
+  {
+    "id": "video-0186",
+    "youtubeId": "-_6qOZIlbE0",
+    "url": "https://www.youtube.com/watch?v=-_6qOZIlbE0",
+    "title": "Korchnoi Variation of the Caro-Kann ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 949,
+    "priority": 186,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Korchnoi Variation"
+  },
+  {
+    "id": "video-0187",
+    "youtubeId": "FRJexVkZXrg",
+    "url": "https://www.youtube.com/watch?v=FRJexVkZXrg",
+    "title": "Bronstein-Larsen Variation of the Caro-Kann (B16) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "caro-kann"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 883,
+    "priority": 187,
+    "featured": false,
+    "shortTitle": "Caro-Kann: Bronstein-Larsen Variation"
+  },
+  {
+    "id": "video-0188",
+    "youtubeId": "YlA3heOMMN0",
+    "url": "https://www.youtube.com/watch?v=YlA3heOMMN0",
+    "title": "Exchange Variation of the French Defense (C01) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1074,
+    "priority": 188,
+    "featured": false,
+    "shortTitle": "French Defense: Exchange Variation"
+  },
+  {
+    "id": "video-0189",
+    "youtubeId": "IGS68T5FmvM",
+    "url": "https://www.youtube.com/watch?v=IGS68T5FmvM",
+    "title": "Tarrasch Variation of the French Defense (C03-C09) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1846,
+    "priority": 189,
+    "featured": false,
+    "shortTitle": "French Defense: Tarrasch Variation"
+  },
+  {
+    "id": "video-0190",
+    "youtubeId": "NWFL6b38BUQ",
+    "url": "https://www.youtube.com/watch?v=NWFL6b38BUQ",
+    "title": "Winawer Variation of the French Defense (C15-C19) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1382,
+    "priority": 190,
+    "featured": false,
+    "shortTitle": "French Defense: Winawer Variation"
+  },
+  {
+    "id": "video-0191",
+    "youtubeId": "THkLmg9vmv0",
+    "url": "https://www.youtube.com/watch?v=THkLmg9vmv0",
+    "title": "Rubinstein Variation of the French Defense (C10) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 861,
+    "priority": 191,
+    "featured": false,
+    "shortTitle": "French Defense: Rubinstein Variation"
+  },
+  {
+    "id": "video-0192",
+    "youtubeId": "PuI4MWpDe2U",
+    "url": "https://www.youtube.com/watch?v=PuI4MWpDe2U",
+    "title": "Steinitz Variation of the Classical French (C11) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1593,
+    "priority": 192,
+    "featured": false,
+    "shortTitle": "French Defense: Classical Steinitz"
+  },
+  {
+    "id": "video-0193",
+    "youtubeId": "plgs6rbCMjE",
+    "url": "https://www.youtube.com/watch?v=plgs6rbCMjE",
+    "title": "Advance Variation of the French Defense (C02) ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1375,
+    "priority": 193,
+    "featured": false,
+    "shortTitle": "French Defense: Advance Variation"
+  },
+  {
+    "id": "video-0194",
+    "youtubeId": "GZs8v1KJpgY",
+    "url": "https://www.youtube.com/watch?v=GZs8v1KJpgY",
+    "title": "Burn and McCutcheon Variations of the French Defense ⎸Chess Openings",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1303,
+    "priority": 194,
+    "featured": false,
+    "shortTitle": "French Defense: Burn and McCutcheon"
+  },
+  {
+    "id": "video-0195",
+    "youtubeId": "3qM0PFYc7Z4",
+    "url": "https://www.youtube.com/watch?v=3qM0PFYc7Z4",
+    "title": "4 Surprise Weapons Against the French Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2280,
+    "priority": 195,
+    "featured": false,
+    "shortTitle": "4 weapons against the French Defense"
+  },
+  {
+    "id": "video-0196",
+    "youtubeId": "EdxhXhPjpZQ",
+    "url": "https://www.youtube.com/watch?v=EdxhXhPjpZQ",
+    "title": "A Complete French Defense Opening Repertoire for Black",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2510,
+    "priority": 196,
+    "featured": false,
+    "shortTitle": "French Defense: a repertoire for Black"
+  },
+  {
+    "id": "video-0197",
+    "youtubeId": "9FHP0Dor25c",
+    "url": "https://www.youtube.com/watch?v=9FHP0Dor25c",
+    "title": "Foolproof Repertoire against the French Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2462,
+    "priority": 197,
+    "featured": false,
+    "shortTitle": "A repertoire against the French Defense"
+  },
+  {
+    "id": "video-0198",
+    "youtubeId": "qLCHGXJIVlI",
+    "url": "https://www.youtube.com/watch?v=qLCHGXJIVlI",
+    "title": "The Perseus Gambit is not good",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "french-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 698,
+    "priority": 198,
+    "featured": false,
+    "shortTitle": "French Defense: Perseus Gambit"
+  },
+  {
+    "id": "video-0199",
+    "youtubeId": "Igbyr-ERmus",
+    "url": "https://www.youtube.com/watch?v=Igbyr-ERmus",
+    "title": "Bayonet Attack | King’s Indian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1853,
+    "priority": 199,
+    "featured": false,
+    "shortTitle": "King’s Indian: Bayonet Attack"
+  },
+  {
+    "id": "video-0200",
+    "youtubeId": "NqJkqqPMm8E",
+    "url": "https://www.youtube.com/watch?v=NqJkqqPMm8E",
+    "title": "The Best Variation Against the King’s Indian?",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1323,
+    "priority": 200,
+    "featured": false,
+    "shortTitle": "A variation against the King’s Indian"
+  },
+  {
+    "id": "video-0201",
+    "youtubeId": "tVuW0PvUh9c",
+    "url": "https://www.youtube.com/watch?v=tVuW0PvUh9c",
+    "title": "Sämisch Variation of the King's Indian Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1925,
+    "priority": 201,
+    "featured": false,
+    "shortTitle": "King’s Indian: Sämisch Variation"
+  },
+  {
+    "id": "video-0202",
+    "youtubeId": "rKs3DgFISy0",
+    "url": "https://www.youtube.com/watch?v=rKs3DgFISy0",
+    "title": "The Orthodox King’s Indian Defense, Classical System",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1383,
+    "priority": 202,
+    "featured": false,
+    "shortTitle": "King’s Indian: Orthodox Classical System"
+  },
+  {
+    "id": "video-0203",
+    "youtubeId": "S6shy_j-5IA",
+    "url": "https://www.youtube.com/watch?v=S6shy_j-5IA",
+    "title": "Fianchetto Variation of the King's Indian Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1655,
+    "priority": 203,
+    "featured": false,
+    "shortTitle": "King’s Indian: Fianchetto Variation"
+  },
+  {
+    "id": "video-0204",
+    "youtubeId": "Je1dRnNV6IQ",
+    "url": "https://www.youtube.com/watch?v=Je1dRnNV6IQ",
+    "title": "Four Pawns Attack | King’s Indian Defense Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1775,
+    "priority": 204,
+    "featured": false,
+    "shortTitle": "King’s Indian: Four Pawns Attack"
+  },
+  {
+    "id": "video-0205",
+    "youtubeId": "8advADA2zPY",
+    "url": "https://www.youtube.com/watch?v=8advADA2zPY",
+    "title": "Petrosian Variation of the King’s Indian Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1282,
+    "priority": 205,
+    "featured": false,
+    "shortTitle": "King’s Indian: Petrosian Variation"
+  },
+  {
+    "id": "video-0206",
+    "youtubeId": "BKJo4I67_Uc",
+    "url": "https://www.youtube.com/watch?v=BKJo4I67_Uc",
+    "title": "Makogonov Variation of the King’s Indian Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1455,
+    "priority": 206,
+    "featured": false,
+    "shortTitle": "King’s Indian: Makogonov Variation"
+  },
+  {
+    "id": "video-0207",
+    "youtubeId": "0DY4Z_L866c",
+    "url": "https://www.youtube.com/watch?v=0DY4Z_L866c",
+    "title": "Complete King's Indian repertoire for Black",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3663,
+    "priority": 207,
+    "featured": false,
+    "shortTitle": "King’s Indian: a repertoire for Black"
+  },
+  {
+    "id": "video-0208",
+    "youtubeId": "EsqzsGzJapM",
+    "url": "https://www.youtube.com/watch?v=EsqzsGzJapM",
+    "title": "Gligorić System of the King’s Indian Defense",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "kings-indian"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1544,
+    "priority": 208,
+    "featured": false,
+    "shortTitle": "King’s Indian: Gligorić System"
+  },
+  {
+    "id": "video-0209",
+    "youtubeId": "fYcpOngiS2A",
+    "url": "https://www.youtube.com/watch?v=fYcpOngiS2A",
+    "title": "Alatortsev Variation - Queen’s Gambit Declined Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1659,
+    "priority": 209,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Declined: Alatortsev"
+  },
+  {
+    "id": "video-0210",
+    "youtubeId": "esjT83wWr78",
+    "url": "https://www.youtube.com/watch?v=esjT83wWr78",
+    "title": "Tarrasch Defense Opening Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1624,
+    "priority": 210,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit: Tarrasch Defense"
+  },
+  {
+    "id": "video-0211",
+    "youtubeId": "G2F8inwFmk0",
+    "url": "https://www.youtube.com/watch?v=G2F8inwFmk0",
+    "title": "Exchange Variation of the Queen’s Gambit Declined",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1377,
+    "priority": 211,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Declined: Exchange"
+  },
+  {
+    "id": "video-0212",
+    "youtubeId": "RajtCtk9xwM",
+    "url": "https://www.youtube.com/watch?v=RajtCtk9xwM",
+    "title": "Classical Variation of the Queen’s Gambit Declined",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1429,
+    "priority": 212,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Declined: Classical"
+  },
+  {
+    "id": "video-0213",
+    "youtubeId": "6oRtSS4lENo",
+    "url": "https://www.youtube.com/watch?v=6oRtSS4lENo",
+    "title": "Ragozin Defense Opening Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1443,
+    "priority": 213,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit: Ragozin Defense"
+  },
+  {
+    "id": "video-0214",
+    "youtubeId": "dsTMMvvFKc8",
+    "url": "https://www.youtube.com/watch?v=dsTMMvvFKc8",
+    "title": "Tartakower Defense Opening Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2001,
+    "priority": 214,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit: Tartakower Defense"
+  },
+  {
+    "id": "video-0215",
+    "youtubeId": "VD7tlNhWJGc",
+    "url": "https://www.youtube.com/watch?v=VD7tlNhWJGc",
+    "title": "Lasker Defense in the Queen’s Gambit Declined",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1352,
+    "priority": 215,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Declined: Lasker Defense"
+  },
+  {
+    "id": "video-0216",
+    "youtubeId": "KNg5A_XZGfY",
+    "url": "https://www.youtube.com/watch?v=KNg5A_XZGfY",
+    "title": "Semi-Tarrasch Defense Opening Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1353,
+    "priority": 216,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit: Semi-Tarrasch Defense"
+  },
+  {
+    "id": "video-0217",
+    "youtubeId": "ayGm-TV7z2k",
+    "url": "https://www.youtube.com/watch?v=ayGm-TV7z2k",
+    "title": "Queen's Gambit Accepted, Central Variation (3.e4)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2061,
+    "priority": 217,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Accepted: Central (3.e4)"
+  },
+  {
+    "id": "video-0218",
+    "youtubeId": "7mLKlj88iC0",
+    "url": "https://www.youtube.com/watch?v=7mLKlj88iC0",
+    "title": "Queen's Gambit Accepted, Old Variation (3.e3)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1488,
+    "priority": 218,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Accepted: Old (3.e3)"
+  },
+  {
+    "id": "video-0219",
+    "youtubeId": "DXPrQwSRiBw",
+    "url": "https://www.youtube.com/watch?v=DXPrQwSRiBw",
+    "title": "Queen's Gambit Accepted, Main Line (3.Nf3)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "queens-gambit"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2546,
+    "priority": 219,
+    "featured": false,
+    "shortTitle": "Queen’s Gambit Accepted: Main (3.Nf3)"
+  },
+  {
+    "id": "video-0220",
+    "youtubeId": "9z0NuNeDU6M",
+    "url": "https://www.youtube.com/watch?v=9z0NuNeDU6M",
+    "title": "London System against 1...d5",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2692,
+    "priority": 220,
+    "featured": false
+  },
+  {
+    "id": "video-0221",
+    "youtubeId": "8riYW7EC1lQ",
+    "url": "https://www.youtube.com/watch?v=8riYW7EC1lQ",
+    "title": "London System against the King’s Indian setup",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2198,
+    "priority": 221,
+    "featured": false,
+    "shortTitle": "London against the King’s Indian"
+  },
+  {
+    "id": "video-0222",
+    "youtubeId": "3ZOcEWKPSOc",
+    "url": "https://www.youtube.com/watch?v=3ZOcEWKPSOc",
+    "title": "London System against the Queen’s Indian setup",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1535,
+    "priority": 222,
+    "featured": false,
+    "shortTitle": "London against the Queen’s Indian"
+  },
+  {
+    "id": "video-0223",
+    "youtubeId": "N9CczxstD2g",
+    "url": "https://www.youtube.com/watch?v=N9CczxstD2g",
+    "title": "London System against the early c5 (Benoni setups)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1933,
+    "priority": 223,
+    "featured": false,
+    "shortTitle": "London against early c5: Benoni setups"
+  },
+  {
+    "id": "video-0224",
+    "youtubeId": "z43Nz5-bU6E",
+    "url": "https://www.youtube.com/watch?v=z43Nz5-bU6E",
+    "title": "London System against the Chigorin (Nc6 setups)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1282,
+    "priority": 224,
+    "featured": false,
+    "shortTitle": "London against Nc6: Chigorin setups"
+  },
+  {
+    "id": "video-0225",
+    "youtubeId": "8o5UitW0bRM",
+    "url": "https://www.youtube.com/watch?v=8o5UitW0bRM",
+    "title": "Introduction to the Jobava London System",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1404,
+    "priority": 225,
+    "featured": false,
+    "shortTitle": "Jobava London: the essentials"
+  },
+  {
+    "id": "video-0226",
+    "youtubeId": "N3SDH58O1vA",
+    "url": "https://www.youtube.com/watch?v=N3SDH58O1vA",
+    "title": "Jobava London System against the Nf6, d5, g6 setup",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1878,
+    "priority": 226,
+    "featured": false,
+    "shortTitle": "Jobava London against Nf6, d5, g6"
+  },
+  {
+    "id": "video-0227",
+    "youtubeId": "0Mq_7PQtM7I",
+    "url": "https://www.youtube.com/watch?v=0Mq_7PQtM7I",
+    "title": "Jobava London System against Bf5 setups (the pawn storm)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1941,
+    "priority": 227,
+    "featured": false,
+    "shortTitle": "Jobava London: Bf5 and the pawn storm"
+  },
+  {
+    "id": "video-0228",
+    "youtubeId": "twPI7W4j9Rg",
+    "url": "https://www.youtube.com/watch?v=twPI7W4j9Rg",
+    "title": "Jobava London System main line (d5, Nf6, c5 for black)",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1805,
+    "priority": 228,
+    "featured": false,
+    "shortTitle": "Jobava London: Main Line (d5, Nf6, c5)"
+  },
+  {
+    "id": "video-0229",
+    "youtubeId": "uh6OlaIEc_4",
+    "url": "https://www.youtube.com/watch?v=uh6OlaIEc_4",
+    "title": "What to do when black avoids the Jobava London System",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1503,
+    "priority": 229,
+    "featured": false,
+    "shortTitle": "When Black avoids the Jobava London"
+  },
+  {
+    "id": "video-0230",
+    "youtubeId": "rKoZkrBWDbU",
+    "url": "https://www.youtube.com/watch?v=rKoZkrBWDbU",
+    "title": "The Knight Attack (4.Ng5!) | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1904,
+    "priority": 230,
+    "featured": false,
+    "shortTitle": "Italian Game: Knight Attack (4.Ng5)"
+  },
+  {
+    "id": "video-0231",
+    "youtubeId": "-_5JQtx-_XA",
+    "url": "https://www.youtube.com/watch?v=-_5JQtx-_XA",
+    "title": "The Deutz Gambit | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1539,
+    "priority": 231,
+    "featured": false,
+    "shortTitle": "Italian Game: Deutz Gambit"
+  },
+  {
+    "id": "video-0232",
+    "youtubeId": "VxTPwHQ1Rv8",
+    "url": "https://www.youtube.com/watch?v=VxTPwHQ1Rv8",
+    "title": "Fried Liver Attack | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 809,
+    "priority": 232,
+    "featured": false,
+    "shortTitle": "Italian Game: Fried Liver Attack"
+  },
+  {
+    "id": "video-0233",
+    "youtubeId": "KaC6JvbFiA0",
+    "url": "https://www.youtube.com/watch?v=KaC6JvbFiA0",
+    "title": "Traxler Counterattack | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1754,
+    "priority": 233,
+    "featured": false,
+    "shortTitle": "Italian Game: Traxler Counterattack"
+  },
+  {
+    "id": "video-0234",
+    "youtubeId": "wgeshBzJNh0",
+    "url": "https://www.youtube.com/watch?v=wgeshBzJNh0",
+    "title": "Modern Bishop's Opening | Italian Game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1530,
+    "priority": 234,
+    "featured": false,
+    "shortTitle": "Italian Game: Modern Bishop’s Opening"
+  },
+  {
+    "id": "video-0235",
+    "youtubeId": "vE5bmrB0raM",
+    "url": "https://www.youtube.com/watch?v=vE5bmrB0raM",
+    "title": "Hungarian Defense | Italian game Theory",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1117,
+    "priority": 235,
+    "featured": false,
+    "shortTitle": "Italian Game: Hungarian Defense"
+  },
+  {
+    "id": "video-0236",
+    "youtubeId": "rfN4x-zlTtU",
+    "url": "https://www.youtube.com/watch?v=rfN4x-zlTtU",
+    "title": "A setup against the Italian no one will expect",
+    "channelId": "hanging-pawns",
+    "channelName": "Hanging Pawns",
+    "language": "en",
+    "topics": [
+      "openings",
+      "italian-game"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1380,
+    "priority": 236,
+    "featured": false,
+    "shortTitle": "An unexpected setup against the Italian"
+  },
+  {
+    "id": "video-0297",
+    "youtubeId": "9j3U6VG407c",
+    "url": "https://www.youtube.com/watch?v=9j3U6VG407c",
+    "title": "Queen and Pawn vs. Queen Endgame - GM Yasser Seirawan - 2015.02.17",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "queen-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3186,
+    "priority": 297,
+    "featured": false,
+    "shortTitle": "Queen + pawn vs queen: Seirawan"
+  },
+  {
+    "id": "video-0298",
+    "youtubeId": "ipR0Rn9S_-k",
+    "url": "https://www.youtube.com/watch?v=ipR0Rn9S_-k",
+    "title": "Queen vs. Pawn on the Seventh Rank | Strategy Session with Jonathan Schrantz",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "queen-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3105,
+    "priority": 298,
+    "featured": false,
+    "shortTitle": "Queen vs pawn on the seventh rank"
+  },
+  {
+    "id": "video-0299",
+    "youtubeId": "nOs2fG_Hc_A",
+    "url": "https://www.youtube.com/watch?v=nOs2fG_Hc_A",
+    "title": "Isolated Queen Pawn Positions - GM Ben Finegold - 2014.01.29",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2451,
+    "priority": 299,
+    "featured": false,
+    "shortTitle": "Isolated queen pawns: Finegold’s lesson"
+  },
+  {
+    "id": "video-0300",
+    "youtubeId": "SEbGmTJ95DU",
+    "url": "https://www.youtube.com/watch?v=SEbGmTJ95DU",
+    "title": "Important Endgames that People Mess Up | Endgame Exclam!! - IM Eric Rosen",
+    "channelId": "saint-louis",
+    "channelName": "Saint Louis Chess Club",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3063,
+    "priority": 300,
+    "featured": false,
+    "shortTitle": "Common endgame mistakes: Rosen’s lesson"
+  },
+  {
+    "id": "video-0701",
+    "youtubeId": "0uKN3t0RFl8",
+    "url": "https://www.youtube.com/watch?v=0uKN3t0RFl8",
+    "title": "3 Vital Chess Opening Principles",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Development",
+      "Center",
+      "King safety"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 773,
+    "priority": 2,
+    "featured": true,
+    "shortTitle": "Three opening principles"
+  },
+  {
+    "id": "video-0702",
+    "youtubeId": "NTOuiIsAJao",
+    "url": "https://www.youtube.com/watch?v=NTOuiIsAJao",
+    "title": "6 Simple Rules to Learn ANY Chess Opening Easily [WITHOUT Theory]",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "openings",
+      "improvement"
+    ],
+    "subtopics": [
+      "Opening plans"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 955,
+    "priority": 3,
+    "featured": false,
+    "shortTitle": "Learn openings without memorizing"
+  },
+  {
+    "id": "video-0703",
+    "youtubeId": "346S2bg8Gjw",
+    "url": "https://www.youtube.com/watch?v=346S2bg8Gjw",
+    "title": "Learn to Play Chess Openings: The Ultimate Beginner’s Guide",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Opening principles"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1837,
+    "priority": 4,
+    "featured": false,
+    "shortTitle": "Opening guide for beginners"
+  },
+  {
+    "id": "video-0704",
+    "youtubeId": "XRNpz7fra9k",
+    "url": "https://www.youtube.com/watch?v=XRNpz7fra9k",
+    "title": "Fischer's 3 Rules to Prevent 90% of Your Chess Mistakes",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [
+      "Blunder prevention"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 724,
+    "priority": 33,
+    "featured": false,
+    "shortTitle": "Fischer's rules for avoiding mistakes"
+  },
+  {
+    "id": "video-0705",
+    "youtubeId": "B2IKO2co2oE",
+    "url": "https://www.youtube.com/watch?v=B2IKO2co2oE",
+    "title": "Capablanca's 5 Simple Positional Rules to Win [Easiest Strategy]",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "positional-chess"
+    ],
+    "subtopics": [
+      "Positional play"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1036,
+    "priority": 34,
+    "featured": false,
+    "shortTitle": "Capablanca's positional rules"
+  },
+  {
+    "id": "video-0706",
+    "youtubeId": "TzUBh2iEU30",
+    "url": "https://www.youtube.com/watch?v=TzUBh2iEU30",
+    "title": "How to Get Better at Positional Chess (14 Rules)",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Planning"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 919,
+    "priority": 35,
+    "featured": false,
+    "shortTitle": "Positional chess: 14 rules"
+  },
+  {
+    "id": "video-0707",
+    "youtubeId": "C81vrCD0RcA",
+    "url": "https://www.youtube.com/watch?v=C81vrCD0RcA",
+    "title": "Chess Calculation is Hard UNTIL You Learn These 6 Rules",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [
+      "Calculation habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 851,
+    "priority": 36,
+    "featured": false,
+    "shortTitle": "Six rules for calculation"
+  },
+  {
+    "id": "video-0708",
+    "youtubeId": "g5UP2azeneY",
+    "url": "https://www.youtube.com/watch?v=g5UP2azeneY",
+    "title": "Alekhine's 5 ATTACKING Rules to Win More Games Easily",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "middlegames"
+    ],
+    "subtopics": [
+      "King attacks"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 540,
+    "priority": 37,
+    "featured": false,
+    "shortTitle": "Alekhine's attacking rules"
+  },
+  {
+    "id": "video-0709",
+    "youtubeId": "uszf3ZRxYMo",
+    "url": "https://www.youtube.com/watch?v=uszf3ZRxYMo",
+    "title": "Top 10 Chess Endgame Principles (Crash Course)",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [
+      "Endgame technique"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 891,
+    "priority": 38,
+    "featured": false,
+    "shortTitle": "Ten endgame principles"
+  },
+  {
+    "id": "video-0710",
+    "youtubeId": "PzEG62t2R_Q",
+    "url": "https://www.youtube.com/watch?v=PzEG62t2R_Q",
+    "title": "A Complete Guide on Chess Endgames [From Beginner to Master Level]",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [
+      "Endgame fundamentals"
+    ],
+    "difficulty": "all",
+    "durationSeconds": 1822,
+    "priority": 39,
+    "featured": false,
+    "shortTitle": "Endgames: a practical guide"
+  },
+  {
+    "id": "video-0711",
+    "youtubeId": "w3ig5za3c2M",
+    "url": "https://www.youtube.com/watch?v=w3ig5za3c2M",
+    "title": "2 Simple Rules To WIN King & Pawn Endgames Easily",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [
+      "King activity",
+      "Opposition"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 982,
+    "priority": 40,
+    "featured": false,
+    "shortTitle": "Winning king and pawn endings"
+  },
+  {
+    "id": "video-0712",
+    "youtubeId": "VL9F0xs0yHg",
+    "url": "https://www.youtube.com/watch?v=VL9F0xs0yHg",
+    "title": "6 Simple Pawn Rules to Dominate Your Opponents",
+    "channelId": "remote-chess-academy",
+    "channelName": "Remote Chess Academy",
+    "language": "en",
+    "topics": [
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [
+      "Pawn play"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 457,
+    "priority": 41,
+    "featured": false,
+    "shortTitle": "Six rules for stronger pawns"
+  },
+  {
+    "id": "video-0713",
+    "youtubeId": "Ao9iOeK_jvU",
+    "url": "https://www.youtube.com/watch?v=Ao9iOeK_jvU",
+    "title": "Chess Fundamentals #1: Undefended Pieces",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "tactics"
+    ],
+    "subtopics": [
+      "Chess Fundamentals",
+      "Undefended pieces"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3278,
+    "priority": 10,
+    "featured": true,
+    "shortTitle": "Fundamentals 1: undefended pieces"
+  },
+  {
+    "id": "video-0714",
+    "youtubeId": "TWJ6751RRis",
+    "url": "https://www.youtube.com/watch?v=TWJ6751RRis",
+    "title": "Chess Fundamentals #2: Coordination",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "strategy"
+    ],
+    "subtopics": [
+      "Chess Fundamentals",
+      "Piece coordination"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3110,
+    "priority": 11,
+    "featured": false,
+    "shortTitle": "Fundamentals 2: coordination"
+  },
+  {
+    "id": "video-0715",
+    "youtubeId": "I5o2d9slUCM",
+    "url": "https://www.youtube.com/watch?v=I5o2d9slUCM",
+    "title": "Chess Fundamentals #3: Typical Mistakes",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [
+      "Chess Fundamentals",
+      "Blunder prevention"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 5593,
+    "priority": 12,
+    "featured": false,
+    "shortTitle": "Fundamentals 3: common mistakes"
+  },
+  {
+    "id": "video-0716",
+    "youtubeId": "h-JGqEiNs-I",
+    "url": "https://www.youtube.com/watch?v=h-JGqEiNs-I",
+    "title": "Chess Fundamentals #4: Pawn Play",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "pawn-structures"
+    ],
+    "subtopics": [
+      "Chess Fundamentals",
+      "Pawn play"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 5114,
+    "priority": 13,
+    "featured": false,
+    "shortTitle": "Fundamentals 4: pawn play"
+  },
+  {
+    "id": "video-0717",
+    "youtubeId": "8kdjSqNcViw",
+    "url": "https://www.youtube.com/watch?v=8kdjSqNcViw",
+    "title": "Chess Fundamentals #5: Trades",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "strategy"
+    ],
+    "subtopics": [
+      "Chess Fundamentals",
+      "Exchanges"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 5230,
+    "priority": 14,
+    "featured": false,
+    "shortTitle": "Fundamentals 5: trades"
+  },
+  {
+    "id": "video-0718",
+    "youtubeId": "aLyRWZPXUzI",
+    "url": "https://www.youtube.com/watch?v=aLyRWZPXUzI",
+    "title": "Chess Endgame Fundamentals: King + Pawn vs. King",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [
+      "Basic pawn endings"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1220,
+    "priority": 50,
+    "featured": false,
+    "shortTitle": "King and pawn vs king"
+  },
+  {
+    "id": "video-0719",
+    "youtubeId": "Jd0meolN7wI",
+    "url": "https://www.youtube.com/watch?v=Jd0meolN7wI",
+    "title": "Chess Endgame Fundamentals: Opposition Exercise",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [
+      "Opposition"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 765,
+    "priority": 51,
+    "featured": false,
+    "shortTitle": "Practice the opposition"
+  },
+  {
+    "id": "video-0720",
+    "youtubeId": "gkP44VKT9Rw",
+    "url": "https://www.youtube.com/watch?v=gkP44VKT9Rw",
+    "title": "Chess Endgame Fundamentals: Philidor Position",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "Philidor position"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 365,
+    "priority": 52,
+    "featured": false,
+    "shortTitle": "Rook endings: Philidor position"
+  },
+  {
+    "id": "video-0721",
+    "youtubeId": "-xk56Rt-7Rs",
+    "url": "https://www.youtube.com/watch?v=-xk56Rt-7Rs",
+    "title": "Chess Endgame Fundamentals: Short Side/Long Side Defense",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "Short-side defense"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 624,
+    "priority": 53,
+    "featured": false,
+    "shortTitle": "Rook endings: short-side defense"
+  },
+  {
+    "id": "video-0722",
+    "youtubeId": "H2DZH4aFklw",
+    "url": "https://www.youtube.com/watch?v=H2DZH4aFklw",
+    "title": "Chess Endgame Fundamentals: Vancura Position",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "Vancura position"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 318,
+    "priority": 54,
+    "featured": false,
+    "shortTitle": "Rook endings: Vancura position"
+  },
+  {
+    "id": "video-0723",
+    "youtubeId": "fO7yuPeZvJg",
+    "url": "https://www.youtube.com/watch?v=fO7yuPeZvJg",
+    "title": "Chess Endgame Fundamentals: First-Rank Defense",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "First-rank defense"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 586,
+    "priority": 55,
+    "featured": false,
+    "shortTitle": "Rook endings: first-rank defense"
+  },
+  {
+    "id": "video-0724",
+    "youtubeId": "U2huVf1l4UE",
+    "url": "https://www.youtube.com/watch?v=U2huVf1l4UE",
+    "title": "Climbing the Rating Ladder: Up to 1000",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Climbing the Rating Ladder"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3815,
+    "priority": 56,
+    "featured": false,
+    "shortTitle": "Rating Ladder: up to 1000"
+  },
+  {
+    "id": "video-0725",
+    "youtubeId": "JgYy2QYQ-O4",
+    "url": "https://www.youtube.com/watch?v=JgYy2QYQ-O4",
+    "title": "Climbing the Rating Ladder: 1000-1200",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Climbing the Rating Ladder"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 4155,
+    "priority": 57,
+    "featured": false,
+    "shortTitle": "Rating Ladder: 1000–1200"
+  },
+  {
+    "id": "video-0726",
+    "youtubeId": "66E1S3urRM0",
+    "url": "https://www.youtube.com/watch?v=66E1S3urRM0",
+    "title": "Climbing the Rating Ladder: 1200-1400",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Climbing the Rating Ladder"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 4413,
+    "priority": 58,
+    "featured": false,
+    "shortTitle": "Rating Ladder: 1200–1400"
+  },
+  {
+    "id": "video-0727",
+    "youtubeId": "y9KKFBWdlB0",
+    "url": "https://www.youtube.com/watch?v=y9KKFBWdlB0",
+    "title": "Climbing the Rating Ladder: 1400-1600",
+    "channelId": "john-bartholomew",
+    "channelName": "John Bartholomew",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Climbing the Rating Ladder"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 4289,
+    "priority": 59,
+    "featured": false,
+    "shortTitle": "Rating Ladder: 1400–1600"
+  },
+  {
+    "id": "video-0728",
+    "youtubeId": "ibDX4ReEikQ",
+    "url": "https://www.youtube.com/watch?v=ibDX4ReEikQ",
+    "title": "Learn Chess by BUILDING HABITS | 0-500 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3166,
+    "priority": 150,
+    "featured": true,
+    "shortTitle": "Building Habits: 0–500"
+  },
+  {
+    "id": "video-0729",
+    "youtubeId": "K82MVHQjmZ4",
+    "url": "https://www.youtube.com/watch?v=K82MVHQjmZ4",
+    "title": "Learn Chess by BUILDING HABITS | 500-600 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3193,
+    "priority": 151,
+    "featured": false,
+    "shortTitle": "Building Habits: 500–600"
+  },
+  {
+    "id": "video-0730",
+    "youtubeId": "HTBHNvwxbkI",
+    "url": "https://www.youtube.com/watch?v=HTBHNvwxbkI",
+    "title": "Learn Chess by BUILDING HABITS | 600-700 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3404,
+    "priority": 152,
+    "featured": false,
+    "shortTitle": "Building Habits: 600–700"
+  },
+  {
+    "id": "video-0731",
+    "youtubeId": "nVimLD6wMUw",
+    "url": "https://www.youtube.com/watch?v=nVimLD6wMUw",
+    "title": "Learn Chess by BUILDING HABITS | 700-800 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3247,
+    "priority": 153,
+    "featured": false,
+    "shortTitle": "Building Habits: 700–800"
+  },
+  {
+    "id": "video-0732",
+    "youtubeId": "tKXDFThCqTs",
+    "url": "https://www.youtube.com/watch?v=tKXDFThCqTs",
+    "title": "Learn Chess by BUILDING HABITS | 800-900 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3104,
+    "priority": 154,
+    "featured": false,
+    "shortTitle": "Building Habits: 800–900"
+  },
+  {
+    "id": "video-0733",
+    "youtubeId": "Roo2r_1zLP4",
+    "url": "https://www.youtube.com/watch?v=Roo2r_1zLP4",
+    "title": "Learn Chess by BUILDING HABITS | 900-1000 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3070,
+    "priority": 155,
+    "featured": false,
+    "shortTitle": "Building Habits: 900–1000"
+  },
+  {
+    "id": "video-0734",
+    "youtubeId": "FFVG_LqACiU",
+    "url": "https://www.youtube.com/watch?v=FFVG_LqACiU",
+    "title": "Learn Chess by BUILDING HABITS | 1000-1100 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3216,
+    "priority": 156,
+    "featured": false,
+    "shortTitle": "Building Habits: 1000–1100"
+  },
+  {
+    "id": "video-0735",
+    "youtubeId": "M_v0of2gduY",
+    "url": "https://www.youtube.com/watch?v=M_v0of2gduY",
+    "title": "Learn Chess by BUILDING HABITS | 1100-1200 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2579,
+    "priority": 157,
+    "featured": false,
+    "shortTitle": "Building Habits: 1100–1200"
+  },
+  {
+    "id": "video-0736",
+    "youtubeId": "buguYn2gKYM",
+    "url": "https://www.youtube.com/watch?v=buguYn2gKYM",
+    "title": "Learn Chess by BUILDING HABITS | 1200-1300 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3003,
+    "priority": 158,
+    "featured": false,
+    "shortTitle": "Building Habits: 1200–1300"
+  },
+  {
+    "id": "video-0737",
+    "youtubeId": "U0ZIb6SlKd0",
+    "url": "https://www.youtube.com/watch?v=U0ZIb6SlKd0",
+    "title": "Learn Chess by BUILDING HABITS | 1300-1400 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3039,
+    "priority": 159,
+    "featured": false,
+    "shortTitle": "Building Habits: 1300–1400"
+  },
+  {
+    "id": "video-0738",
+    "youtubeId": "275i0wgSWQw",
+    "url": "https://www.youtube.com/watch?v=275i0wgSWQw",
+    "title": "Learn Chess by BUILDING HABITS | 1400-1500 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2980,
+    "priority": 160,
+    "featured": false,
+    "shortTitle": "Building Habits: 1400–1500"
+  },
+  {
+    "id": "video-0739",
+    "youtubeId": "fguhIJsc8rM",
+    "url": "https://www.youtube.com/watch?v=fguhIJsc8rM",
+    "title": "Learn Chess by BUILDING HABITS | 1500-1600 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3166,
+    "priority": 161,
+    "featured": false,
+    "shortTitle": "Building Habits: 1500–1600"
+  },
+  {
+    "id": "video-0740",
+    "youtubeId": "_97o44T1V0A",
+    "url": "https://www.youtube.com/watch?v=_97o44T1V0A",
+    "title": "Learn Chess by BUILDING HABITS | 1600-1700 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3110,
+    "priority": 162,
+    "featured": false,
+    "shortTitle": "Building Habits: 1600–1700"
+  },
+  {
+    "id": "video-0741",
+    "youtubeId": "YKfuOYGhA7k",
+    "url": "https://www.youtube.com/watch?v=YKfuOYGhA7k",
+    "title": "Learn Chess by BUILDING HABITS | 1700-1800 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3067,
+    "priority": 163,
+    "featured": false,
+    "shortTitle": "Building Habits: 1700–1800"
+  },
+  {
+    "id": "video-0742",
+    "youtubeId": "j2bIudetGM8",
+    "url": "https://www.youtube.com/watch?v=j2bIudetGM8",
+    "title": "Learn Chess by BUILDING HABITS | 1800-1900 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 3144,
+    "priority": 164,
+    "featured": false,
+    "shortTitle": "Building Habits: 1800–1900"
+  },
+  {
+    "id": "video-0743",
+    "youtubeId": "Yyygsh-WNEM",
+    "url": "https://www.youtube.com/watch?v=Yyygsh-WNEM",
+    "title": "Learn Chess by BUILDING HABITS | 1900-2000 ELO",
+    "channelId": "chessbrah",
+    "channelName": "chessbrah",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Building Habits"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 3212,
+    "priority": 165,
+    "featured": false,
+    "shortTitle": "Building Habits: 1900–2000"
+  },
+  {
+    "id": "video-0744",
+    "youtubeId": "w7ManzTHF94",
+    "url": "https://www.youtube.com/watch?v=w7ManzTHF94",
+    "title": "You’re Developing Wrong – Here’s the Right Way - The Amateur's Mind",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Development"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1337,
+    "priority": 60,
+    "featured": true,
+    "shortTitle": "Develop your pieces with purpose"
+  },
+  {
+    "id": "video-0745",
+    "youtubeId": "FWE_qiCqMMY",
+    "url": "https://www.youtube.com/watch?v=FWE_qiCqMMY",
+    "title": "The Problem With 'Castle Early'",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "king-safety",
+      "openings"
+    ],
+    "subtopics": [
+      "Castling"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1517,
+    "priority": 61,
+    "featured": false,
+    "shortTitle": "When should you castle?"
+  },
+  {
+    "id": "video-0746",
+    "youtubeId": "1AOFTn_2gPs",
+    "url": "https://www.youtube.com/watch?v=1AOFTn_2gPs",
+    "title": "Simple Principles that Win Chess Games",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Decision making"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1480,
+    "priority": 62,
+    "featured": false,
+    "shortTitle": "Apply simple chess principles"
+  },
+  {
+    "id": "video-0747",
+    "youtubeId": "DnhAL5uc8Lk",
+    "url": "https://www.youtube.com/watch?v=DnhAL5uc8Lk",
+    "title": "How to Apply The \"Morphy Principle\" - The Amateur's Mind",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "openings",
+      "attacking",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Development",
+      "Initiative"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2049,
+    "priority": 63,
+    "featured": false,
+    "shortTitle": "Apply the Morphy principle"
+  },
+  {
+    "id": "video-0748",
+    "youtubeId": "SSRGIFsVuEs",
+    "url": "https://www.youtube.com/watch?v=SSRGIFsVuEs",
+    "title": "They Broke the Rules. Punish Them!",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "Opening mistakes"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 645,
+    "priority": 64,
+    "featured": false,
+    "shortTitle": "Punish broken opening principles"
+  },
+  {
+    "id": "video-0749",
+    "youtubeId": "2pENFDQYDQ8",
+    "url": "https://www.youtube.com/watch?v=2pENFDQYDQ8",
+    "title": "Unlock Chess Mastery: Essential Opening Strategies for Beginners",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Opening plans"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1348,
+    "priority": 65,
+    "featured": false,
+    "shortTitle": "Opening strategy for beginners"
+  },
+  {
+    "id": "video-0750",
+    "youtubeId": "vlf_t-HuS54",
+    "url": "https://www.youtube.com/watch?v=vlf_t-HuS54",
+    "title": "Casual games against lower rated players - what can we learn (instructive rook ending!) | #9",
+    "channelId": "chesscoach-andras",
+    "channelName": "ChessCoach Andras",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Rook activity"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1983,
+    "priority": 66,
+    "featured": false,
+    "shortTitle": "Learn from a practical rook ending"
+  },
+  {
+    "id": "video-0751",
+    "youtubeId": "kbTXw-DfDLo",
+    "url": "https://www.youtube.com/watch?v=kbTXw-DfDLo",
+    "title": "The most important rook endgame",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "Rook endgames"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1016,
+    "priority": 70,
+    "featured": true,
+    "shortTitle": "An essential rook ending"
+  },
+  {
+    "id": "video-0752",
+    "youtubeId": "qjh8K57vgTU",
+    "url": "https://www.youtube.com/watch?v=qjh8K57vgTU",
+    "title": "Capablanca's Technique",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Conversion"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 932,
+    "priority": 71,
+    "featured": false,
+    "shortTitle": "Learn Capablanca's technique"
+  },
+  {
+    "id": "video-0753",
+    "youtubeId": "sjRdvrwnQs0",
+    "url": "https://www.youtube.com/watch?v=sjRdvrwnQs0",
+    "title": "Endgame Sacrifice - Gligoric vs Fischer | Olympiad Siegen 1970 |",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Sacrifices"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 739,
+    "priority": 72,
+    "featured": false,
+    "shortTitle": "Fischer's endgame sacrifice"
+  },
+  {
+    "id": "video-0754",
+    "youtubeId": "s37R3dndCpA",
+    "url": "https://www.youtube.com/watch?v=s37R3dndCpA",
+    "title": "Endgame Study 1: Moravec",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Endgame studies"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 172,
+    "priority": 73,
+    "featured": false,
+    "shortTitle": "Endgame study: Moravec"
+  },
+  {
+    "id": "video-0755",
+    "youtubeId": "QkOZIfByG6E",
+    "url": "https://www.youtube.com/watch?v=QkOZIfByG6E",
+    "title": "Endgame Study 2: Weenink H.G.M.",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Endgame studies"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 277,
+    "priority": 74,
+    "featured": false,
+    "shortTitle": "Endgame study: Weenink"
+  },
+  {
+    "id": "video-0756",
+    "youtubeId": "cjcv9XGJGJI",
+    "url": "https://www.youtube.com/watch?v=cjcv9XGJGJI",
+    "title": "Endgame Study 3: Harold Lommer",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Endgame studies"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 296,
+    "priority": 75,
+    "featured": false,
+    "shortTitle": "Endgame study: Lommer puzzle"
+  },
+  {
+    "id": "video-0757",
+    "youtubeId": "OhfZSSAb86A",
+    "url": "https://www.youtube.com/watch?v=OhfZSSAb86A",
+    "title": "Endgame Study 3: Harold Lommer solution",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Endgame studies"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 257,
+    "priority": 76,
+    "featured": false,
+    "shortTitle": "Endgame study: Lommer solution"
+  },
+  {
+    "id": "video-0758",
+    "youtubeId": "lsea5Uk82C4",
+    "url": "https://www.youtube.com/watch?v=lsea5Uk82C4",
+    "title": "Sultan Khan - Endgame Expert",
+    "channelId": "powerplay-chess",
+    "channelName": "PowerPlayChess",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Conversion"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 679,
+    "priority": 77,
+    "featured": false,
+    "shortTitle": "Sultan Khan's endgame technique"
+  },
+  {
+    "id": "video-0759",
+    "youtubeId": "pzhiqSyv8v4",
+    "url": "https://www.youtube.com/watch?v=pzhiqSyv8v4",
+    "title": "How To Calculate Lines & Knowing When to Stop | Dojo Lessons",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [
+      "Calculation habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 669,
+    "priority": 80,
+    "featured": true,
+    "shortTitle": "Calculation: when to stop"
+  },
+  {
+    "id": "video-0760",
+    "youtubeId": "aFsELcwDBB0",
+    "url": "https://www.youtube.com/watch?v=aFsELcwDBB0",
+    "title": "Stopping Short in Calculation, and What You Can Do About It | Dojo Lessons feat.Dean G (1936)",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [
+      "Calculation habits"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1272,
+    "priority": 81,
+    "featured": false,
+    "shortTitle": "Don't stop calculating too soon"
+  },
+  {
+    "id": "video-0761",
+    "youtubeId": "gz6RwS-HVgA",
+    "url": "https://www.youtube.com/watch?v=gz6RwS-HVgA",
+    "title": "Calculation Training: Finding Candidate Moves | feat. @AlexandrachessYT",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [
+      "Candidate moves"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2712,
+    "priority": 82,
+    "featured": false,
+    "shortTitle": "How to find candidate moves"
+  },
+  {
+    "id": "video-0762",
+    "youtubeId": "0NFBiVIxjDs",
+    "url": "https://www.youtube.com/watch?v=0NFBiVIxjDs",
+    "title": "Deep Calculation Exercise #1 | Test Your Chess",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [
+      "Calculation exercises"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 1204,
+    "priority": 83,
+    "featured": false,
+    "shortTitle": "Deep calculation: exercise 1"
+  },
+  {
+    "id": "video-0763",
+    "youtubeId": "USNI44dopIw",
+    "url": "https://www.youtube.com/watch?v=USNI44dopIw",
+    "title": "Deep Calculation: Mating the King!",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "attacking",
+      "checkmating-patterns"
+    ],
+    "subtopics": [
+      "Mating attacks"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 1210,
+    "priority": 84,
+    "featured": false,
+    "shortTitle": "Calculate a mating attack"
+  },
+  {
+    "id": "video-0764",
+    "youtubeId": "Eq0-twUaTlk",
+    "url": "https://www.youtube.com/watch?v=Eq0-twUaTlk",
+    "title": "Balancing Intuition & Calculation | 1-on-1 Lesson w  Elfens (1400)",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "strategy"
+    ],
+    "subtopics": [
+      "Decision making"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 5374,
+    "priority": 85,
+    "featured": false,
+    "shortTitle": "Balance intuition and calculation"
+  },
+  {
+    "id": "video-0765",
+    "youtubeId": "5MynOIPEi4w",
+    "url": "https://www.youtube.com/watch?v=5MynOIPEi4w",
+    "title": "Calculation Training | 1-on-1 Lesson w/ Thaliwastaken (1800)",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [
+      "Calculation training"
+    ],
+    "difficulty": "advanced",
+    "durationSeconds": 3972,
+    "priority": 86,
+    "featured": false,
+    "shortTitle": "Calculation lesson: 1800 level"
+  },
+  {
+    "id": "video-0766",
+    "youtubeId": "46c5-2cn3V8",
+    "url": "https://www.youtube.com/watch?v=46c5-2cn3V8",
+    "title": "How To Make 1200 elo",
+    "channelId": "chessdojo",
+    "channelName": "ChessDojo",
+    "language": "en",
+    "topics": [
+      "improvement",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Study habits"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1332,
+    "priority": 87,
+    "featured": false,
+    "shortTitle": "Build toward 1200"
+  },
+  {
+    "id": "video-0767",
+    "youtubeId": "SH-rVb81Dt4",
+    "url": "https://www.youtube.com/watch?v=SH-rVb81Dt4",
+    "title": "The Art Of Attack In Chess: Day One",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "calculation"
+    ],
+    "subtopics": [
+      "Art of Attack"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 438,
+    "priority": 90,
+    "featured": true,
+    "shortTitle": "Art of Attack: lesson 1"
+  },
+  {
+    "id": "video-0768",
+    "youtubeId": "5ZYFWk8XCYs",
+    "url": "https://www.youtube.com/watch?v=5ZYFWk8XCYs",
+    "title": "The Art Of Attack In Chess: Day Two",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "calculation"
+    ],
+    "subtopics": [
+      "Art of Attack"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 379,
+    "priority": 91,
+    "featured": false,
+    "shortTitle": "Art of Attack: lesson 2"
+  },
+  {
+    "id": "video-0769",
+    "youtubeId": "kmZR79gz254",
+    "url": "https://www.youtube.com/watch?v=kmZR79gz254",
+    "title": "The Art Of Attack In Chess: Day Three",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "calculation"
+    ],
+    "subtopics": [
+      "Art of Attack"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 333,
+    "priority": 92,
+    "featured": false,
+    "shortTitle": "Art of Attack: lesson 3"
+  },
+  {
+    "id": "video-0770",
+    "youtubeId": "fSKssVHA6GM",
+    "url": "https://www.youtube.com/watch?v=fSKssVHA6GM",
+    "title": "The Art Of Attack In Chess: Day Four",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "calculation"
+    ],
+    "subtopics": [
+      "Art of Attack"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 306,
+    "priority": 93,
+    "featured": false,
+    "shortTitle": "Art of Attack: lesson 4"
+  },
+  {
+    "id": "video-0771",
+    "youtubeId": "7DwRcYkPjc0",
+    "url": "https://www.youtube.com/watch?v=7DwRcYkPjc0",
+    "title": "The Art Of Attack In Chess: Day Five",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "calculation"
+    ],
+    "subtopics": [
+      "Art of Attack"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 568,
+    "priority": 94,
+    "featured": false,
+    "shortTitle": "Art of Attack: lesson 5"
+  },
+  {
+    "id": "video-0772",
+    "youtubeId": "udDD9_aUHsQ",
+    "url": "https://www.youtube.com/watch?v=udDD9_aUHsQ",
+    "title": "GM Analysis #31 How to improve by looking at your own games",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [
+      "Self-analysis"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2630,
+    "priority": 95,
+    "featured": false,
+    "shortTitle": "Improve by analyzing your own games"
+  },
+  {
+    "id": "video-0773",
+    "youtubeId": "2Z-eDqhMjFI",
+    "url": "https://www.youtube.com/watch?v=2Z-eDqhMjFI",
+    "title": "GM Analysis #30 Attacking the Sicilian Opening - Williams vs Guthrie",
+    "channelId": "ginger-gm",
+    "channelName": "GingerGM",
+    "language": "en",
+    "topics": [
+      "sicilian-defense",
+      "openings",
+      "attacking",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Sicilian attacks"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2155,
+    "priority": 96,
+    "featured": false,
+    "shortTitle": "Attack the Sicilian: a game explained"
+  },
+  {
+    "id": "video-0774",
+    "youtubeId": "yu-r7zQBl7Q",
+    "url": "https://www.youtube.com/watch?v=yu-r7zQBl7Q",
+    "title": "Learn how the Pieces move and how much each Piece is Worth | Chess Fundamentals | FM Elliott Liu",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Piece movement",
+      "Piece values"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 785,
+    "priority": 20,
+    "featured": false,
+    "shortTitle": "How pieces move and what they're worth"
+  },
+  {
+    "id": "video-0775",
+    "youtubeId": "vQ2Z9n43Ue8",
+    "url": "https://www.youtube.com/watch?v=vQ2Z9n43Ue8",
+    "title": "How to use the Pawn | Chess Fundamentals | FM Elliott Liu",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "pawn-structures"
+    ],
+    "subtopics": [
+      "Pawn play"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 812,
+    "priority": 21,
+    "featured": false,
+    "shortTitle": "How to use your pawns"
+  },
+  {
+    "id": "video-0776",
+    "youtubeId": "OL42PYJS4Cg",
+    "url": "https://www.youtube.com/watch?v=OL42PYJS4Cg",
+    "title": "Learn Chess Notation - The Language of Chess | Chess Fundamentals | FM Elliott Liu",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Notation"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 803,
+    "priority": 22,
+    "featured": false,
+    "shortTitle": "Read and write chess moves"
+  },
+  {
+    "id": "video-0777",
+    "youtubeId": "22eBUGQppQE",
+    "url": "https://www.youtube.com/watch?v=22eBUGQppQE",
+    "title": "What is Check and Checkmate | Chess Fundamentals | FM Elliott Liu",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "checkmating-patterns"
+    ],
+    "subtopics": [
+      "Check",
+      "Checkmate"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1456,
+    "priority": 23,
+    "featured": false,
+    "shortTitle": "Understand check and checkmate"
+  },
+  {
+    "id": "video-0778",
+    "youtubeId": "ODmxr77yCFs",
+    "url": "https://www.youtube.com/watch?v=ODmxr77yCFs",
+    "title": "Draws in Chess | Chess Fundamentals | FM Elliott Liu",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "endgames"
+    ],
+    "subtopics": [
+      "Draws"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 955,
+    "priority": 24,
+    "featured": false,
+    "shortTitle": "How draws happen"
+  },
+  {
+    "id": "video-0779",
+    "youtubeId": "nYKFuKWIU98",
+    "url": "https://www.youtube.com/watch?v=nYKFuKWIU98",
+    "title": "How to identify and attack unprotected Pieces and Pawns | Chess Fundamentals | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "tactics"
+    ],
+    "subtopics": [
+      "Undefended pieces"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1002,
+    "priority": 25,
+    "featured": false,
+    "shortTitle": "Attack unprotected pieces"
+  },
+  {
+    "id": "video-0780",
+    "youtubeId": "6mDzYUE_zqo",
+    "url": "https://www.youtube.com/watch?v=6mDzYUE_zqo",
+    "title": "Must-Know Opening Principles - Piece Development | Chess Basics | Beginner Level | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Development"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 978,
+    "priority": 26,
+    "featured": false,
+    "shortTitle": "Opening principles: development"
+  },
+  {
+    "id": "video-0781",
+    "youtubeId": "npN_KIBwWmg",
+    "url": "https://www.youtube.com/watch?v=npN_KIBwWmg",
+    "title": "The 5 Main Defending Principles how to defend the Pieces I Chess Fundamentals | FM Elliott Liu",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "defense"
+    ],
+    "subtopics": [
+      "Defending pieces"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1409,
+    "priority": 27,
+    "featured": false,
+    "shortTitle": "Five ways to defend your pieces"
+  },
+  {
+    "id": "video-0782",
+    "youtubeId": "mbiR0tcdqBY",
+    "url": "https://www.youtube.com/watch?v=mbiR0tcdqBY",
+    "title": "Incredible Fork Tactics for Beginners in Chess | Chess Tactics | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Forks"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 383,
+    "priority": 100,
+    "featured": true,
+    "shortTitle": "Find forks"
+  },
+  {
+    "id": "video-0783",
+    "youtubeId": "VjwSudAqLn8",
+    "url": "https://www.youtube.com/watch?v=VjwSudAqLn8",
+    "title": "The 4 most important Pins in Chess | Chess Tactics | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Pins"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1429,
+    "priority": 101,
+    "featured": false,
+    "shortTitle": "Four types of pins"
+  },
+  {
+    "id": "video-0784",
+    "youtubeId": "ZexQ1kow1MM",
+    "url": "https://www.youtube.com/watch?v=ZexQ1kow1MM",
+    "title": "The absolute and relative Skewer | Chess Tactics | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Skewers"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1109,
+    "priority": 102,
+    "featured": false,
+    "shortTitle": "Absolute and relative skewers"
+  },
+  {
+    "id": "video-0785",
+    "youtubeId": "4Wlx1_i1W-c",
+    "url": "https://www.youtube.com/watch?v=4Wlx1_i1W-c",
+    "title": "Removing the Defender | Chess Beginner Tactics",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Removing the defender"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 822,
+    "priority": 103,
+    "featured": false,
+    "shortTitle": "Remove the defender"
+  },
+  {
+    "id": "video-0786",
+    "youtubeId": "J7er5uKBvF8",
+    "url": "https://www.youtube.com/watch?v=J7er5uKBvF8",
+    "title": "Spotting tactical Patterns and tactical Opportunities | Chess Tactics | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [
+      "Pattern recognition"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1467,
+    "priority": 104,
+    "featured": false,
+    "shortTitle": "Spot tactical opportunities"
+  },
+  {
+    "id": "video-0787",
+    "youtubeId": "K_-Yt2NxTU4",
+    "url": "https://www.youtube.com/watch?v=K_-Yt2NxTU4",
+    "title": "Calculate the best Moves in Chess | Checks, Captures & Threats Method | IM Alex Astaneh",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [
+      "Forcing moves"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1265,
+    "priority": 105,
+    "featured": false,
+    "shortTitle": "Checks, captures, and threats"
+  },
+  {
+    "id": "video-0788",
+    "youtubeId": "C5WDfEcKaMw",
+    "url": "https://www.youtube.com/watch?v=C5WDfEcKaMw",
+    "title": "Chess Strategy for Beginners - Piece Activity & Coordination | Beginner Level | IM Andrey Ostrovskiy",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Piece activity",
+      "Coordination"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1078,
+    "priority": 106,
+    "featured": false,
+    "shortTitle": "Improve piece activity and coordination"
+  },
+  {
+    "id": "video-0789",
+    "youtubeId": "FXxgPK5AceU",
+    "url": "https://www.youtube.com/watch?v=FXxgPK5AceU",
+    "title": "Learn the Philidor Position | Fundamental Rook Endgames | Beginner Level | GM Alex Ipatov",
+    "channelId": "chessfactor",
+    "channelName": "Chessfactor",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [
+      "Philidor position"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 508,
+    "priority": 107,
+    "featured": false,
+    "shortTitle": "Hold a rook ending: Philidor"
+  },
+  {
+    "id": "video-0790",
+    "youtubeId": "YdnvlntAQH8",
+    "url": "https://www.youtube.com/watch?v=YdnvlntAQH8",
+    "title": "How to Play Chess: Chess Rules for Beginners | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Chess rules"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1159,
+    "priority": 2,
+    "featured": true,
+    "shortTitle": "How to play chess"
+  },
+  {
+    "id": "video-0791",
+    "youtubeId": "TIqJKO71400",
+    "url": "https://www.youtube.com/watch?v=TIqJKO71400",
+    "title": "How to Defend Against Quick Mates & Traps | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "defense",
+      "openings",
+      "king-safety"
+    ],
+    "subtopics": [
+      "Opening traps"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 534,
+    "priority": 110,
+    "featured": false,
+    "shortTitle": "Defend against quick mates and traps"
+  },
+  {
+    "id": "video-0792",
+    "youtubeId": "mgAbXPBeVEI",
+    "url": "https://www.youtube.com/watch?v=mgAbXPBeVEI",
+    "title": "The Fork | Chess Tactics | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Forks"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 426,
+    "priority": 111,
+    "featured": false,
+    "shortTitle": "Tactics: the fork"
+  },
+  {
+    "id": "video-0793",
+    "youtubeId": "sjpKC9SMvKs",
+    "url": "https://www.youtube.com/watch?v=sjpKC9SMvKs",
+    "title": "The Pin | Chess Tactics | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Pins"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 414,
+    "priority": 112,
+    "featured": false,
+    "shortTitle": "Tactics: the pin"
+  },
+  {
+    "id": "video-0794",
+    "youtubeId": "2KlDixnZMhM",
+    "url": "https://www.youtube.com/watch?v=2KlDixnZMhM",
+    "title": "The Skewer | Chess Tactics | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Skewers"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 318,
+    "priority": 113,
+    "featured": false,
+    "shortTitle": "Tactics: the skewer"
+  },
+  {
+    "id": "video-0795",
+    "youtubeId": "dpuK-ft7yPI",
+    "url": "https://www.youtube.com/watch?v=dpuK-ft7yPI",
+    "title": "Discovered Attacks! | Chess Tactics | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Discovered attacks"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 419,
+    "priority": 114,
+    "featured": false,
+    "shortTitle": "Tactics: discovered attacks"
+  },
+  {
+    "id": "video-0796",
+    "youtubeId": "WUEgprkpj10",
+    "url": "https://www.youtube.com/watch?v=WUEgprkpj10",
+    "title": "King & Queen Checkmate | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "checkmating-patterns"
+    ],
+    "subtopics": [
+      "Queen checkmate"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 493,
+    "priority": 115,
+    "featured": false,
+    "shortTitle": "Checkmate with king and queen"
+  },
+  {
+    "id": "video-0797",
+    "youtubeId": "8xbQUY-7vkA",
+    "url": "https://www.youtube.com/watch?v=8xbQUY-7vkA",
+    "title": "Ways To Draw In Chess | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "endgames"
+    ],
+    "subtopics": [
+      "Draws"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 489,
+    "priority": 116,
+    "featured": false,
+    "shortTitle": "Ways to draw"
+  },
+  {
+    "id": "video-0798",
+    "youtubeId": "ZGaNMDNk-Gg",
+    "url": "https://www.youtube.com/watch?v=ZGaNMDNk-Gg",
+    "title": "When To Trade In Chess | ChessKid",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Exchanges"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 620,
+    "priority": 117,
+    "featured": false,
+    "shortTitle": "When should you trade?"
+  },
+  {
+    "id": "video-0799",
+    "youtubeId": "ig9PGkAtyug",
+    "url": "https://www.youtube.com/watch?v=ig9PGkAtyug",
+    "title": "How To Win By Attacking Weak Pawns!",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "pawn-structures",
+      "strategy"
+    ],
+    "subtopics": [
+      "Pawn weaknesses"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 853,
+    "priority": 118,
+    "featured": false,
+    "shortTitle": "Attack weak pawns"
+  },
+  {
+    "id": "video-0800",
+    "youtubeId": "sVQEbu5X4bQ",
+    "url": "https://www.youtube.com/watch?v=sVQEbu5X4bQ",
+    "title": "Deflection And Decoy Challenge!",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "calculation"
+    ],
+    "subtopics": [
+      "Deflection",
+      "Decoy"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 792,
+    "priority": 119,
+    "featured": false,
+    "shortTitle": "Deflection and decoy challenge"
+  },
+  {
+    "id": "video-0801",
+    "youtubeId": "ZA5vKfSu6tQ",
+    "url": "https://www.youtube.com/watch?v=ZA5vKfSu6tQ",
+    "title": "Tricky Endgames: Queen vs. Pawn (Not What You'd Expect)!",
+    "channelId": "chesskid",
+    "channelName": "ChessKid",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "queen-endgames"
+    ],
+    "subtopics": [
+      "Queen versus pawn"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 619,
+    "priority": 120,
+    "featured": false,
+    "shortTitle": "Queen vs pawn: tricky endings"
+  },
+  {
+    "id": "video-0802",
+    "youtubeId": "3-n1TNsXi4Q",
+    "url": "https://www.youtube.com/watch?v=3-n1TNsXi4Q",
+    "title": "Chess Lesson #1: The Chessboard & Chess Pieces | How to Play Chess",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Chess rules"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 365,
+    "priority": 28,
+    "featured": false,
+    "shortTitle": "Lesson 1: board and pieces"
+  },
+  {
+    "id": "video-0803",
+    "youtubeId": "cqa8Z2GSR80",
+    "url": "https://www.youtube.com/watch?v=cqa8Z2GSR80",
+    "title": "Chess Lesson # 5: Practice | Your 1st Chess Game | How to play Chess the right way",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "First game"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 505,
+    "priority": 29,
+    "featured": false,
+    "shortTitle": "Play your first game"
+  },
+  {
+    "id": "video-0804",
+    "youtubeId": "IP9xeJ6dLyY",
+    "url": "https://www.youtube.com/watch?v=IP9xeJ6dLyY",
+    "title": "How to Think in Chess: The Three Rooms Method Explained",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "improvement"
+    ],
+    "subtopics": [
+      "Three Rooms Method"
+    ],
+    "difficulty": "all",
+    "durationSeconds": 1791,
+    "priority": 125,
+    "featured": true,
+    "shortTitle": "Think through all three game phases"
+  },
+  {
+    "id": "video-0805",
+    "youtubeId": "zzp12mZR5G4",
+    "url": "https://www.youtube.com/watch?v=zzp12mZR5G4",
+    "title": "Chess: What to Do When You Don’t Know What to Do",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Planning"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 640,
+    "priority": 126,
+    "featured": false,
+    "shortTitle": "What to do when you have no plan"
+  },
+  {
+    "id": "video-0806",
+    "youtubeId": "BL22TDi13zM",
+    "url": "https://www.youtube.com/watch?v=BL22TDi13zM",
+    "title": "Chess lesson # 91: Middlegame Strategy",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Planning"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2159,
+    "priority": 127,
+    "featured": false,
+    "shortTitle": "Middlegame strategy"
+  },
+  {
+    "id": "video-0807",
+    "youtubeId": "M14baR5KQf4",
+    "url": "https://www.youtube.com/watch?v=M14baR5KQf4",
+    "title": "Outposts in Chess: the one strategy masters live by | Lesson # 52",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "positional-chess",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Outposts"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2370,
+    "priority": 128,
+    "featured": false,
+    "shortTitle": "Create and use outposts"
+  },
+  {
+    "id": "video-0808",
+    "youtubeId": "RL5lvJ50SZ8",
+    "url": "https://www.youtube.com/watch?v=RL5lvJ50SZ8",
+    "title": "Become A Strong Positional Chess Player | Lesson # 132",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "positional-chess",
+      "strategy"
+    ],
+    "subtopics": [
+      "Positional play"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 754,
+    "priority": 129,
+    "featured": false,
+    "shortTitle": "Build stronger positional play"
+  },
+  {
+    "id": "video-0809",
+    "youtubeId": "tyDBTWlhkvU",
+    "url": "https://www.youtube.com/watch?v=tyDBTWlhkvU",
+    "title": "Chess Strategy: Karpovian Style | Chess Lesson # 107",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Karpov",
+      "Planning"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2218,
+    "priority": 130,
+    "featured": false,
+    "shortTitle": "Karpov's strategic style"
+  },
+  {
+    "id": "video-0810",
+    "youtubeId": "soHgoqfsh8Q",
+    "url": "https://www.youtube.com/watch?v=soHgoqfsh8Q",
+    "title": "Chess lesson # 51: Best Opening for Black | Chess openings the right way | The Czech Pirc Defense",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Czech Pirc",
+      "Black repertoire"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1607,
+    "priority": 131,
+    "featured": false,
+    "shortTitle": "Czech Pirc: plans for Black"
+  },
+  {
+    "id": "video-0811",
+    "youtubeId": "iaXd4jntUF0",
+    "url": "https://www.youtube.com/watch?v=iaXd4jntUF0",
+    "title": "Chess Lesson # 79: King’s Indian Attack | Chess Openings The Right Way",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "King's Indian Attack",
+      "White repertoire"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1897,
+    "priority": 132,
+    "featured": false,
+    "shortTitle": "King's Indian Attack: plans for White"
+  },
+  {
+    "id": "video-0812",
+    "youtubeId": "HhjW_c7tgo8",
+    "url": "https://www.youtube.com/watch?v=HhjW_c7tgo8",
+    "title": "Colle Zukertort System | Great Opening to improve as a Chess player | Chess Lesson # 104",
+    "channelId": "robert-ramirez",
+    "channelName": "NM Robert Ramirez",
+    "language": "en",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Colle-Zukertort",
+      "White repertoire"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2023,
+    "priority": 133,
+    "featured": false,
+    "shortTitle": "Colle-Zukertort: plans for White"
+  },
+  {
+    "id": "video-0813",
+    "youtubeId": "H764YiYKV_g",
+    "url": "https://www.youtube.com/watch?v=H764YiYKV_g",
+    "title": "Beginning Chess Concepts by Professor Hikaru",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Basic concepts"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 3478,
+    "priority": 140,
+    "featured": true,
+    "shortTitle": "Hikaru teaches chess basics"
+  },
+  {
+    "id": "video-0814",
+    "youtubeId": "VkvFq2E8IE8",
+    "url": "https://www.youtube.com/watch?v=VkvFq2E8IE8",
+    "title": "Basic Tactics Class with GM Hikaru",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [
+      "Tactical patterns"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 5486,
+    "priority": 141,
+    "featured": false,
+    "shortTitle": "Hikaru teaches basic tactics"
+  },
+  {
+    "id": "video-0815",
+    "youtubeId": "dAyLEYWkLkc",
+    "url": "https://www.youtube.com/watch?v=dAyLEYWkLkc",
+    "title": "How to Choose an Opening with Professor Hikaru",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "openings",
+      "improvement"
+    ],
+    "subtopics": [
+      "Opening repertoire"
+    ],
+    "difficulty": "all",
+    "durationSeconds": 5201,
+    "priority": 142,
+    "featured": false,
+    "shortTitle": "How to choose an opening"
+  },
+  {
+    "id": "video-0816",
+    "youtubeId": "emZGqqemsq8",
+    "url": "https://www.youtube.com/watch?v=emZGqqemsq8",
+    "title": "LEARN TO ATTACK WITH HIKARU NAKAMURA!!",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "attacking",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Attacking play"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3542,
+    "priority": 143,
+    "featured": false,
+    "shortTitle": "Learn to attack with Hikaru"
+  },
+  {
+    "id": "video-0817",
+    "youtubeId": "ddSQpNpMGVU",
+    "url": "https://www.youtube.com/watch?v=ddSQpNpMGVU",
+    "title": "Pretty Easy Endgames 101 with GM Hikaru",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [
+      "Endgame fundamentals"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 556,
+    "priority": 144,
+    "featured": false,
+    "shortTitle": "Endgames with Hikaru: first steps"
+  },
+  {
+    "id": "video-0818",
+    "youtubeId": "2moItZHi3VA",
+    "url": "https://www.youtube.com/watch?v=2moItZHi3VA",
+    "title": "So You Wanna Get Good At Endgames",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [
+      "Endgame technique"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3310,
+    "priority": 145,
+    "featured": false,
+    "shortTitle": "Build your endgame technique"
+  },
+  {
+    "id": "video-0819",
+    "youtubeId": "R38RWogn16A",
+    "url": "https://www.youtube.com/watch?v=R38RWogn16A",
+    "title": "Hikaru Nakamura Teaches Endgame Visualization | Master Chess",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Visualization"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2509,
+    "priority": 146,
+    "featured": false,
+    "shortTitle": "Visualize endgame positions"
+  },
+  {
+    "id": "video-0820",
+    "youtubeId": "B61FrXEIpI0",
+    "url": "https://www.youtube.com/watch?v=B61FrXEIpI0",
+    "title": "LEARN THE LONDON WITH SLOWKARU!!",
+    "channelId": "gm-hikaru",
+    "channelName": "GMHikaru",
+    "language": "en",
+    "topics": [
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [
+      "London System"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 2202,
+    "priority": 147,
+    "featured": false,
+    "shortTitle": "Learn the London with Hikaru"
+  },
+  {
+    "id": "video-0821",
+    "youtubeId": "nG-n3rNA2VM",
+    "url": "https://www.youtube.com/watch?v=nG-n3rNA2VM",
+    "title": "The Speedrun Begins!",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "fundamentals",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 1"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1208,
+    "priority": 180,
+    "featured": true,
+    "shortTitle": "First steps: beginner speedrun"
+  },
+  {
+    "id": "video-0822",
+    "youtubeId": "XJ2T-Ksi59c",
+    "url": "https://www.youtube.com/watch?v=XJ2T-Ksi59c",
+    "title": "Beginner Opening Lessons & Tactics | Speedrun Episode 2",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "openings",
+      "tactics",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 2"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1755,
+    "priority": 181,
+    "featured": false,
+    "shortTitle": "Beginner openings and tactics"
+  },
+  {
+    "id": "video-0823",
+    "youtubeId": "WOp-An1ubJk",
+    "url": "https://www.youtube.com/watch?v=WOp-An1ubJk",
+    "title": "How to Punish Beginner Opening Mistakes | Speedrun Episode 3",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "openings",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 3"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1737,
+    "priority": 182,
+    "featured": false,
+    "shortTitle": "Punish opening mistakes"
+  },
+  {
+    "id": "video-0824",
+    "youtubeId": "iHAcG_efA2A",
+    "url": "https://www.youtube.com/watch?v=iHAcG_efA2A",
+    "title": "How to PUNISH These Beginner Chess Openings | Speedrun Episode 6",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "openings",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 6"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1930,
+    "priority": 183,
+    "featured": false,
+    "shortTitle": "Respond to beginner openings"
+  },
+  {
+    "id": "video-0825",
+    "youtubeId": "HZyphDdBeeo",
+    "url": "https://www.youtube.com/watch?v=HZyphDdBeeo",
+    "title": "Crushing Beginner Blunders | Speedrun Episode 8",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "tactics",
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 8"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1750,
+    "priority": 184,
+    "featured": false,
+    "shortTitle": "Punish beginner blunders"
+  },
+  {
+    "id": "video-0826",
+    "youtubeId": "eAq9LsCK-xg",
+    "url": "https://www.youtube.com/watch?v=eAq9LsCK-xg",
+    "title": "POWERFUL Chess Strategies | Speedrun Episode 9",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 9"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1987,
+    "priority": 185,
+    "featured": false,
+    "shortTitle": "Practical chess strategy"
+  },
+  {
+    "id": "video-0827",
+    "youtubeId": "1W7wbxInMWw",
+    "url": "https://www.youtube.com/watch?v=1W7wbxInMWw",
+    "title": "Opening Tactics! | Speedrun Episode 36",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "openings",
+      "tactics",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 36"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3187,
+    "priority": 187,
+    "featured": false,
+    "shortTitle": "Find tactics in the opening"
+  },
+  {
+    "id": "video-0828",
+    "youtubeId": "fLvIQW4eANg",
+    "url": "https://www.youtube.com/watch?v=fLvIQW4eANg",
+    "title": "The Simple Key to Win At Chess | Speedrun Episode 31",
+    "channelId": "eric-rosen",
+    "channelName": "Eric Rosen",
+    "language": "en",
+    "topics": [
+      "strategy",
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [
+      "Beginner to Master",
+      "Episode 31"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2354,
+    "priority": 186,
+    "featured": false,
+    "shortTitle": "A simple approach to winning"
+  }
+]

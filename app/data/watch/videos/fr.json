@@ -1,0 +1,2006 @@
+[
+  {
+    "id": "video-0501",
+    "youtubeId": "C4P6MdNiScQ",
+    "url": "https://www.youtube.com/watch?v=C4P6MdNiScQ",
+    "title": "Introduction au Répertoire \"Dragon Accéléré\" avec les noirs",
+    "shortTitle": "Dragon accéléré: introduction",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 768,
+    "priority": 514,
+    "featured": false
+  },
+  {
+    "id": "video-0502",
+    "youtubeId": "vzVM-FlAF_0",
+    "url": "https://www.youtube.com/watch?v=vzVM-FlAF_0",
+    "title": "Le dragon accéléré - des pièges et la variante 0-0 pour les blancs",
+    "shortTitle": "Dragon accéléré: pièges et 0-0",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1117,
+    "priority": 515,
+    "featured": false
+  },
+  {
+    "id": "video-0503",
+    "youtubeId": "-yKwPyTqIs8",
+    "url": "https://www.youtube.com/watch?v=-yKwPyTqIs8",
+    "title": "Le dragon accéléré - l'étau de Maroczy",
+    "shortTitle": "Dragon accéléré: l’étau de Maroczy",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 953,
+    "priority": 516,
+    "featured": false
+  },
+  {
+    "id": "video-0504",
+    "youtubeId": "uUB4528aC-o",
+    "url": "https://www.youtube.com/watch?v=uUB4528aC-o",
+    "title": "Dragon accéléré variantes annexes",
+    "shortTitle": "Dragon accéléré: lignes secondaires",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 820,
+    "priority": 517,
+    "featured": false
+  },
+  {
+    "id": "video-0505",
+    "youtubeId": "NOp-Xkfxkxc",
+    "url": "https://www.youtube.com/watch?v=NOp-Xkfxkxc",
+    "title": "Jouer contre l'attaque Bowdler",
+    "shortTitle": "Sicilienne: contrer l’attaque Bowdler",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 697,
+    "priority": 518,
+    "featured": false
+  },
+  {
+    "id": "video-0506",
+    "youtubeId": "J9igVykIqHE",
+    "url": "https://www.youtube.com/watch?v=J9igVykIqHE",
+    "title": "Répertoire d'ouverture facile pour les blancs #1 présentation",
+    "shortTitle": "Répertoire blanc: présentation",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 375,
+    "priority": 504,
+    "featured": false
+  },
+  {
+    "id": "video-0507",
+    "youtubeId": "QRSg2GNkcRA",
+    "url": "https://www.youtube.com/watch?v=QRSg2GNkcRA",
+    "title": "Répertoire blanc: introduction à l'ouverture Écossaise",
+    "shortTitle": "Écossaise: introduction",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Écossaise"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1434,
+    "priority": 519,
+    "featured": false
+  },
+  {
+    "id": "video-0508",
+    "youtubeId": "cvXAEdR41XU",
+    "url": "https://www.youtube.com/watch?v=cvXAEdR41XU",
+    "title": "Répertoire blanc: l'Écossaise après 4... Fc5",
+    "shortTitle": "Écossaise: 4...Fc5",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Écossaise"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1854,
+    "priority": 520,
+    "featured": false
+  },
+  {
+    "id": "video-0509",
+    "youtubeId": "yYHPT29F6zc",
+    "url": "https://www.youtube.com/watch?v=yYHPT29F6zc",
+    "title": "Répertoire blanc:  écossaise variante 4...Cf6 les quatre cavaliers",
+    "shortTitle": "Écossaise: 4...Cf6",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Écossaise"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1246,
+    "priority": 521,
+    "featured": false
+  },
+  {
+    "id": "video-0510",
+    "youtubeId": "TDP2whVWgZs",
+    "url": "https://www.youtube.com/watch?v=TDP2whVWgZs",
+    "title": "Répertoire Blanc:  écossaise variantes annexes",
+    "shortTitle": "Écossaise: lignes secondaires",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Écossaise"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 698,
+    "priority": 522,
+    "featured": false
+  },
+  {
+    "id": "video-0511",
+    "youtubeId": "v--PnkVe_ZY",
+    "url": "https://www.youtube.com/watch?v=v--PnkVe_ZY",
+    "title": "Répertoire facile blancs - Introduction à la Petrov",
+    "shortTitle": "Petrov: introduction",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Petrov"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1214,
+    "priority": 523,
+    "featured": false
+  },
+  {
+    "id": "video-0512",
+    "youtubeId": "iwoS3dyeeSs",
+    "url": "https://www.youtube.com/watch?v=iwoS3dyeeSs",
+    "title": "Répertoire blanc - variante principale  de la Petrov",
+    "shortTitle": "Petrov: ligne principale",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Petrov"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1027,
+    "priority": 524,
+    "featured": false
+  },
+  {
+    "id": "video-0513",
+    "youtubeId": "3wnX1K62FJU",
+    "url": "https://www.youtube.com/watch?v=3wnX1K62FJU",
+    "title": "Transposition de la Petrov dans l'écossaise",
+    "shortTitle": "Petrov: transposer dans l’Écossaise",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Écossaise",
+      "Petrov"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1287,
+    "priority": 525,
+    "featured": false
+  },
+  {
+    "id": "video-0514",
+    "youtubeId": "vXbi9urYjWA",
+    "url": "https://www.youtube.com/watch?v=vXbi9urYjWA",
+    "title": "APPRENDS à GAGNER contre la Caro-Kann (théorie)",
+    "shortTitle": "Jouer contre la Caro-Kann",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "caro-kann",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1513,
+    "priority": 526,
+    "featured": false
+  },
+  {
+    "id": "video-0515",
+    "youtubeId": "mEbo4CeJtbE",
+    "url": "https://www.youtube.com/watch?v=mEbo4CeJtbE",
+    "title": "Apprendre à jouer contre la Française en 20 minutes",
+    "shortTitle": "Jouer contre la Française",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1316,
+    "priority": 527,
+    "featured": false
+  },
+  {
+    "id": "video-0516",
+    "youtubeId": "zWYxkkOtLno",
+    "url": "https://www.youtube.com/watch?v=zWYxkkOtLno",
+    "title": "Apprendre à jouer contre la Pirc en 15 minutes",
+    "shortTitle": "Jouer contre la Pirc",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Pirc"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 864,
+    "priority": 528,
+    "featured": false
+  },
+  {
+    "id": "video-0517",
+    "youtubeId": "oWK5jiaHHWc",
+    "url": "https://www.youtube.com/watch?v=oWK5jiaHHWc",
+    "title": "Apprendre à jouer contre la Sicilienne - Alapine Part 1",
+    "shortTitle": "Sicilienne Alapine 1: introduction",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1071,
+    "priority": 529,
+    "featured": false
+  },
+  {
+    "id": "video-0518",
+    "youtubeId": "8oFRBCBBV74",
+    "url": "https://www.youtube.com/watch?v=8oFRBCBBV74",
+    "title": "Sicilienne Facile - La grande variante de l'Alapine",
+    "shortTitle": "Sicilienne Alapine: grande variante",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1199,
+    "priority": 530,
+    "featured": false
+  },
+  {
+    "id": "video-0519",
+    "youtubeId": "lyUK01HUWHc",
+    "url": "https://www.youtube.com/watch?v=lyUK01HUWHc",
+    "title": "Sicilienne Facile   La variante 2... Cf6 de l'Alapine",
+    "shortTitle": "Sicilienne Alapine: 2...Cf6",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 941,
+    "priority": 531,
+    "featured": false
+  },
+  {
+    "id": "video-0520",
+    "youtubeId": "tSPF5klmL8g",
+    "url": "https://www.youtube.com/watch?v=tSPF5klmL8g",
+    "title": "Jouer contre l'ouverture Alekhine facilement",
+    "shortTitle": "Alekhine: un répertoire simple",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Alekhine"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 752,
+    "priority": 532,
+    "featured": false
+  },
+  {
+    "id": "video-0521",
+    "youtubeId": "U43qc4v9wC4",
+    "url": "https://www.youtube.com/watch?v=U43qc4v9wC4",
+    "title": "Un répertoire agressif contre la Caro-Kann",
+    "shortTitle": "Agressif contre la Caro-Kann",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "caro-kann",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1876,
+    "priority": 533,
+    "featured": false
+  },
+  {
+    "id": "video-0522",
+    "youtubeId": "BUUAQAWRbaE",
+    "url": "https://www.youtube.com/watch?v=BUUAQAWRbaE",
+    "title": "Bien débuter aux échecs. 1- Le mat de l'escalier",
+    "shortTitle": "Mat de l’escalier",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "checkmating-patterns",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 842,
+    "priority": 506,
+    "featured": false
+  },
+  {
+    "id": "video-0523",
+    "youtubeId": "krHMlZJJL1k",
+    "url": "https://www.youtube.com/watch?v=krHMlZJJL1k",
+    "title": "Bien débuter aux échecs. 2-le mat avec une Dame seule contre un Roi",
+    "shortTitle": "Mat avec roi et dame",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "checkmating-patterns",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 417,
+    "priority": 507,
+    "featured": false
+  },
+  {
+    "id": "video-0524",
+    "youtubeId": "EfzL1gnCHIc",
+    "url": "https://www.youtube.com/watch?v=EfzL1gnCHIc",
+    "title": "Comment mener un pion à Dame avec Roi contre Roi",
+    "shortTitle": "Roi et pion contre roi",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "pawn-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2626,
+    "priority": 508,
+    "featured": false
+  },
+  {
+    "id": "video-0525",
+    "youtubeId": "Au_HWqJy9_I",
+    "url": "https://www.youtube.com/watch?v=Au_HWqJy9_I",
+    "title": "Comment gagner une finale de roi avec un pion de plus",
+    "shortTitle": "Roi et pions: un pion de plus",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "pawn-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 4210,
+    "priority": 509,
+    "featured": false
+  },
+  {
+    "id": "video-0526",
+    "youtubeId": "kYon5C7g91I",
+    "url": "https://www.youtube.com/watch?v=kYon5C7g91I",
+    "title": "Apprendre et comprendre le Zugzwang",
+    "shortTitle": "Comprendre le zugzwang",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Zugzwang"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 3697,
+    "priority": 534,
+    "featured": false
+  },
+  {
+    "id": "video-0527",
+    "youtubeId": "j6OuaeQ-bOc",
+    "url": "https://www.youtube.com/watch?v=j6OuaeQ-bOc",
+    "title": "Le mat Fou + Cavalier contre Roi",
+    "shortTitle": "Mat avec fou et cavalier",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "checkmating-patterns",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 892,
+    "priority": 535,
+    "featured": false
+  },
+  {
+    "id": "video-0528",
+    "youtubeId": "-ZXGIlFdrVk",
+    "url": "https://www.youtube.com/watch?v=-ZXGIlFdrVk",
+    "title": "Les enjeux de la Française",
+    "shortTitle": "Française: les idées essentielles",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1042,
+    "priority": 536,
+    "featured": false
+  },
+  {
+    "id": "video-0529",
+    "youtubeId": "W21cTjZF8rs",
+    "url": "https://www.youtube.com/watch?v=W21cTjZF8rs",
+    "title": "La Française avec les noirs - Un répertoire facile et solide",
+    "shortTitle": "Française: répertoire pour les noirs",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 565,
+    "priority": 537,
+    "featured": false
+  },
+  {
+    "id": "video-0530",
+    "youtubeId": "v_EFNZAE6lA",
+    "url": "https://www.youtube.com/watch?v=v_EFNZAE6lA",
+    "title": "Jouer contre la variante d'avance de la Française",
+    "shortTitle": "Française: variante d’avance",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 971,
+    "priority": 538,
+    "featured": false
+  },
+  {
+    "id": "video-0531",
+    "youtubeId": "01rZkIPVLmM",
+    "url": "https://www.youtube.com/watch?v=01rZkIPVLmM",
+    "title": "Jouer contre la variante d'échange de la Française",
+    "shortTitle": "Française: variante d’échange",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1023,
+    "priority": 539,
+    "featured": false
+  },
+  {
+    "id": "video-0532",
+    "youtubeId": "8wU6kvxD_XY",
+    "url": "https://www.youtube.com/watch?v=8wU6kvxD_XY",
+    "title": "Jouer la Française variante Rubinstein",
+    "shortTitle": "Française: variante Rubinstein",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1101,
+    "priority": 540,
+    "featured": false
+  },
+  {
+    "id": "video-0533",
+    "youtubeId": "9mOFCBpq6ns",
+    "url": "https://www.youtube.com/watch?v=9mOFCBpq6ns",
+    "title": "Les variantes annexes gênantes de la Française",
+    "shortTitle": "Française: variantes secondaires",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1449,
+    "priority": 541,
+    "featured": false
+  },
+  {
+    "id": "video-0534",
+    "youtubeId": "C3VVrXj14mQ",
+    "url": "https://www.youtube.com/watch?v=C3VVrXj14mQ",
+    "title": "Masterclass de Faaaaab sur les attaques en f7 et e6",
+    "shortTitle": "Attaquer les cases f7 et e6",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "tactics",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4609,
+    "priority": 542,
+    "featured": false
+  },
+  {
+    "id": "video-0535",
+    "youtubeId": "XSfgK94cq8A",
+    "url": "https://www.youtube.com/watch?v=XSfgK94cq8A",
+    "title": "Masterclass de Vlad Tkachiev - Mes parties mémorables avec le fianchetto",
+    "shortTitle": "Fianchetto: les parties de Tkachiev",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Fianchetto"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 9833,
+    "priority": 543,
+    "featured": false
+  },
+  {
+    "id": "video-0536",
+    "youtubeId": "6YFOifcqHOI",
+    "url": "https://www.youtube.com/watch?v=6YFOifcqHOI",
+    "title": "Fab explique comment attaquer le Roi avec le duo Tour+Fou sur g7",
+    "shortTitle": "Attaque en g7: tour et fou",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "tactics",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 5067,
+    "priority": 544,
+    "featured": false
+  },
+  {
+    "id": "video-0537",
+    "youtubeId": "jXdcsBaXMg8",
+    "url": "https://www.youtube.com/watch?v=jXdcsBaXMg8",
+    "title": "Fab vous explique comment profiter de la paire de fous",
+    "shortTitle": "Exploiter la paire de fous",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 5842,
+    "priority": 545,
+    "featured": false
+  },
+  {
+    "id": "video-0538",
+    "youtubeId": "a-ut7v9GYlo",
+    "url": "https://www.youtube.com/watch?v=a-ut7v9GYlo",
+    "title": "Le cours de Fab - Les poussées c4 dans la Française",
+    "shortTitle": "Française: les poussées c4",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "pawn-structures",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 6261,
+    "priority": 546,
+    "featured": false
+  },
+  {
+    "id": "video-0539",
+    "youtubeId": "ySOKRcOTI1g",
+    "url": "https://www.youtube.com/watch?v=ySOKRcOTI1g",
+    "title": "Cours d'échecs de Kev feat. Fab - Le contrôle du centre après 1.d4",
+    "shortTitle": "Contrôler le centre après 1.d4",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings",
+      "positional-chess",
+      "strategy"
+    ],
+    "subtopics": [
+      "Centre après 1.d4"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 4365,
+    "priority": 547,
+    "featured": false
+  },
+  {
+    "id": "video-0540",
+    "youtubeId": "H9i-T_wip9M",
+    "url": "https://www.youtube.com/watch?v=H9i-T_wip9M",
+    "title": "Le cours de Fab sur l'attaque avec les Cavaliers",
+    "shortTitle": "Attaquer avec les cavaliers",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4952,
+    "priority": 548,
+    "featured": false
+  },
+  {
+    "id": "video-0541",
+    "youtubeId": "xc73XYdBoQ4",
+    "url": "https://www.youtube.com/watch?v=xc73XYdBoQ4",
+    "title": "Pourquoi jouer la Benoni ? Le cours de  Matthieu Cornette",
+    "shortTitle": "Benoni: idées et plans",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Benoni"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 5625,
+    "priority": 549,
+    "featured": false
+  },
+  {
+    "id": "video-0542",
+    "youtubeId": "JlUHA0YaoYI",
+    "url": "https://www.youtube.com/watch?v=JlUHA0YaoYI",
+    "title": "Le cours de Fab sur les bons pions doublés",
+    "shortTitle": "Les bons pions doublés",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "pawn-structures",
+      "positional-chess",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 5159,
+    "priority": 550,
+    "featured": false
+  },
+  {
+    "id": "video-0543",
+    "youtubeId": "t-YIirwqkyY",
+    "url": "https://www.youtube.com/watch?v=t-YIirwqkyY",
+    "title": "Le cours d'échecs de Vlad sur les coups Mystérieux",
+    "shortTitle": "Les coups mystérieux de Tkachiev",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 7419,
+    "priority": 551,
+    "featured": false
+  },
+  {
+    "id": "video-0544",
+    "youtubeId": "knxek71vNsU",
+    "url": "https://www.youtube.com/watch?v=knxek71vNsU",
+    "title": "MasterClass - Matthieu Cornette montre ses plus belles parties d'échecs",
+    "shortTitle": "Cornette: ses meilleures parties",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 5879,
+    "priority": 552,
+    "featured": false
+  },
+  {
+    "id": "video-0545",
+    "youtubeId": "hBAa32hh1Xk",
+    "url": "https://www.youtube.com/watch?v=hBAa32hh1Xk",
+    "title": "Le cours de Fab sur les attaques contre la Sicilienne",
+    "shortTitle": "Attaquer la Sicilienne",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4147,
+    "priority": 553,
+    "featured": false
+  },
+  {
+    "id": "video-0546",
+    "youtubeId": "XaV3ywx_qXU",
+    "url": "https://www.youtube.com/watch?v=XaV3ywx_qXU",
+    "title": "Murtas montre ses meilleures parties d'attaque",
+    "shortTitle": "Murtas: ses parties d’attaque",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4947,
+    "priority": 554,
+    "featured": false
+  },
+  {
+    "id": "video-0547",
+    "youtubeId": "8ET6PFhSHFo",
+    "url": "https://www.youtube.com/watch?v=8ET6PFhSHFo",
+    "title": "Le cours d'échecs de Fab - comment attaquer un Fianchetto",
+    "shortTitle": "Attaquer un fianchetto",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Fianchetto"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 5329,
+    "priority": 555,
+    "featured": false
+  },
+  {
+    "id": "video-0548",
+    "youtubeId": "WLuYpOouLnE",
+    "url": "https://www.youtube.com/watch?v=WLuYpOouLnE",
+    "title": "Le cours de Fab - Introduction à la structure de pions Carlsbad",
+    "shortTitle": "Structure Carlsbad: introduction",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "positional-chess"
+    ],
+    "subtopics": [
+      "Structure Carlsbad"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 4464,
+    "priority": 556,
+    "featured": false
+  },
+  {
+    "id": "video-0549",
+    "youtubeId": "HWJssUWFT7M",
+    "url": "https://www.youtube.com/watch?v=HWJssUWFT7M",
+    "title": "Le cours de Fab - Les attaques sur le Roi à base de Fxh7+",
+    "shortTitle": "Attaquer le roi avec Fxh7+",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "tactics",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4937,
+    "priority": 557,
+    "featured": false
+  },
+  {
+    "id": "video-0550",
+    "youtubeId": "Csw6V8Hi-7I",
+    "url": "https://www.youtube.com/watch?v=Csw6V8Hi-7I",
+    "title": "Sébastien Maze explique à Sardoche l'étau de Maroczy",
+    "shortTitle": "Comprendre l’étau de Maroczy",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "pawn-structures",
+      "positional-chess",
+      "openings"
+    ],
+    "subtopics": [
+      "Étau de Maroczy"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2480,
+    "priority": 558,
+    "featured": false
+  },
+  {
+    "id": "video-0551",
+    "youtubeId": "JDFoc8ADt3M",
+    "url": "https://www.youtube.com/watch?v=JDFoc8ADt3M",
+    "title": "Battre un GM pédagogiquement !",
+    "shortTitle": "Carlsbad: Carlsen contre un GM",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "strategy",
+      "pawn-structures"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1299,
+    "priority": 559,
+    "featured": false
+  },
+  {
+    "id": "video-0552",
+    "youtubeId": "qQY9ULsqJx4",
+    "url": "https://www.youtube.com/watch?v=qQY9ULsqJx4",
+    "title": "Sélection d'exercices pour progresser aux échecs (finale, tactique, stratégie) -  Février 2020",
+    "shortTitle": "Exercices: finales, tactique, stratégie",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "tactics",
+      "endgames",
+      "strategy",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1566,
+    "priority": 560,
+    "featured": false
+  },
+  {
+    "id": "video-0553",
+    "youtubeId": "YaJgW906h6A",
+    "url": "https://www.youtube.com/watch?v=YaJgW906h6A",
+    "title": "Comprendre les fous de couleurs opposées",
+    "shortTitle": "Fous de couleurs opposées",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "positional-chess"
+    ],
+    "subtopics": [
+      "Fous de couleurs opposées"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1697,
+    "priority": 561,
+    "featured": false
+  },
+  {
+    "id": "video-0554",
+    "youtubeId": "WHxFsm1BI_U",
+    "url": "https://www.youtube.com/watch?v=WHxFsm1BI_U",
+    "title": "Petit cours d'échecs sur le contrôle du centre après 1 d4",
+    "shortTitle": "Le centre après 1.d4: cours court",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "openings",
+      "positional-chess",
+      "strategy"
+    ],
+    "subtopics": [
+      "Centre après 1.d4"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1209,
+    "priority": 562,
+    "featured": false
+  },
+  {
+    "id": "video-0555",
+    "youtubeId": "oekOqHByf9Q",
+    "url": "https://www.youtube.com/watch?v=oekOqHByf9Q",
+    "title": "Le bijou stratégique de Caruana - il donne ses 2 fous dans une position ouverte !!",
+    "shortTitle": "Caruana: céder ses deux fous",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1005,
+    "priority": 563,
+    "featured": false
+  },
+  {
+    "id": "video-0556",
+    "youtubeId": "nrN34hQQeto",
+    "url": "https://www.youtube.com/watch?v=nrN34hQQeto",
+    "title": "Matthieu explique comment jouer contre un défenseur agressif",
+    "shortTitle": "Jouer contre un défenseur agressif",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "defense",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1457,
+    "priority": 564,
+    "featured": false
+  },
+  {
+    "id": "video-0557",
+    "youtubeId": "AYhNgRBoU8I",
+    "url": "https://www.youtube.com/watch?v=AYhNgRBoU8I",
+    "title": "Jouer avec une dame contre des pièces",
+    "shortTitle": "Dame contre plusieurs pièces",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Dame contre pièces"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1285,
+    "priority": 565,
+    "featured": false
+  },
+  {
+    "id": "video-0558",
+    "youtubeId": "cXKcjhBNGYQ",
+    "url": "https://www.youtube.com/watch?v=cXKcjhBNGYQ",
+    "title": "Cette MASTERCLASS stratégique va vous faire gagner 100 points Elo",
+    "shortTitle": "Une masterclass de stratégie",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1048,
+    "priority": 566,
+    "featured": false
+  },
+  {
+    "id": "video-0559",
+    "youtubeId": "A-TmQf0A384",
+    "url": "https://www.youtube.com/watch?v=A-TmQf0A384",
+    "title": "J'ai toutes les cases noires",
+    "shortTitle": "Dragon: dominer les cases noires",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "sicilian-defense",
+      "openings",
+      "positional-chess"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 917,
+    "priority": 567,
+    "featured": false
+  },
+  {
+    "id": "video-0560",
+    "youtubeId": "QNPBKK_6k9M",
+    "url": "https://www.youtube.com/watch?v=QNPBKK_6k9M",
+    "title": "La base des finales de Tours - Philidor et Lucena",
+    "shortTitle": "Finales de tours: Philidor et Lucena",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [
+      "Philidor",
+      "Lucena"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2367,
+    "priority": 510,
+    "featured": false
+  },
+  {
+    "id": "video-0561",
+    "youtubeId": "T9eBQD7WxXQ",
+    "url": "https://www.youtube.com/watch?v=T9eBQD7WxXQ",
+    "title": "10 Sous-promotions incroyables aux échecs",
+    "shortTitle": "Dix sous-promotions étonnantes",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "fundamentals",
+      "tactics",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Sous-promotion"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 961,
+    "priority": 568,
+    "featured": false
+  },
+  {
+    "id": "video-0562",
+    "youtubeId": "W_uXhBWwXEc",
+    "url": "https://www.youtube.com/watch?v=W_uXhBWwXEc",
+    "title": "Un plan indispensable à connaître dans les positions \"d4 d5\" L'attaque à la Pillsbury - Tous niveaux",
+    "shortTitle": "L’attaque à la Pillsbury",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "middlegames",
+      "openings"
+    ],
+    "subtopics": [
+      "Attaque à la Pillsbury"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 893,
+    "priority": 569,
+    "featured": false
+  },
+  {
+    "id": "video-0563",
+    "youtubeId": "wclsTEk4q_4",
+    "url": "https://www.youtube.com/watch?v=wclsTEk4q_4",
+    "title": "Je vous explique le concept du bon fou, du mauvais fou et du fou actif",
+    "shortTitle": "Bon fou, mauvais fou, fou actif",
+    "channelId": "blitzstream",
+    "channelName": "Echecs - Blitzstream",
+    "language": "fr",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1264,
+    "priority": 570,
+    "featured": false
+  },
+  {
+    "id": "video-0564",
+    "youtubeId": "4Ir5pMg3bRQ",
+    "url": "https://www.youtube.com/watch?v=4Ir5pMg3bRQ",
+    "title": "Astuces stratégiques - erreurs au niveau amateurs",
+    "shortTitle": "Erreurs stratégiques des amateurs",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 773,
+    "priority": 571,
+    "featured": false
+  },
+  {
+    "id": "video-0565",
+    "youtubeId": "k4FkCMg7HCY",
+    "url": "https://www.youtube.com/watch?v=k4FkCMg7HCY",
+    "title": "Le MEILLEUR PIÈGE contre l’ITALIENNE (et tout le monde tombe dedans)",
+    "shortTitle": "Italienne: piège et réfutation",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "italian-game",
+      "openings",
+      "tactics",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 813,
+    "priority": 572,
+    "featured": false
+  },
+  {
+    "id": "video-0566",
+    "youtubeId": "dVHZdRd0CH8",
+    "url": "https://www.youtube.com/watch?v=dVHZdRd0CH8",
+    "title": "Je coach Zaboutine 700 Elo",
+    "shortTitle": "Coaching: tactique pour 700 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "fundamentals",
+      "tactics",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 6111,
+    "priority": 513,
+    "featured": false
+  },
+  {
+    "id": "video-0567",
+    "youtubeId": "AIGmNJBZ-ck",
+    "url": "https://www.youtube.com/watch?v=AIGmNJBZ-ck",
+    "title": "Le mat de Lolli expliqué",
+    "shortTitle": "Le mat de Lolli",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 441,
+    "priority": 573,
+    "featured": false
+  },
+  {
+    "id": "video-0568",
+    "youtubeId": "ALorn5lTF-0",
+    "url": "https://www.youtube.com/watch?v=ALorn5lTF-0",
+    "title": "Le mat du couloir expliqué",
+    "shortTitle": "Le mat du couloir",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 731,
+    "priority": 574,
+    "featured": false
+  },
+  {
+    "id": "video-0569",
+    "youtubeId": "tUyAWkFQ4_k",
+    "url": "https://www.youtube.com/watch?v=tUyAWkFQ4_k",
+    "title": "Avantage d'espace en finale de pions",
+    "shortTitle": "Espace en finale de pions",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "pawn-endgames",
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 630,
+    "priority": 575,
+    "featured": false
+  },
+  {
+    "id": "video-0570",
+    "youtubeId": "Q5-StJOTfFE",
+    "url": "https://www.youtube.com/watch?v=Q5-StJOTfFE",
+    "title": "Astuces pratiques en finale de fous",
+    "shortTitle": "Astuces en finale de fous",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [
+      "Finales de fous"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 797,
+    "priority": 576,
+    "featured": false
+  },
+  {
+    "id": "video-0571",
+    "youtubeId": "wt5sHBws8s4",
+    "url": "https://www.youtube.com/watch?v=wt5sHBws8s4",
+    "title": "Le bloqueur de Paul Morphy",
+    "shortTitle": "Morphy: l’art du blocage",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Blocage"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1284,
+    "priority": 577,
+    "featured": false
+  },
+  {
+    "id": "video-0572",
+    "youtubeId": "cyjwskh3yAU",
+    "url": "https://www.youtube.com/watch?v=cyjwskh3yAU",
+    "title": "Jouer contre le mauvais fou dans la Française",
+    "shortTitle": "Française: jouer contre le mauvais fou",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "french-defense",
+      "positional-chess",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1654,
+    "priority": 578,
+    "featured": false
+  },
+  {
+    "id": "video-0573",
+    "youtubeId": "XKkmm0-fQO0",
+    "url": "https://www.youtube.com/watch?v=XKkmm0-fQO0",
+    "title": "Le nouveau guide du débutant au jeu d'échecs",
+    "shortTitle": "Le guide du débutant",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 4196,
+    "priority": 501,
+    "featured": false
+  },
+  {
+    "id": "video-0574",
+    "youtubeId": "auQ0bpBuRYI",
+    "url": "https://www.youtube.com/watch?v=auQ0bpBuRYI",
+    "title": "J'utilise les 5 tactiques essentielles pour gagner aux échecs jusqu'à 1000 Elo",
+    "shortTitle": "Cinq tactiques essentielles",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 3807,
+    "priority": 502,
+    "featured": false
+  },
+  {
+    "id": "video-0575",
+    "youtubeId": "loDmWbZj2xo",
+    "url": "https://www.youtube.com/watch?v=loDmWbZj2xo",
+    "title": "Moins de 1000 Elos - Quelques Grands Principes stratégique des échecs",
+    "shortTitle": "Principes de stratégie pour débuter",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 3582,
+    "priority": 503,
+    "featured": false
+  },
+  {
+    "id": "video-0576",
+    "youtubeId": "KkcxlqjLcO0",
+    "url": "https://www.youtube.com/watch?v=KkcxlqjLcO0",
+    "title": "STAGNER à 1000 Elo ? Cette vidéo change TOUT !!",
+    "shortTitle": "Progresser au-delà de 1000 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 4647,
+    "priority": 511,
+    "featured": false
+  },
+  {
+    "id": "video-0577",
+    "youtubeId": "TCvtV8tfLm0",
+    "url": "https://www.youtube.com/watch?v=TCvtV8tfLm0",
+    "title": "J'explique tous mes coups pour gagner facilement à 1000 Elo",
+    "shortTitle": "Parties expliquées: 1000 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2235,
+    "priority": 512,
+    "featured": false
+  },
+  {
+    "id": "video-0578",
+    "youtubeId": "-hbqhugLKDk",
+    "url": "https://www.youtube.com/watch?v=-hbqhugLKDk",
+    "title": "ATTEINDRE 1200 Elo avec cette STRATÉGIE, c'est TROP FACILE",
+    "shortTitle": "Roques opposés: attaquer à 1200 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "strategy"
+    ],
+    "subtopics": [
+      "Roques opposés"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 2378,
+    "priority": 579,
+    "featured": false
+  },
+  {
+    "id": "video-0579",
+    "youtubeId": "4EvKmCpam7I",
+    "url": "https://www.youtube.com/watch?v=4EvKmCpam7I",
+    "title": "DÉBUTANT : Ton PREMIER RÉPERTOIRE d’OUVERTURE avec les BLANCS 🎯",
+    "shortTitle": "Premier répertoire avec les blancs",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2941,
+    "priority": 505,
+    "featured": false
+  },
+  {
+    "id": "video-0580",
+    "youtubeId": "A4qygHyB3Fk",
+    "url": "https://www.youtube.com/watch?v=A4qygHyB3Fk",
+    "title": "Débuter les échecs en 2026: Parties expliquées en direct",
+    "shortTitle": "Débuter: parties expliquées en direct",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 3517,
+    "priority": 580,
+    "featured": false
+  },
+  {
+    "id": "video-0581",
+    "youtubeId": "maQ48QHRNqk",
+    "url": "https://www.youtube.com/watch?v=maQ48QHRNqk",
+    "title": "Comment GAGNER vos premières parties d'échecs !!",
+    "shortTitle": "Gagner ses premières parties",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2654,
+    "priority": 581,
+    "featured": false
+  },
+  {
+    "id": "video-0582",
+    "youtubeId": "O9sq-gZUqOc",
+    "url": "https://www.youtube.com/watch?v=O9sq-gZUqOc",
+    "title": "Ce réflexe ULTRA SIMPLE vous fera gagner 100 Elo",
+    "shortTitle": "Parties expliquées pour 600 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "fundamentals",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2916,
+    "priority": 582,
+    "featured": false
+  },
+  {
+    "id": "video-0583",
+    "youtubeId": "wsY6Qrmy6xE",
+    "url": "https://www.youtube.com/watch?v=wsY6Qrmy6xE",
+    "title": "TERRASSEZ les 800 ELO avec DEUX OUVERTURES FACILES",
+    "shortTitle": "Deux ouvertures faciles: 800 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "openings",
+      "fundamentals",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2369,
+    "priority": 583,
+    "featured": false
+  },
+  {
+    "id": "video-0584",
+    "youtubeId": "o36FsBQNp1s",
+    "url": "https://www.youtube.com/watch?v=o36FsBQNp1s",
+    "title": "DÉCHIREZ les 1000 Elo sans le moindre effort !",
+    "shortTitle": "Parties expliquées: autour de 1000 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "caro-kann",
+      "openings",
+      "london-system"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2709,
+    "priority": 584,
+    "featured": false
+  },
+  {
+    "id": "video-0585",
+    "youtubeId": "YrBHXRVSEGE",
+    "url": "https://www.youtube.com/watch?v=YrBHXRVSEGE",
+    "title": "Atteignez 1100 Elo en jouant FACILE",
+    "shortTitle": "Parties expliquées: 1100 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "caro-kann",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1704,
+    "priority": 585,
+    "featured": false
+  },
+  {
+    "id": "video-0586",
+    "youtubeId": "BUjX7OnoudI",
+    "url": "https://www.youtube.com/watch?v=BUjX7OnoudI",
+    "title": "J'explique comment EXPLOITER les faiblesses adverses à 1100 Elo",
+    "shortTitle": "Exploiter les faiblesses: 1100 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2280,
+    "priority": 586,
+    "featured": false
+  },
+  {
+    "id": "video-0587",
+    "youtubeId": "0kJzZxYeUj0",
+    "url": "https://www.youtube.com/watch?v=0kJzZxYeUj0",
+    "title": "Prenez l'AVANTAGE VITE et SIMPLEMENT pour GAGNER à 1200 Elo",
+    "shortTitle": "Prendre l’avantage: 1200 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "caro-kann",
+      "openings",
+      "london-system",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2761,
+    "priority": 587,
+    "featured": false
+  },
+  {
+    "id": "video-0588",
+    "youtubeId": "-WmspHEhS7w",
+    "url": "https://www.youtube.com/watch?v=-WmspHEhS7w",
+    "title": "CONTREZ LES COUPS BIZARRES À 1300 ELO",
+    "shortTitle": "Contrer les coups bizarres: 1300 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "caro-kann",
+      "openings",
+      "sicilian-defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2553,
+    "priority": 588,
+    "featured": false
+  },
+  {
+    "id": "video-0589",
+    "youtubeId": "55okeXeQYYg",
+    "url": "https://www.youtube.com/watch?v=55okeXeQYYg",
+    "title": "Atteindre 2000 ELO, ce qu'il faut pour les BATTRE",
+    "shortTitle": "Parties expliquées: 2000 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4672,
+    "priority": 589,
+    "featured": false
+  },
+  {
+    "id": "video-0590",
+    "youtubeId": "tlf8_xJo9Oc",
+    "url": "https://www.youtube.com/watch?v=tlf8_xJo9Oc",
+    "title": "Stratégies gagnantes contre 1900 ELO - Apprends et GAGNES avec Moi !",
+    "shortTitle": "Stratégies gagnantes: 1900 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4914,
+    "priority": 590,
+    "featured": false
+  },
+  {
+    "id": "video-0591",
+    "youtubeId": "KFlPkWPSK74",
+    "url": "https://www.youtube.com/watch?v=KFlPkWPSK74",
+    "title": "COMMENT ARNAQUER AVEC 1 PIÈCE DE MOINS À 1800 ELO",
+    "shortTitle": "Résister avec une pièce de moins",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2744,
+    "priority": 591,
+    "featured": false
+  },
+  {
+    "id": "video-0592",
+    "youtubeId": "v-jEdKef5bs",
+    "url": "https://www.youtube.com/watch?v=v-jEdKef5bs",
+    "title": "Comment je GAGNE vs 1800 Elo: le 1er adversaire est FORT les autres NULS",
+    "shortTitle": "Parties expliquées: 1800 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2817,
+    "priority": 592,
+    "featured": false
+  },
+  {
+    "id": "video-0593",
+    "youtubeId": "neVqJhX6EO4",
+    "url": "https://www.youtube.com/watch?v=neVqJhX6EO4",
+    "title": "Comment Je GAGNE aux échecs à 1700 ELO !!",
+    "shortTitle": "Parties expliquées: 1700 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2608,
+    "priority": 593,
+    "featured": false
+  },
+  {
+    "id": "video-0594",
+    "youtubeId": "x_fP6ToIVUw",
+    "url": "https://www.youtube.com/watch?v=x_fP6ToIVUw",
+    "title": "CE 1500 ELO ME TIENT TÊTE COMME JAMAIS !!",
+    "shortTitle": "Un duel serré: 1500 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1151,
+    "priority": 594,
+    "featured": false
+  },
+  {
+    "id": "video-0595",
+    "youtubeId": "IVjNHhTBGtg",
+    "url": "https://www.youtube.com/watch?v=IVjNHhTBGtg",
+    "title": "DÉJÀ MIS EN DÉROUTE À 1500 ELO ??? NON !!!",
+    "shortTitle": "Résister: 1500 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1101,
+    "priority": 595,
+    "featured": false
+  },
+  {
+    "id": "video-0596",
+    "youtubeId": "ktosP4vhihs",
+    "url": "https://www.youtube.com/watch?v=ktosP4vhihs",
+    "title": "ATTENTION - ATTAQUES EXPLOSIVES À 1600 ELO !",
+    "shortTitle": "Attaques explosives: 1600 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1885,
+    "priority": 596,
+    "featured": false
+  },
+  {
+    "id": "video-0597",
+    "youtubeId": "bQmLQbrr5Fs",
+    "url": "https://www.youtube.com/watch?v=bQmLQbrr5Fs",
+    "title": "GAGNE contre les 1500 sans talent",
+    "shortTitle": "Parties expliquées: 1500 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2664,
+    "priority": 597,
+    "featured": false
+  },
+  {
+    "id": "video-0598",
+    "youtubeId": "uXEIhMzzVNI",
+    "url": "https://www.youtube.com/watch?v=uXEIhMzzVNI",
+    "title": "J'ANÉANTIS LES 1450 ELO EN CLAQUANT DES DOIGTS",
+    "shortTitle": "Parties expliquées: 1450 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2251,
+    "priority": 598,
+    "featured": false
+  },
+  {
+    "id": "video-0599",
+    "youtubeId": "fDkH0-hFgY4",
+    "url": "https://www.youtube.com/watch?v=fDkH0-hFgY4",
+    "title": "CE 1350 ELO SE DÉFEND COMME UN LION !!",
+    "shortTitle": "Face à un défenseur: 1350 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 742,
+    "priority": 599,
+    "featured": false
+  },
+  {
+    "id": "video-0600",
+    "youtubeId": "oSh2Wlyp3RU",
+    "url": "https://www.youtube.com/watch?v=oSh2Wlyp3RU",
+    "title": "GAGNER CONTRE LES 1300 ELO, des idées hyper faciles pour y arriver",
+    "shortTitle": "Parties expliquées: 1300 Elo",
+    "channelId": "blitzstream-facile",
+    "channelName": "Blitzstream Facile",
+    "language": "fr",
+    "topics": [
+      "game-analysis",
+      "improvement",
+      "london-system",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3046,
+    "priority": 600,
+    "featured": false
+  }
+]

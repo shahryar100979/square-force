@@ -1,0 +1,109 @@
+// Settings: the shared account, Pro, chess sites, the board, and the policy pages.
+import { html, useState, useStore, useStores, cx } from './lib.js';
+import { TitleBar, icons, chevron, showToast, openDialog, closeDialog } from './ui.js';
+import { account, pro, signIn, signOut, displayName, providers, lichessName, deleteAccount, adoptGuest } from './account.js';
+import { prefs } from './settings-store.js';
+import { profiles, games } from './games.js';
+import { sync, syncNow } from './sync.js';
+
+export function SettingsPage() {
+  useStores(account, pro, prefs, profiles, sync);
+  const { user, error, ready } = account.get();
+  const state = pro.get();
+  const value = prefs.get();
+  const sites = profiles.get();
+  const set = fields => prefs.set({ ...prefs.get(), ...fields });
+  return html`<div class="page">
+    <h1 class="page-title">Settings</h1>
+    <div class="section-head"><h2>Account</h2></div>
+    <div class="card pad stack">
+      ${!ready ? html`<div class="spinner"></div>` : user ? html`
+        <div class="row"><span class="avatar">${(displayName(user)[0] ?? '?').toUpperCase()}</span>
+          <div class="grow"><strong>${displayName(user)}</strong><div class="small muted">${signedInWith(user)}</div></div></div>
+        <p class="small muted">${syncLine(sync.get())}</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" onClick=${() => syncNow()}>Sync now</button><button class="btn small" onClick=${signOut}>Sign out</button></div>`
+      : html`<p class="small muted">Sign in with the account you use in the Square Force app. Your lessons, puzzles and Pro come with you.</p>
+        <button class="btn wide" onClick=${() => signIn('google')}><${Google} /> Continue with Google</button>
+        <button class="btn wide" onClick=${() => signIn('lichess')}><span class="lichess">♞</span> Continue with Lichess</button>
+        <p class="tiny muted">Signed in with Apple in the app? Add Google in the app under Settings, Account, Sign-in options, then use it here.</p>`}
+      ${error ? html`<p class="small error">${error}</p>` : null}
+    </div>
+    ${user && account.get().guestOffer ? html`<div class="card pad section stack">
+      <strong>Add this browser’s progress to your account?</strong>
+      <p class="small muted">You learned here before signing in. Your account keeps everything it already has.</p>
+      <div class="row" style="gap:8px"><button class="btn primary" onClick=${() => adoptGuest(true)}>Add it</button><button class="btn" onClick=${() => adoptGuest(false)}>Not now</button></div>
+    </div>` : null}
+
+    <div class="section-head section"><h2>Square Force Pro</h2></div>
+    <a class="card pad row" href="#/pro" style="text-decoration:none">
+      <div class="grow"><strong>${state.pro ? (state.complimentary ? 'Complimentary Pro' : 'Pro') : 'Unlimited lessons and game reviews'}</strong>
+        <div class="small muted">${state.pro ? 'Active on this account' : state.checking ? 'Checking your plan…' : user && state.unavailable ? 'Your plan couldn’t be checked. Free limits apply until it can.' : 'Get Pro in the app, then sign in here'}</div></div>${chevron}
+    </a>
+
+    <div class="section-head section"><h2>Your games</h2></div>
+    <div class="card list">
+      ${[['chesscom', 'Chess.com'], ['lichess', 'Lichess']].map(([site, label]) => html`<a href="#/library/import" class="row"><div class="grow"><strong>${label}</strong><div class="small muted">${sites[site] || 'Not added'}</div></div>${chevron}</a>`)}
+      <label class="row"><div class="grow"><strong>Check for new games</strong><div class="small muted">When you open Square Force</div></div><${Toggle} on=${value.autoImport} onChange=${on => set({ autoImport: on })} /></label>
+    </div>
+
+    <div class="section-head section"><h2>Board</h2></div>
+    <div class="card list">
+      <div class="row"><strong class="grow">Appearance</strong>
+        <div class="segmented" style="width:220px">${[['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([id, label]) => html`<button aria-pressed=${value.theme === id} onClick=${() => set({ theme: id })}>${label}</button>`)}</div></div>
+      ${[['sound', 'Sound'], ['coordinates', 'Coordinates'], ['legal', 'Show legal moves'], ['animation', 'Move animation']].map(([key, label]) => html`<label class="row"><strong class="grow">${label}</strong><${Toggle} on=${value[key]} onChange=${on => set({ [key]: on })} /></label>`)}
+    </div>
+
+    <div class="section-head section"><h2>About</h2></div>
+    <div class="card list">
+      <a href="privacy.html" class="row"><strong class="grow">Privacy</strong>${chevron}</a>
+      <a href="terms.html" class="row"><strong class="grow">Terms</strong>${chevron}</a>
+      <a href="support.html" class="row"><strong class="grow">Help</strong>${chevron}</a>
+      <a href="app/LICENSES.txt" class="row"><strong class="grow">Open-source licenses</strong>${chevron}</a>
+      ${user ? html`<button class="row" style="color:var(--danger)" onClick=${() => openDialog(() => html`<${DeleteAccount} />`)}><strong class="grow">Delete account</strong></button>` : null}
+    </div>
+    <p class="tiny muted" style="text-align:center;margin:18px 0">Square Force Chess · Arasan 26.1 runs in your browser</p>
+  </div>`;
+}
+
+function signedInWith(user) {
+  const list = providers(user);
+  if (list.includes('custom:lichess') && list.length === 1) return `Lichess · ${lichessName(user)}`;
+  if (list.includes('google')) return user.email ? `Google · ${user.email}` : 'Google';
+  if (list.includes('apple')) return 'Apple';
+  return user.email ?? 'Signed in';
+}
+
+function syncLine(state) {
+  if (state.status === 'syncing') return 'Syncing your progress…';
+  if (state.status === 'offline') return 'Your progress will sync when you’re back online.';
+  if (state.status === 'unavailable') return 'Progress sync isn’t available yet. Your progress is saved in this browser.';
+  if (state.status === 'failed') return 'Your progress couldn’t sync. It’s saved in this browser.';
+  if (state.last) return `Progress synced with your apps ${new Date(state.last).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}.`;
+  return 'Your progress syncs with the Square Force app.';
+}
+
+export function Toggle({ on, onChange }) {
+  return html`<span class=${cx('toggle', on && 'on')} role="switch" aria-checked=${on} tabindex="0"
+    onClick=${e => { e.preventDefault(); onChange(!on); }} onKeyDown=${e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onChange(!on); } }}><i></i></span>`;
+}
+
+function Google() {
+  return html`<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+}
+
+function DeleteAccount() {
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState(null);
+  async function confirmDelete() {
+    setBusy(true); setProblem(null);
+    try { await deleteAccount(); closeDialog(); showToast('Your account was deleted'); }
+    catch (error) { setProblem(error.message); setBusy(false); }
+  }
+  return html`<div class="stack">
+    <h2>Delete your account?</h2>
+    <p class="small muted">This permanently deletes your Square Force account for the app and this website: your cloud games, profile, synced progress, shared matches, invitations, blocks and reports involving you. Deleting your account does not cancel an Apple or Google subscription.</p>
+    ${problem ? html`<p class="small error">${problem}</p>` : null}
+    <button class="btn wide" style="background:var(--danger);color:#fff" onClick=${confirmDelete} disabled=${busy}>${busy ? 'Deleting…' : 'Delete account'}</button>
+    <button class="btn wide" onClick=${closeDialog}>Cancel</button>
+  </div>`;
+}

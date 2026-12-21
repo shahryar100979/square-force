@@ -7,14 +7,15 @@ The website (public/privacy.html etc.) stays the single source of the text.
 This script copies privacy, terms, support and account-deletion pages, drops
 website analytics, makes every path relative (so the pages work under any
 sub-path such as a GitHub Pages project site) and points links that only exist
-in the web app at the main website.
+in the old website's app at the Square Force web app, which this repository serves
+from index.html. The page list goes to policies.html.
 """
 import pathlib
 import re
 import shutil
 import sys
 
-WEBSITE = "https://square-force.shahryar100979.chatgpt.site"
+WEBSITE = "index.html"  # the web app, served from the same site
 EMAIL = "squareforcechess@gmail.com"
 PAGES = {
     "privacy.html": "Privacy",
@@ -31,7 +32,7 @@ COPY = [
 ]
 
 HEADER = (
-    '<header class="sf-header"><a class="sf-brand" href="index.html">'
+    '<header class="sf-header"><a class="sf-brand" href="policies.html">'
     '<img src="assets/icon.png" width="32" height="32" alt="">Square Force</a>'
     '<nav aria-label="Main navigation"><a href="privacy.html">Privacy</a>'
     '<a href="terms.html">Terms</a><a href="support.html">Help</a></nav>'
@@ -41,7 +42,7 @@ HEADER = (
 FOOTER = (
     '<footer class="sf-footer"><span>© Square Force</span><nav aria-label="Footer">'
     + "".join(f'<a href="{href}">{label}</a>' for href, label in PAGES.items())
-    + f'<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WEBSITE}/">Website</a></nav></footer>'
+    + f'<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WEBSITE}">Web app</a></nav></footer>'
 )
 
 
@@ -56,10 +57,11 @@ def convert(html: str) -> str:
     html = re.sub(r'<link rel="canonical"[^>]*>', "", html)
     # Web-app-only pages live on the main website.
     html = re.sub(r'href="/?contact\.html"', f'href="mailto:{EMAIL}"', html)
-    html = re.sub(r'href="/(play/(?:pro|account)\.html)"', rf'href="{WEBSITE}/\1"', html)
-    # Licence notices belong to the web app and stay on the main website.
-    html = re.sub(r'href="/?(play/(?!studio\.css)[^"]+)"', rf'href="{WEBSITE}/\1"', html)
-    html = re.sub(r'href="/(home)?"', f'href="{WEBSITE}/"', html)
+    html = re.sub(r'href="/play/pro\.html"', 'href="index.html#/pro"', html)
+    html = re.sub(r'href="/play/account\.html"', 'href="index.html#/settings"', html)
+    # Licence notices: the web app's list.
+    html = re.sub(r'href="/?(play/(?!studio\.css)[^"]+)"', 'href="app/LICENSES.txt"', html)
+    html = re.sub(r'href="/(home)?"', f'href="{WEBSITE}"', html)
     # Everything else becomes relative.
     html = re.sub(r'(href|src)="/(?!/)', r'\1="', html)
     leftover = re.findall(r'(?:href|src)="/(?!/)[^"]*"', html)
@@ -81,7 +83,7 @@ def main() -> None:
         shutil.copyfile(src / rel, target)
     for name in PAGES:
         (out / name).write_text(convert((src / name).read_text()))
-    (out / "index.html").write_text(INDEX)
+    (out / "policies.html").write_text(INDEX)
     (out / ".nojekyll").write_text("")
     print(f"built {len(PAGES) + 1} pages and {len(COPY)} files in {out}")
 
