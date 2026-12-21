@@ -137,6 +137,8 @@ export function recordPuzzle(puzzle, { clean, assisted = false, completed = true
   next.review = value.review.filter(x => x !== id);
   if (!solvedNow) next.review = [...next.review, id].slice(-300);
   next.recent = [...value.recent.filter(x => x !== id), id].slice(-300);
+  // The Puzzles page's progress and Recent puzzles (this browser only, as in the apps).
+  next.history = [...(value.history ?? []), { id, at: now, result: solvedNow ? 'Solved' : completed ? 'Solved with help' : 'Unfinished', assisted: !solvedNow, completed, rating: next.rating.value }].slice(-300);
   puzzles.set(next);
   let bonus = false;
   if (completed && !pro.get().pro && puzzlesToday().solved >= LIMITS.puzzleGoal && !bonusToday()) {

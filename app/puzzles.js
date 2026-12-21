@@ -1,8 +1,8 @@
 // Puzzles, Checkmates and Puzzle Rush. Rules follow the apps (`PuzzleProgress`, `PuzzleSprintModel`).
-import { html, useState, useEffect, useRef, useMemo, useStore, loadJSON, useData, wait, cx, plural } from './lib.js';
+import { html, useState, useEffect, useRef, useMemo, useStore, loadJSON, useData, wait, cx, plural, localDay } from './lib.js';
 import { Board, Thumb } from './board.js';
 import { replay, applyUci, sanOf } from './chess.js';
-import { TitleBar, Coach, icons, openDialog, closeDialog, go } from './ui.js';
+import { TitleBar, Coach, icons, chevron, openDialog, closeDialog, go } from './ui.js';
 import { puzzles as progress, puzzlesToday, recordPuzzle, notePuzzle, finishRush, rushRounds, rushBest, LIMITS } from './progress.js';
 import { BoardFrame } from './lesson.js';
 
@@ -170,6 +170,92 @@ function usePuzzle(puzzle, { single = false, onResolved } = {}) {
   return { side, fen, lastMove, phase, message, move, showHint, showSolution, highlights, arrows, hint, moves };
 }
 
+const RESULT_THEMES = [['fork', 'Fork'], ['pin', 'Pin'], ['skewer', 'Skewer'], ['discoveredAttack', 'Discovered attack'], ['sacrifice', 'Sacrifice'],
+  ['promotion', 'Promotion'], ['deflection', 'Deflection'], ['backRankMate', 'Back-rank mate'], ['mate', 'Checkmate'], ['endgame', 'Endgame']];
+const themeName = puzzle => RESULT_THEMES.find(([id]) => puzzle.themes.includes(id))?.[1] ?? 'Practice';
+const playLink = (theme, difficulty) => '#/learn/puzzles/play' + (theme || difficulty ? '?' + new URLSearchParams({ ...(theme ? { theme } : {}), ...(difficulty ? { difficulty } : {}) }) : '');
+
+/** The Puzzles page, as in the apps: today's practice, patterns, and your progress. */
+export function PuzzlesHome() {
+  const { data: all } = useData('./data/puzzles.json');
+  const state = useStore(progress);
+  const [difficulty, setDifficulty] = useState('Adaptive');
+  const today = puzzlesToday();
+  const byId = useMemo(() => new Map((all ?? []).map(p => [p.id, p])), [all]);
+  const previews = useMemo(() => Object.fromEntries(PATTERNS.map(([id]) => [id, (all ?? []).find(p => p.themes.includes(id))])), [all]);
+  const solvedBy = useMemo(() => {
+    const counts = {};
+    for (const id of Object.keys(state.solved)) for (const theme of byId.get(id)?.themes ?? []) counts[theme] = (counts[theme] ?? 0) + 1;
+    return counts;
+  }, [state.solved, byId]);
+  const history = state.history ?? [];
+  const attempts = history.filter(a => !a.assisted && a.completed).slice(-60);
+  const solved = Object.keys(state.solved).length;
+  const helped = Object.keys(state.completed).filter(id => !state.solved[id]).length;
+  const score = solved || attempts.length ? state.rating.value : null;
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d; });
+  const played = d => Object.values(state.counts[localDay(d)] ?? {}).some(n => n > 0);
+  return html`<div class="page">
+    <${TitleBar} title="Puzzles" backTo="/learn" />
+    <div class="card pad stack">
+      <div class="row" style="gap:12px;flex-wrap:wrap">
+        <strong class="grow">Daily practice</strong>
+        <select class="pill" value=${difficulty} onChange=${e => setDifficulty(e.target.value)} aria-label="Puzzle difficulty">
+          ${['Adaptive', 'Easy', 'Medium', 'Hard', 'Expert'].map(d => html`<option value=${d}>${d}</option>`)}</select>
+        <div class="goal-today" aria-label=${`Daily practice: ${Math.min(today.solved, 5)} of 5 puzzles completed`}><${GoalRing} count=${today.solved} size=${46} /><span class="tiny muted">Today</span></div>
+      </div>
+      <a class="btn primary wide" href=${playLink(null, difficulty === 'Adaptive' ? null : difficulty)}>${today.solved >= LIMITS.puzzleGoal ? 'Keep practicing' : 'Start puzzles'}</a>
+    </div>
+    <div class="section card pad stack">
+      <div class="row" style="gap:8px"><strong class="grow">Progress</strong>
+        ${history.length ? html`<a class="btn small quiet" href="#/learn/puzzles/recent">Recent puzzles</a>` : null}</div>
+      <div class="row" style="gap:16px;align-items:center">
+        <div class="grow"><div class="score-big" aria-label=${'Practice score ' + (score ?? 'no unaided result')}>${score?.toLocaleString() ?? '—'}</div><span class="small muted">Practice score</span></div>
+        ${attempts.length > 1 ? html`<${Trend} attempts=${attempts} />` : null}
+      </div>
+      <div class="row small" style="gap:16px"><span style="color:var(--good)">✓ ${solved.toLocaleString()} solved</span>${helped ? html`<span class="muted">${helped.toLocaleString()} solved with help</span>` : null}</div>
+      <div class="week-row">${days.map((d, i) => html`<div class=${cx('day', played(d) && 'on', i === 6 && 'today')} aria-label=${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + (i === 6 ? ', today' : '') + (played(d) ? ', practiced' : ', no practice')}>
+        <span class="dot">${played(d) ? '✓' : ''}</span><span class="tiny muted">${d.toLocaleDateString(undefined, { weekday: 'narrow' })}</span></div>`)}</div>
+    </div>
+    <div class="section"><div class="section-head"><h2>Patterns</h2></div>
+      <div class="pattern-grid">${PATTERNS.filter(([id]) => previews[id]).map(([id, title]) => html`<a class="card pattern" href=${playLink(id, difficulty === 'Adaptive' ? null : difficulty)}>
+        <${Thumb} fen=${previews[id].fen} orientation=${previews[id].fen.split(' ')[1]} />
+        <strong>${title}</strong><span class="tiny muted">${solvedBy[id] ? `${solvedBy[id]} solved` : ''}</span></a>`)}</div>
+    </div>
+  </div>`;
+}
+
+function Trend({ attempts }) {
+  const values = attempts.map(a => a.rating);
+  const low = Math.max(400, Math.floor((Math.min(...values) - 50) / 100) * 100), high = Math.min(3000, Math.max(low + 200, Math.ceil((Math.max(...values) + 50) / 100) * 100));
+  const w = 150, h = 40;
+  const points = values.map((v, i) => [i / (values.length - 1) * w, (1 - (v - low) / (high - low)) * h]);
+  const line = points.map(p => p.join(',')).join(' ');
+  const change = Math.round(values.at(-1)) - Math.round(values[0]);
+  return html`<div style="text-align:right">
+    <svg viewBox=${`0 0 ${w} ${h}`} width=${w} height=${h} aria-label=${`Practice score trend: ${attempts.length} recent unaided attempts, change ${change}`}>
+      <polygon points=${`0,${h} ${line} ${w},${h}`} fill="rgba(108,145,179,.15)" /><polyline points=${line} fill="none" stroke="#6c91b3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></svg>
+    <div class="tiny muted">${(change >= 0 ? '+' : '') + change} · ${attempts.length} attempts</div></div>`;
+}
+
+/** The last hundred puzzles; each opens its solution, and the saved result stays as it was. */
+export function RecentPuzzles() {
+  const { data: all } = useData('./data/puzzles.json');
+  const state = useStore(progress);
+  const [open, setOpen] = useState(null);
+  const byId = useMemo(() => new Map((all ?? []).map(p => [p.id, p])), [all]);
+  if (open) return html`<${RushReview} all=${all} entries=${[{ id: open.id, outcome: open.result }]} keepAll=${true} onClose=${() => setOpen(null)} />`;
+  const recent = (state.history ?? []).slice().reverse().slice(0, 100);
+  return html`<div class="page">
+    <${TitleBar} title="Recent puzzles" backTo="/learn/puzzles" />
+    <div class="card list">${recent.map(a => { const p = byId.get(a.id); return p
+      ? html`<button class="row" onClick=${() => setOpen(a)}><span style=${'color:' + (a.result !== 'Unfinished' ? 'var(--good)' : 'var(--muted)')}>${a.result !== 'Unfinished' ? '✓' : '↺'}</span>
+          <div class="grow"><div class="spread"><strong>${themeName(p)}</strong><span class="small muted">${p.rating.toLocaleString()}</span></div>
+          <div class="small muted">${a.result} · ${new Date(a.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div></div>${chevron}</button>`
+      : html`<div class="row"><div class="grow"><strong>Puzzle unavailable</strong><div class="small muted">${new Date(a.at).toLocaleDateString()}</div></div></div>`; })}</div>
+  </div>`;
+}
+
 export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty }) {
   const { data: all, error } = useData('./data/puzzles.json');
   const [theme, setTheme] = useState(initialTheme || null);
@@ -191,12 +277,12 @@ export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty
     },
   });
   const title = sessionTitle(theme);
-  if (error) return html`<div class="page"><${TitleBar} title=${title} backTo="/learn" /><p class="empty">Puzzles couldn’t load. Check your connection and try again.</p></div>`;
-  if (!all || !player) return html`<div class="page"><${TitleBar} title=${title} backTo="/learn" /><div class="spinner" style="margin:60px auto"></div></div>`;
+  if (error) return html`<div class="page"><${TitleBar} title=${title} backTo="/learn/puzzles" /><p class="empty">Puzzles couldn’t load. Check your connection and try again.</p></div>`;
+  if (!all || !player) return html`<div class="page"><${TitleBar} title=${title} backTo="/learn/puzzles" /><div class="spinner" style="margin:60px auto"></div></div>`;
   const intro = player.message ?? { title: `${player.side === 'w' ? 'White' : 'Black'} to move`, text: introduction(puzzle, theme) ?? 'Find the best move.' };
   const options = html`<button class="btn small quiet" onClick=${() => openDialog(() => html`<${PuzzleOptions} theme=${theme} difficulty=${difficulty}
     onPick=${(t, d) => { setTheme(t); setDifficulty(d); closeDialog(); }} />`)} aria-label="Puzzle options">Options</button>`;
-  return html`<${BoardFrame} title=${title} backTo="/learn" right=${options}
+  return html`<${BoardFrame} title=${title} backTo="/learn/puzzles" right=${options}
     board=${html`<${Board} fen=${player.fen} orientation=${player.side} movable=${player.phase === 'play' ? player.side : null}
       onMove=${player.move} lastMove=${player.lastMove} highlights=${player.highlights} arrows=${player.arrows} label="Puzzle board" />`}
     side=${html`<${Coach} title=${intro.title} text=${intro.text} tone=${intro.tone} />
@@ -420,8 +506,8 @@ function encouragement(rounds, round) {
   return lines.length ? lines.join(' ') : null;
 }
 
-function RushReview({ all, entries, start = 0, onClose }) {
-  const list = entries.filter(e => e.outcome !== 'Unfinished');
+function RushReview({ all, entries, start = 0, keepAll = false, onClose }) {
+  const list = keepAll ? entries : entries.filter(e => e.outcome !== 'Unfinished');
   const [index, setIndex] = useState(start);
   const entry = list[index];
   const puzzle = all.find(p => p.id === entry?.id);
@@ -429,15 +515,15 @@ function RushReview({ all, entries, start = 0, onClose }) {
   useEffect(() => setPly(0), [index]);
   if (!puzzle) return html`<div class="page"><${TitleBar} title="Review" /><button class="btn" onClick=${onClose}>Done</button></div>`;
   const game = replay(puzzle.fen, puzzle.line.slice(0, ply));
-  return html`<${BoardFrame} title=${`${index + 1} of ${list.length}`} right=${html`<button class="btn small quiet" onClick=${onClose}>Done</button>`}
+  return html`<${BoardFrame} title=${list.length > 1 ? `${index + 1} of ${list.length}` : 'Puzzle review'} right=${html`<button class="btn small quiet" onClick=${onClose}>Done</button>`}
     board=${html`<${Board} fen=${game.fen()} orientation=${puzzle.fen.split(' ')[1]} lastMove=${ply ? puzzle.line[ply - 1] : puzzle.setup?.move} />`}
-    side=${html`<${Coach} title=${entry.outcome} text=${`The answer: ${sanOf(puzzle.fen, puzzle.line[0])}.`} tone=${entry.outcome === 'Solved' ? 'good' : 'bad'} />
+    side=${html`<${Coach} title=${entry.outcome} text=${`The answer: ${sanOf(puzzle.fen, puzzle.line[0])}.`} tone=${entry.outcome === 'Solved' ? 'good' : entry.outcome === 'Missed' ? 'bad' : null} />
       <div class="board-actions">
         <button class="btn" onClick=${() => setPly(Math.max(0, ply - 1))} disabled=${ply === 0} aria-label="Previous move">${icons.prev}</button>
         <button class="btn" onClick=${() => setPly(Math.min(puzzle.line.length, ply + 1))} disabled=${ply >= puzzle.line.length} aria-label="Next move">${icons.next}</button>
       </div>
-      <div class="board-actions">
+      ${list.length > 1 ? html`<div class="board-actions">
         <button class="btn" onClick=${() => setIndex(index - 1)} disabled=${index === 0}>Previous puzzle</button>
         <button class="btn" onClick=${() => setIndex(index + 1)} disabled=${index >= list.length - 1}>Next puzzle</button>
-      </div>`} />`;
+      </div>` : null}`} />`;
 }

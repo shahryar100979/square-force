@@ -72,7 +72,7 @@ function mateCount(ids) {
 
 function CourseCard({ id, tint, total, done }) {
   const course = COURSES[id];
-  const href = id === 'checkmates' ? '#/learn/puzzles?theme=mate' : '#/learn/practice/' + id;
+  const href = id === 'checkmates' ? '#/learn/puzzles/play?theme=mate' : '#/learn/practice/' + id;
   const share = total ? Math.min(1, done / total) : 0;
   return html`<a class="card course-card" href=${href} style=${`--tint:${tint}`}>
     <span class="art"><img src=${artURL(id)} alt="" loading="lazy" /></span>
@@ -93,7 +93,7 @@ export function PracticeHome() {
 /** /learn/practice/:course[/:item] */
 export function PracticePage({ course: id, item }) {
   const course = COURSES[id];
-  useEffect(() => { if (id === 'checkmates') go('/learn/puzzles?theme=mate', true); }, [id]);
+  useEffect(() => { if (id === 'checkmates') go('/learn/puzzles/play?theme=mate', true); }, [id]);
   if (!course || id === 'checkmates') return html`<div class="page"><${TitleBar} title="Practice" backTo="/learn" /><p class="empty">This course isn’t available.</p></div>`;
   if (course.kind === 'master') return item ? html`<${MasterRound} master=${item} key=${item} />` : html`<${MastersHome} />`;
   return html`<${Course} id=${id} course=${course} item=${item} />`;
