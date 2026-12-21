@@ -82,7 +82,7 @@ const CLOCK_TINTS = { Bullet: '#b77a3a', Blitz: '#c0623f', Rapid: '#3b8062', Cla
 const SETUP_TITLES = { solo: 'Solo Practice', computer: 'Play Computer', two: 'Two Players' };
 
 /** Play a game, as the apps' setup page (`PlaySetupView.swift`). */
-function NewGame() {
+function NewGame({ fromFen = null } = {}) {
   const saved = current.get();
   const [mode, setMode] = useState(saved.mode ?? 'computer');
   const [strength, setStrength] = useState(saved.strength ?? 1000);
@@ -90,8 +90,8 @@ function NewGame() {
   const [clock, setClock] = useState(saved.clock ?? '10+0');
   const [allowUndo, setAllowUndo] = useState(saved.allowUndo ?? true);
   const [allowHints, setAllowHints] = useState(saved.allowHints ?? true);
-  const [root, setRoot] = useState(saved.root ?? START);
-  const [editing, setEditing] = useState(false);
+  const [root, setRoot] = useState(fromFen ?? saved.root ?? START);
+  const [editing, setEditing] = useState(Boolean(fromFen));
   const [clockInfo, setClockInfo] = useState(false);
   const style = feedbackStyle(mode, useStore(prefs));
   const index = LEVELS.findIndex(l => l.strength === strength);
@@ -636,6 +636,7 @@ export function ComputerGame() {
   ]} />` : null;
   const gameMenu = html`<${Menu} label="Game menu" icon=${icons.more} items=${[
     { label: 'Flip board', icon: icons.flip, onSelect: () => setFlipped(!flipped) },
+    { label: 'Edit board', icon: icons.edit, onSelect: () => openDialog(() => html`<${NewGame} fromFen=${fen} />`) },
     { label: 'Board & pieces', icon: icons.palette, onSelect: () => openDialog(() => html`<div class="stack"><h2>Board & pieces</h2><${BoardStyleOptions} /><button class="btn primary wide" onClick=${closeDialog}>Done</button></div>`) },
     mode === 'solo' ? 'divider' : null,
     mode === 'solo' ? { label: 'End practice', icon: icons.flag, danger: true, onSelect: () => openDialog(() => html`<${Confirm} title="End practice?" text="Your moves stay in your library." action="End practice" onConfirm=${() => finish('*', 'Ended')} />`) } : null,
