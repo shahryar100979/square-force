@@ -233,4 +233,4 @@ export function finishPractice(key, { clean = false, coins = null } = {}) {
   courses.set(next);
 }
 /** Videos: watched / saved / unsaved, each id → latest date. */
-export const videos = persisted('watch', { saved: {}, watched: {}, unsaved: {} });
+export const videos = persisted('watch', { saved: {}, watched: {}, unsaved: {}, unwatched: {}, playlists: [], favorites: {} });
