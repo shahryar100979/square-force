@@ -2,7 +2,7 @@ import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait
 import { Board } from './board.js';
 import { Chess, replay, applyUci, sanLine, positionKey, outcome, outcomeReason, materialBalance, PIECE_NAMES, sanOf } from './chess.js';
 import { TitleBar, Coach, icons, go } from './ui.js';
-import { lessons as lessonProgress, startLesson, finishLesson, watchedLesson, open as openAllowance, permits } from './progress.js';
+import { lessons as lessonProgress, startLesson, finishLesson, watchedLesson, recallLesson, open as openAllowance, permits } from './progress.js';
 import { LimitPage } from './limits.js';
 import { lessonSide, PHASES } from './learn.js';
 
@@ -12,6 +12,7 @@ export function LessonPage({ id }) {
   const { data: list, error } = useData('./data/lessons.json');
   const { data: alternatives } = useData('./data/alternatives.json');
   const [allowed, setAllowed] = useState(null);
+  const [trying, setTrying] = useState(false);
   const lesson = list?.find(l => l.id === id);
   useEffect(() => {
     if (!lesson) return;
@@ -26,9 +27,72 @@ export function LessonPage({ id }) {
   const index = list.indexOf(lesson);
   const next = list.slice(index + 1).find(l => l.phase === lesson.phase) ?? null;
   const backTo = '/learn/phase/' + lesson.phase;
+  const onTry = canRecall(lesson) && !lessonProgress.get().recalled?.[lesson.id] ? () => setTrying(true) : null;
+  if (trying) return lesson.recall
+    ? html`<${TaskLesson} key=${'recall-' + lesson.id} lesson=${lesson} tasks=${[lesson.recall]} recall=${true} next=${next} backTo=${backTo} onBack=${() => setTrying(false)} />`
+    : html`<${LineRecall} key=${'recall-' + lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} onBack=${() => setTrying(false)} />`;
   return lesson.tasks
-    ? html`<${TaskLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} />`
-    : html`<${LineLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} />`;
+    ? html`<${TaskLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} onTry=${onTry} />`
+    : html`<${LineLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} onTry=${onTry} />`;
+}
+
+// "Try alone", as on iPhone: once a lesson is finished the first time, the learner answers one position without
+// the lesson's help: its own recall task, or a move of their side from the lesson's line.
+function recallPlies(lesson) {
+  const line = lesson.example ?? [];
+  if (!line.length) return [];
+  const first = lesson.fen.split(' ')[1] === lessonSide(lesson) ? 0 : 1;
+  const available = [];
+  for (let ply = first; ply < line.length; ply += 2) available.push(ply);
+  return lesson.recallPlies ? lesson.recallPlies.filter(p => available.includes(p)) : available;
+}
+export const canRecall = lesson => Boolean(lesson.recall) || recallPlies(lesson).length > 0;
+
+function RecallDone({ lesson, next, backTo, fen, orientation, text, onBack }) {
+  return html`<${BoardFrame} title="Try alone" backTo=${backTo}
+    board=${html`<${Board} fen=${fen} orientation=${orientation} label=${lesson.title + ' board'} />`}
+    side=${html`<${Coach} title="Practice finished" text=${text} tone="good" />
+      <div class="board-actions"><button class="btn" onClick=${onBack}>Back to lesson</button>
+      ${next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}</div>`} />`;
+}
+
+function LineRecall({ lesson, next, backTo, alternatives, onBack }) {
+  const line = lesson.example;
+  const [ply] = useState(() => { const plies = recallPlies(lesson); return plies[Math.floor(Math.random() * plies.length)]; });
+  const root = replay(lesson.fen, line.slice(0, ply));
+  const before = root.fen(), expected = line[ply], side = root.turn();
+  const [shown, setShown] = useState(null); // a wrong move shown for a moment
+  const [solved, setSolved] = useState(null);
+  const [hint, setHint] = useState(0);
+  const [assisted, setAssisted] = useState(false);
+  const [coach, setCoach] = useState({ title: lesson.title, text: 'Recall the next move from this lesson.' });
+  async function move(uci) {
+    if (solved || shown) return;
+    const after = replay(before, [uci]);
+    if (uci === expected || (uci.length === 4 && expected.startsWith(uci)) || (alternatives[positionKey(before)] ?? []).includes(uci) || after.isCheckmate()) {
+      setSolved(uci);
+      recallLesson(lesson.id, assisted || hint > 0);
+      setCoach({ title: 'Correct', text: after.isCheckmate() ? 'Checkmate. The king is attacked and has no legal escape.' : uci === expected || expected.startsWith(uci) ? lesson.exampleNotes?.[String(ply + 1)] ?? 'You recalled this move from the lesson.' : `${sanOf(before, uci)} works here too. The lesson played ${sanOf(before, expected)}.`, tone: 'good' });
+      return;
+    }
+    setShown(uci); setAssisted(true);
+    setCoach({ title: 'Not this one', text: 'Look again and try another move.', tone: 'bad' });
+    await wait(1100);
+    setShown(null);
+  }
+  if (solved && coach.title === 'Done') return html`<${RecallDone} lesson=${lesson} next=${next} backTo=${backTo} fen=${replay(before, [solved]).fen()} orientation=${side} text="Review the lesson or continue learning." onBack=${onBack} />`;
+  const fen = solved ? replay(before, [solved]).fen() : shown ? replay(before, [shown]).fen() : before;
+  const arrows = hint >= 2 && !solved && !shown ? [{ from: expected.slice(0, 2), to: expected.slice(2, 4), color: 'hint' }] : [];
+  const highlights = hint === 1 && !solved && !shown ? { [expected.slice(0, 2)]: 'rgba(242, 169, 59, 0.55)' } : {};
+  return html`<${BoardFrame} title="Try alone" backTo=${backTo}
+    board=${html`<${Board} fen=${fen} orientation=${side} movable=${solved || shown ? null : side} onMove=${move}
+      lastMove=${solved ?? shown ?? line[ply - 1] ?? null} arrows=${arrows} highlights=${highlights} label=${lesson.title + ' board'} />`}
+    side=${html`<${Coach} title=${coach.title} text=${coach.text} tone=${coach.tone} />
+      <div class="board-actions">
+        ${solved ? html`<button class="btn primary" onClick=${() => setCoach({ title: 'Done' })}>Continue</button>`
+          : html`<button class="btn" onClick=${() => setHint(h => Math.min(2, h + 1))} disabled=${hint >= 2 || shown}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>`}
+      </div>
+      <p class="tiny muted" style="text-align:center">${PHASES.find(p => p.id === lesson.phase)?.title} · ${lesson.category}</p>`} />`;
 }
 
 /** The frame every board page shares: the board, then the coach and controls in fixed slots. */
@@ -63,7 +127,7 @@ export function MoveStrip({ root, moves, ply = moves.length, onSelect, grades })
 import { GRADE_COLORS } from './board.js';
 function gradeColor(label) { return GRADE_COLORS[label] ?? '#999'; }
 
-function LineLesson({ lesson, next, backTo, alternatives }) {
+function LineLesson({ lesson, next, backTo, alternatives, onTry }) {
   const root = lesson.fen, line = lesson.example ?? [], side = lessonSide(lesson);
   const [ply, setPly] = useState(0);
   const [temp, setTemp] = useState(null); // a move shown for a moment: {move, kind}
@@ -135,7 +199,8 @@ function LineLesson({ lesson, next, backTo, alternatives }) {
   const actions = done
     ? html`<div class="board-actions">
         <button class="btn" onClick=${() => { watched.current = false; setPly(0); setPlaying(false); setCoach({ title: null, text: lesson.focus }); }}>Again</button>
-        ${next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}
+        ${onTry && !watched.current ? html`<button class="btn primary" onClick=${onTry}>Try alone</button>`
+          : next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}
       </div>`
     : html`<div class="board-actions">
         <button class="btn" onClick=${() => setHint(true)} disabled=${!learnerTurn || hint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>
@@ -207,19 +272,19 @@ function checkTask(task, before, move, after, reply) {
   }
 }
 
-function TaskLesson({ lesson, next, backTo }) {
-  const tasks = lesson.tasks;
+function TaskLesson({ lesson, next, backTo, onTry, onBack, tasks = lesson.tasks, recall = false }) {
   const [index, setIndex] = useState(0);
   const [history, setHistory] = useState(null); // {root, moves}
   const [phase, setPhase] = useState('setup'); // setup | move | wrong | solved
   const [coach, setCoach] = useState({});
   const [hint, setHint] = useState(false);
   const [misses, setMisses] = useState(0);
-  const task = tasks[index];
+  const [assisted, setAssisted] = useState(false);
+  const task = tasks[Math.min(index, tasks.length - 1)];
   const side = task.fen.split(' ')[1];
   const complete = index >= tasks.length;
 
-  useEffect(() => { startLesson(lesson.id); }, []);
+  useEffect(() => { if (!recall) startLesson(lesson.id); }, []);
   useEffect(() => {
     if (complete) return;
     let live = true;
@@ -229,24 +294,27 @@ function TaskLesson({ lesson, next, backTo }) {
       if (setup?.moves?.length) {
         setPhase('setup');
         setHistory({ root: setup.fen, moves: [] });
-        setCoach({ title: index === 0 ? lesson.title : null, text: task.prompt });
+        setCoach({ title: recall ? 'Try alone' : index === 0 ? lesson.title : null, text: task.prompt });
         for (let i = 1; i <= setup.moves.length; i++) { await wait(700); if (!live) return; setHistory({ root: setup.fen, moves: setup.moves.slice(0, i) }); }
       } else setHistory({ root: task.fen, moves: [] });
       if (!live) return;
       setPhase('move');
-      setCoach({ title: index === 0 && !setup ? lesson.title : 'Your move', text: task.prompt });
+      setCoach({ title: recall ? 'Try alone' : index === 0 && !setup ? lesson.title : 'Your move', text: task.prompt });
     })();
     return () => { live = false; };
   }, [index]);
-  useEffect(() => { if (complete) finishLesson(lesson.id); }, [complete]);
+  useEffect(() => { if (complete) recall ? recallLesson(lesson.id, assisted) : finishLesson(lesson.id); }, [complete]);
 
+  if (complete && recall) return html`<${RecallDone} lesson=${lesson} next=${next} backTo=${backTo} fen=${history ? replay(history.root, history.moves).fen() : task?.fen ?? tasks[0].fen}
+    orientation=${tasks[0].fen.split(' ')[1]} text="Review the lesson or continue learning." onBack=${onBack} />`;
   if (complete) {
     const last = tasks[tasks.length - 1];
     return html`<${BoardFrame} title=${lesson.title} backTo=${backTo}
       board=${html`<${Board} fen=${history ? replay(history.root, history.moves).fen() : last.fen} orientation=${last.fen.split(' ')[1]} />`}
       side=${html`<${Coach} title="Lesson complete" text=${lesson.focus} tone="good" />
         <div class="board-actions"><button class="btn" onClick=${() => setIndex(0)}>Again</button>
-        ${next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}</div>`} />`;
+        ${onTry ? html`<button class="btn primary" onClick=${onTry}>Try alone</button>`
+          : next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}</div>`} />`;
   }
 
   const game = history ? replay(history.root, history.moves) : new Chess(task.fen);
@@ -282,6 +350,7 @@ function TaskLesson({ lesson, next, backTo }) {
       return;
     }
     setPhase('wrong');
+    setAssisted(true);
     const tries = misses + 1;
     setMisses(tries);
     if (replyMove && !outcome(after)) { await wait(REPLY_MS); setHistory({ root: history.root, moves: [...moves, replyMove] }); }
@@ -303,6 +372,6 @@ function TaskLesson({ lesson, next, backTo }) {
       <div class="board-actions">
         ${phase === 'solved'
           ? html`<button class="btn primary" onClick=${() => setIndex(index + 1)}>${index === tasks.length - 1 ? 'Finish' : 'Next'}</button>`
-          : html`<button class="btn" onClick=${() => setHint(true)} disabled=${phase !== 'move' || hint || !task.hint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>`}
+          : html`<button class="btn" onClick=${() => { setHint(true); setAssisted(true); }} disabled=${phase !== 'move' || hint || !task.hint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>`}
       </div>`} />`;
 }

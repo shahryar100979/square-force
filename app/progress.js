@@ -12,7 +12,7 @@ export const LIMITS = { lessons: 10, reviews: 2, bonusLessons: 3, bonusReviews: 
 export const DEVICE = readDevice('device', null) ?? (() => { const id = 'web-' + crypto.randomUUID().slice(0, 8); writeDevice('device', id); return id; })();
 
 /** done: id → first date; started: id → first date; watched: id → true (a watched solution never solves it). */
-export const lessons = persisted('lessons', { done: {}, started: {}, watched: {} });
+export const lessons = persisted('lessons', { done: {}, started: {}, watched: {}, recalled: {} });
 /**
  * solved: clean solves; completed: finished at all; failed: last miss — each id → date.
  * counts: day → { device → puzzles completed }; recent/review/exposed choose the next puzzle;
@@ -67,6 +67,11 @@ export function startLesson(id) {
 export function finishLesson(id) {
   const value = lessons.get();
   if (!value.done[id]) lessons.set({ ...value, done: { ...value.done, [id]: new Date().toISOString() } });
+}
+/** "Try alone" at the end of a lesson: when it was first answered, and whether a hint or a wrong move came first. */
+export function recallLesson(id, assisted) {
+  const value = lessons.get();
+  if (!value.recalled?.[id]) lessons.set({ ...value, recalled: { ...value.recalled, [id]: { at: new Date().toISOString(), assisted } } });
 }
 export function watchedLesson(id) {
   const value = lessons.get();

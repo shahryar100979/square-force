@@ -56,7 +56,7 @@ function page({ parts, query }) {
   switch (tab) {
     case 'learn':
       if (a === 'phase') return html`<${PhasePage} phase=${b} />`;
-      if (a === 'lesson') return html`<${Lesson} id=${b} />`;
+      if (a === 'lesson') return html`<${Lesson} id=${b} key=${b} />`;
       if (a === 'puzzles') return html`<${Puzzles} theme=${query.theme} difficulty=${query.difficulty} key=${query.theme ?? ''} />`;
       if (a === 'rush') return html`<${Rush} />`;
       if (a === 'watch') return html`<${Watch} />`;

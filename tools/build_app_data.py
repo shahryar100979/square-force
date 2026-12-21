@@ -28,7 +28,7 @@ def write(name, value):
 
 # Lessons ---------------------------------------------------------------
 studies = json.loads((app / "Studies.json").read_text())
-keep = ["id", "phase", "title", "focus", "fen", "category", "practiceSide", "example", "exampleNotes", "practiceGoal"]
+keep = ["id", "phase", "title", "focus", "fen", "category", "practiceSide", "example", "exampleNotes", "practiceGoal", "recallPlies"]
 lessons = [{k: s[k] for k in keep if k in s} for s in studies]
 
 # Basics: the coach tasks written in GuidedStudy.swift (goal checks run in the browser).
@@ -79,9 +79,10 @@ def parse_task(text, lesson_fen):
 
 
 by_id = {l["id"]: l for l in lessons}
+coach_tasks = {}
 for case in re.finditer(r'case "([\w-]+)":return \[(.*?)\n        \]', block, re.S):
     lesson = by_id.get(case.group(1))
-    if not lesson or lesson["phase"] != "Fundamentals":
+    if not lesson:
         continue
     tasks = []
     for item in re.split(r'\n\s*(?=\.init\()', case.group(2)):
@@ -90,8 +91,26 @@ for case in re.finditer(r'case "([\w-]+)":return \[(.*?)\n        \]', block, re
         task = parse_task(item, lesson["fen"])
         if task:
             tasks.append(task)
-    if tasks:
+    coach_tasks[lesson["id"]] = tasks
+    if tasks and lesson["phase"] == "Fundamentals":
         lesson["tasks"] = tasks
+
+# "Try alone" at the end of a lesson: its recall task, or (without one) a move of the lesson's own line.
+start = source.index("    var recallTask:CoachLessonTask? {")
+recall_block = source[start:source.index("        default:return nil", start)]
+for case in re.finditer(r'case "([\w-]+)":return (.*)', recall_block):
+    lesson = by_id.get(case.group(1))
+    if not lesson:
+        continue
+    body, tasks = case.group(2).strip(), coach_tasks.get(case.group(1), [])
+    ref = re.fullmatch(r'coachTasks(?:\[(\d+)\]|\.(first|last))', body)
+    if ref:
+        index = int(ref.group(1)) if ref.group(1) else 0 if ref.group(2) == "first" else -1
+        task = tasks[index] if tasks and -len(tasks) <= index < len(tasks) else None
+    else:
+        task = parse_task(body, lesson["fen"]) if body.startswith(".init(") else None
+    if task:
+        lesson["recall"] = task
 write("lessons.json", lessons)
 
 # Accepted alternatives: an offline Stockfish 18 search rates these moves at least as high
