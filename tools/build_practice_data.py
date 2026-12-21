@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the web app's practice courses and Road to 2000+ from the iOS app's bundled catalogues.
+"""Builds the web app's practice courses, opening courses and Road to 2000+ from the iOS app's bundled catalogues.
 
 Usage: tools/build_practice_data.py <path to square-force-ios/iOS/SquareForce>
 
@@ -269,5 +269,60 @@ write('practice/index.json', {
     'draws': len(draws['positions']), 'masters': sum(m['count'] for m in index), 'checkmates': len(mates), 'mateIds': mates,
     'road': len(json.load(open(os.path.join(OUT, 'road/traps.json')))['lessons'])})
 
+# ---------- Opening courses: the lines an opening lesson practises, per side ----------
+
+def route_allowed(definition, ref, color):
+    """The same checks OpeningCourse's loader makes before it offers a route."""
+    line, endpoint = definition.get('line') or [], definition.get('endpoint') or {}
+    if not line or not all(len(m) in (4, 5) for m in line):
+        return False
+    if (definition.get('extension') or {}).get('mode') == 'exact-history-saved-stockfish':
+        forcing = endpoint.get('complete') is True and (
+            (endpoint.get('kind') == 'mate' and endpoint.get('reason') == 'native-checkmate')
+            or (endpoint.get('kind') == 'forcing' and endpoint.get('reason') == 'prepared-material-payoff'))
+        limit = 50 if forcing else 40
+    else:
+        limit = 40 if endpoint.get('kind') == 'mate' else 28
+    if len(line) > limit:
+        return False
+    cue = ref.get('cuePly')
+    return cue is None or (0 < cue < len(line) and (cue - 1) % 2 == (1 if color == 'w' else 0))
+
+
+openings = load('OpeningCourses.json')
+if openings.get('version') == 2:
+    definitions = openings['definitions']
+    for record in openings['courses']:
+        if record['root'] != START:
+            continue
+        routes = {}
+        for color in ('w', 'b'):
+            seen, out = set(), []
+            for ref in record['routes'].get(color, []):
+                definition = definitions.get(ref['id'])
+                if not definition or definition['id'] != ref['id'] or ref['id'] in seen or not route_allowed(definition, ref, color):
+                    continue
+                seen.add(ref['id'])
+                endpoint = definition.get('endpoint') or {}
+                route = {'id': ref['id'], 'title': definition['title'], 'line': definition['line'], 'group': ref.get('group')}
+                route.update(pick(ref, ['cuePly', 'cue', 'introduction', 'conclusion', 'coreOrder']))
+                if ref.get('adjacent'):
+                    route['adjacent'] = True
+                if ref.get('isCore'):
+                    route['core'] = True
+                if ref.get('canonicalMain'):
+                    route['main'] = True
+                if endpoint.get('complete', endpoint.get('kind') == 'mate'):
+                    route['complete'] = True
+                if endpoint.get('planID'):
+                    route['plan'] = endpoint['planID']
+                out.append(route)
+            routes[color] = out
+        unavailable = {color: side['reason'] for color, side in (record.get('unavailableSides') or {}).items() if side.get('reason')}
+        sizes['openings/' + record['lessonID']] = write(f"openings/{record['lessonID']}.json",
+                                                        {'title': record['title'], 'routes': routes, 'unavailable': unavailable})
+
+
 for name, size in sizes.items():
     print(f'{name:28} {size / 1e6:6.2f} MB')
+
