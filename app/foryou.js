@@ -1,4 +1,4 @@
-// For you: practice from the player's own games, their week, and their openings.
+// For you: their week, habits, practice from the player's own games, spaced review, and their openings.
 import { html, useState, useEffect, useMemo, useStore, useStores, plural, shortDate, cx, wait, useData } from './lib.js';
 import { Board, Thumb } from './board.js';
 import { replay, applyUci, sanOf } from './chess.js';
@@ -10,7 +10,8 @@ import { MATE } from './review.js';
 import { AddGames, opponentOf, RESULT_WORD } from './library.js';
 import { BoardFrame } from './lesson.js';
 import { topOpenings, PHASES } from './learn.js';
-import { lessons as lessonProgress, ownPractice } from './progress.js';
+import { lessons as lessonProgress, ownPractice, mistakeReviews, dueReviews, answerReview, REVIEW_SESSION } from './progress.js';
+import { pro } from './account.js';
 
 export { ownPractice };
 
@@ -32,9 +33,71 @@ function Segments({ current }) {
 }
 export { Segments };
 
+const HABIT_KINDS = ['missedMate', 'allowedMate', 'lostPiece', 'missedPiece'];
+const HABIT_TITLES = { missedMate: 'Missed checkmate', allowedMate: 'Allowed checkmate', lostPiece: 'Left a piece in danger', missedPiece: 'Missed winning a piece' };
+const HABIT_HELP = { missedMate: 'lesson:pattern-backRankMate', allowedMate: 'course:kingDefense', lostPiece: 'course:beforeYouMove', missedPiece: 'lesson:pattern-hangingPiece' };
+const OPENING_PLIES = 24;
+
+/** The Opening lesson that teaches a game's opening family, if there is one. */
+export function openingLesson(lessons, name) {
+  return lessons?.find(l => l.phase === 'Opening' && name.toLowerCase().startsWith(l.title.toLowerCase().split(':')[0].replace(/’/g, "'")));
+}
+
+/** Once is no habit: at least 2 of 5 or more checked games. With 20 checked, how many of the last 10. */
+function habitOf(subject, marks) {
+  const count = marks.filter(Boolean).length;
+  if (count < 2 || marks.length < 5) return null;
+  return { ...subject, games: count, checked: marks.length, recent: marks.length >= 20 ? marks.slice(0, 10).filter(Boolean).length : null };
+}
+
+/** What keeps costing games, from finished reviews only: a kind of mistake, or one opening going wrong early. At most three. */
+export function habitList(list, reviews, lessons) {
+  const checked = list.filter(g => reviews[g.id]?.complete).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  const mistakes = checked.map(g => reviews[g.id].practice ?? []);
+  const kinds = HABIT_KINDS.map(kind => habitOf({ id: kind, kind, title: HABIT_TITLES[kind], help: HABIT_HELP[kind] }, mistakes.map(m => m.some(x => x.kind === kind))));
+  const families = new Map();
+  checked.forEach((game, index) => {
+    if (!game.opening) return;
+    const lesson = openingLesson(lessons, game.opening);
+    if (!lesson) return;
+    const key = lesson.id + '|' + game.color;
+    const entry = families.get(key) ?? { lesson, color: game.color, sample: game, marks: [] };
+    entry.marks.push(mistakes[index].some(m => m.kind !== 'missedWin' && m.ply < OPENING_PLIES));
+    families.set(key, entry);
+  });
+  const seen = new Set();
+  const openings = [...families.values()].map(e => habitOf({ id: e.lesson.id + e.color, family: e.lesson.title, color: e.color, sample: e.sample, title: 'Early mistakes in the ' + e.lesson.title, help: 'lesson:' + e.lesson.id }, e.marks))
+    .filter(Boolean).sort((a, b) => b.games - a.games).filter(h => !seen.has(h.help) && seen.add(h.help));
+  return [...kinds.filter(Boolean), ...openings].map((h, i) => [h, i]).sort((a, b) => b[0].games - a[0].games || a[1] - b[1]).map(([h]) => h).slice(0, 3);
+}
+const habitCovers = (habit, item) => item.mistake.kind !== 'missedWin' && (habit.kind ? item.mistake.kind === habit.kind
+  : item.game.color === habit.color && item.mistake.ply < OPENING_PLIES && item.game.opening?.toLowerCase().startsWith(habit.family.toLowerCase().split(':')[0]));
+
+function HabitRows({ habits, items, open, isPro }) {
+  const done = lessonProgress.get().done;
+  return html`<div class="card list">${habits.map((habit, index) => {
+    const own = open.filter(i => habitCovers(habit, i));
+    const shown = own[0] ?? items.find(i => habitCovers(habit, i));
+    const fen = habit.sample ? replay(habit.sample.root, habit.sample.moves.slice(0, 8)).fen() : shown ? replay(shown.game.root, shown.game.moves.slice(0, shown.mistake.ply)).fen() : undefined;
+    const [type, target] = habit.help.split(':');
+    const helpHref = type === 'lesson' ? '#/learn/lesson/' + target : '#/learn/practice/' + target;
+    // The lesson that helps until it is finished; then the player's own positions.
+    const locked = index > 0 && !isPro;
+    const href = locked ? '#/pro' : type === 'lesson' && !done[target] ? helpHref : own.length ? '#/foryou/mistakes/' + encodeURIComponent(own[0].id) : helpHref;
+    const side = habit.color ? (habit.color === 'w' ? 'White · ' : 'Black · ') : '';
+    const detail = `${side}${habit.games} of ${habit.checked}` + (isPro && habit.recent != null ? ` · last 10: ${habit.recent}` : ' checked games');
+    return html`<a href=${href}>
+      <div style="width:44px;flex:none"><${Thumb} fen=${fen} orientation=${habit.color ?? shown?.game.color ?? 'w'} /></div>
+      <div class="grow"><strong>${habit.title}</strong><div class="small muted">${detail}</div></div>
+      ${locked ? html`<span class="pro-tag">Pro</span>` : chevron}
+    </a>`;
+  })}</div>`;
+}
+
 export function ForYouPage() {
-  useStores(games, ownPractice, lessonProgress);
+  useStores(games, ownPractice, lessonProgress, mistakeReviews, pro);
   const { list, loaded, reviews } = games.get();
+  const { data: lessons } = useData('./data/lessons.json');
   const solved = ownPractice.get().solved;
   const items = useMemo(() => practiceItems(), [list, reviews]);
   const open = items.filter(i => !solved[i.id]);
@@ -52,9 +115,18 @@ export function ForYouPage() {
   const week = weekReport(list, reviews, solved);
   const openings = topOpenings(list).slice(0, 4);
   const reviewedCount = list.filter(g => reviews[g.id]?.complete).length;
+  const habits = habitList(list, reviews, lessons);
+  const due = dueReviews(items).slice(0, REVIEW_SESSION);
+  const isPro = pro.get().pro;
   return html`<div class="page">
     <h1 class="page-title">For you</h1>
     <${Segments} current="foryou" />
+    ${week ? html`<div class="card pad section stack" style="gap:6px"><strong>Your week</strong>
+      <div class="week">${week.map(row => html`<div><span class="muted small">${row.title}</span><b>${row.value}</b>${row.last != null ? html`<span class="tiny muted">Week before ${row.last}</span>` : null}</div>`)}</div></div>` : null}
+    ${habits.length ? html`<div class="section">
+      <div class="section-head"><h2>Your habits</h2></div>
+      <${HabitRows} habits=${habits} items=${items} open=${open} isPro=${isPro} />
+    </div>` : null}
     ${hero ? html`<div class="card feature section">
       <${Thumb} fen=${replay(hero.game.root, hero.game.moves.slice(0, hero.mistake.ply)).fen()} orientation=${hero.game.color} />
       <div class="text">
@@ -64,11 +136,15 @@ export function ForYouPage() {
       </div>
     </div>` : html`<div class="card pad section"><strong>${reviewedCount ? 'All caught up' : 'Checking your games'}</strong>
       <p class="small muted">${reviewedCount ? 'New mistakes from your next games come here.' : 'Positions from your games appear here as each game is checked.'}</p></div>`}
-    ${week ? html`<div class="card pad section stack" style="gap:6px"><strong>Your week</strong>
-      <div class="week">${week.map(row => html`<div><span class="muted small">${row.title}</span><b>${row.value}</b>${row.last != null ? html`<span class="tiny muted">Week before ${row.last}</span>` : null}</div>`)}</div></div>` : null}
-    ${open.length ? html`<div class="section">
+    ${due.length ? html`<div class="section">
+      <div class="section-head"><h2>Find them again</h2></div>
+      <div class="hscroll">${due.map(item => html`<a class="card mini-card" href=${'#/foryou/review/' + encodeURIComponent(item.id)}>
+        <${Thumb} fen=${replay(item.game.root, item.game.moves.slice(0, item.mistake.ply)).fen()} orientation=${item.game.color} />
+        <strong>${mistakeWords(item.mistake, item.game).title}</strong><span>${shortDate(item.game.date)}</span></a>`)}</div>
+    </div>` : null}
+    ${open.length > 1 ? html`<div class="section">
       <div class="section-head"><h2>Your mistakes</h2><a href="#/foryou/mistakes">All ${icons.chevron && html`<span style="display:inline-block;width:12px;height:12px;vertical-align:-1px">${icons.chevron}</span>`}</a></div>
-      <div class="hscroll">${open.slice(0, 12).map(item => {
+      <div class="hscroll">${open.slice(1, 13).map(item => {
         const w = mistakeWords(item.mistake, item.game);
         return html`<a class="card mini-card" href=${'#/foryou/mistakes/' + encodeURIComponent(item.id)}>
           <${Thumb} fen=${replay(item.game.root, item.game.moves.slice(0, item.mistake.ply)).fen()} orientation=${item.game.color} />
@@ -155,14 +231,29 @@ export function MistakesPage({ id }) {
   return html`<${PracticeSession} queue=${queue} />`;
 }
 
-function PracticeSession({ queue }) {
+/** Solved positions that are due again, starting with the one chosen. */
+export function FindAgainPage({ id }) {
+  useStores(games, ownPractice);
+  const [queue, setQueue] = useState(null);
+  useEffect(() => {
+    if (!games.get().loaded || queue) return;
+    const due = dueReviews(practiceItems()).slice(0, REVIEW_SESSION);
+    const start = Math.max(0, due.findIndex(i => i.id === id));
+    setQueue([...due.slice(start), ...due.slice(0, start)]);
+  }, [games.get().loaded]);
+  if (!queue) return html`<div class="page"><${TitleBar} title="Find them again" backTo="/foryou" /></div>`;
+  if (!queue.length) return html`<div class="page"><${TitleBar} title="Find them again" backTo="/foryou" /><p class="empty">Nothing is due today. Solved positions come back the next day, then after 3, 7 and 30 days.</p></div>`;
+  return html`<${PracticeSession} queue=${queue} review=${true} />`;
+}
+
+function PracticeSession({ queue, review = false }) {
   const [index, setIndex] = useState(0);
   const item = queue[index];
   const next = () => (index + 1 < queue.length ? setIndex(index + 1) : go('/foryou'));
-  return html`<${OwnPosition} key=${item.id} item=${item} position=${`${index + 1} of ${queue.length}`} onNext=${next} onPrevious=${index ? () => setIndex(index - 1) : null} />`;
+  return html`<${OwnPosition} key=${item.id} item=${item} review=${review} position=${`${index + 1} of ${queue.length}`} onNext=${next} onPrevious=${index ? () => setIndex(index - 1) : null} />`;
 }
 
-function OwnPosition({ item, position, onNext, onPrevious }) {
+function OwnPosition({ item, review, position, onNext, onPrevious }) {
   const { game, mistake, frame } = item;
   const root = game.root, before = game.moves.slice(0, mistake.ply);
   const startFen = replay(root, before).fen();
@@ -172,6 +263,7 @@ function OwnPosition({ item, position, onNext, onPrevious }) {
   const [phase, setPhase] = useState('play'); // play | checking | wrong | solved
   const [coach, setCoach] = useState({ title: words.headline, text: `You played ${sanOf(startFen, played)}. Can you find a better move?` });
   const [hint, setHint] = useState(0);
+  const [missed, setMissed] = useState(false);
   const best = frame?.lines?.[0];
   const fen = replay(startFen, moves).fen();
   const sign = game.color === 'w' ? 1 : -1;
@@ -194,11 +286,13 @@ function OwnPosition({ item, position, onNext, onPrevious }) {
       const line = (frame.lines.find(l => l.move === uci)?.pv ?? [uci]).slice(0, 5);
       setPhase('solved');
       setCoach({ title: 'Correct', text: words.solved, tone: 'good' });
+      if (review) answerReview(item.id, missed ? 'missed' : hint ? 'hinted' : 'clean');
       ownPractice.set({ ...ownPractice.get(), solved: { ...ownPractice.get().solved, [item.id]: ownPractice.get().solved[item.id] ?? new Date().toISOString() } });
       for (let i = 1; i < line.length; i++) { await wait(700); setMoves(line.slice(0, i + 1)); }
       return;
     }
     setPhase('wrong');
+    setMissed(true);
     ownPractice.set({ ...ownPractice.get(), tried: { ...ownPractice.get().tried, [item.id]: new Date().toISOString() } });
     setCoach({ title: uci === played ? 'That’s the game move' : 'Not this one', text: 'Look again and try another move.', tone: 'bad' });
     await wait(1100);
@@ -206,7 +300,7 @@ function OwnPosition({ item, position, onNext, onPrevious }) {
   }
   const arrows = hint >= 2 && phase === 'play' && best ? [{ from: best.move.slice(0, 2), to: best.move.slice(2, 4), color: 'hint' }] : [];
   const highlights = hint === 1 && phase === 'play' && best ? { [best.move.slice(0, 2)]: 'rgba(242, 169, 59, 0.55)' } : {};
-  return html`<${BoardFrame} title="Your mistakes" backTo="/foryou"
+  return html`<${BoardFrame} title=${review ? 'Find them again' : 'Your mistakes'} backTo="/foryou"
     board=${html`<${Board} fen=${fen} orientation=${game.color} movable=${phase === 'play' ? game.color : null} onMove=${move}
       lastMove=${moves.length ? moves[moves.length - 1] : before[before.length - 1]} arrows=${arrows} highlights=${highlights} label="Practice board" />`}
     side=${html`<div class="spread row small muted"><button class="btn small quiet" onClick=${onPrevious} disabled=${!onPrevious}>Previous</button><span>${position}</span><button class="btn small quiet" onClick=${onNext}>Next</button></div>
@@ -215,7 +309,7 @@ function OwnPosition({ item, position, onNext, onPrevious }) {
       <div class="board-actions">
         ${phase === 'solved'
           ? html`<button class="btn primary" onClick=${onNext}>Next</button>`
-          : html`<button class="btn" onClick=${async () => { setHint(2); setPhase('solved'); setCoach({ title: 'Solution', text: words.solved }); const line = best.pv.slice(0, 5); for (let i = 0; i < line.length; i++) { setMoves(line.slice(0, i + 1)); await wait(700); } }} disabled=${phase !== 'play' || !best}>Solution</button>
+          : html`<button class="btn" onClick=${async () => { if (review) answerReview(item.id, 'missed'); setHint(2); setPhase('solved'); setCoach({ title: 'Solution', text: words.solved }); const line = best.pv.slice(0, 5); for (let i = 0; i < line.length; i++) { setMoves(line.slice(0, i + 1)); await wait(700); } }} disabled=${phase !== 'play' || !best}>Solution</button>
             <button class="btn" onClick=${() => setHint(h => Math.min(2, h + 1))} disabled=${phase !== 'play' || hint >= 2}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>
             <button class="btn" onClick=${onNext}>Skip</button>`}
       </div>

@@ -146,6 +146,39 @@ export function streakDays() {
 
 /** Own-game practice: '<game id>:<ply>' → date solved; tried keeps a miss so it comes back first. */
 export const ownPractice = persisted('ownPractice', { solved: {}, tried: {} });
+
+/**
+ * Spaced review of solved own mistakes, as flashcards on iPhone: back the next day, then 3, 7 and 30 days after
+ * each clean answer. A hint brings it back one step sooner; a wrong move or the solution starts it over at one day.
+ * The fourth clean answer retires it. Kept in this browser, as on the phone.
+ */
+export const REVIEW_GAPS = [1, 3, 7, 30];
+export const REVIEW_SESSION = 10;
+export const mistakeReviews = persisted('mistakeReviews', { cards: {} });
+const addDays = (day, count) => { const date = new Date(day + 'T00:00'); date.setDate(date.getDate() + count); return localDay(date); };
+function reviewCard(id) {
+  const saved = mistakeReviews.get().cards[id];
+  if (saved) return saved;
+  const solved = ownPractice.get().solved[id];
+  return solved ? { step: 0, due: addDays(localDay(new Date(solved)), REVIEW_GAPS[0]), reviews: 0, misses: 0 } : null;
+}
+/** Solved positions due today, the longest waiting first. */
+export function dueReviews(items) {
+  const today = localDay();
+  return items.map(item => ({ item, card: item.mistake.kind === 'missedWin' ? null : reviewCard(item.id) }))
+    .filter(({ card }) => card && card.step < REVIEW_GAPS.length && card.due <= today)
+    .sort((a, b) => a.card.due.localeCompare(b.card.due)).map(({ item }) => item);
+}
+/** outcome: 'clean', 'hinted' or 'missed'. */
+export function answerReview(id, outcome) {
+  const card = { ...(reviewCard(id) ?? { step: 0, reviews: 0, misses: 0 }) };
+  card.reviews++; card.last = outcome; card.answeredAt = new Date().toISOString();
+  if (outcome === 'clean') card.step++;
+  else if (outcome === 'hinted') card.step = Math.max(0, card.step - 1);
+  else { card.step = 0; card.misses++; }
+  if (card.step < REVIEW_GAPS.length) card.due = addDays(localDay(), REVIEW_GAPS[card.step]);
+  mistakeReviews.set({ cards: { ...mistakeReviews.get().cards, [id]: card } });
+}
 /**
  * Practice courses and Road to 2000+: '<course>:<id>' → date solved (no help) or finished at all.
  * coins: Grandmasters' best coins per position. Course keys are the apps' allowance keys:
