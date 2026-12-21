@@ -1,6 +1,6 @@
 // Puzzles, Checkmates and Puzzle Rush. Rules follow the apps (`PuzzleProgress`, `PuzzleSprintModel`).
 import { html, useState, useEffect, useRef, useMemo, useStore, loadJSON, useData, wait, cx, plural } from './lib.js';
-import { Board } from './board.js';
+import { Board, Thumb } from './board.js';
 import { replay, applyUci, sanOf } from './chess.js';
 import { TitleBar, Coach, icons, openDialog, closeDialog, go } from './ui.js';
 import { puzzles as progress, puzzlesToday, recordPuzzle, notePuzzle, finishRush, rushRounds, rushBest, LIMITS } from './progress.js';
@@ -64,7 +64,10 @@ export function nextPuzzle(all, { difficulty = 'Adaptive', theme = null, excludi
  * the replies come by themselves. Any move that gives checkmate solves a mating puzzle.
  */
 function usePuzzle(puzzle, { single = false, onResolved } = {}) {
-  const [moves, setMoves] = useState([]);
+  // Moves belong to the puzzle they were played in: a late answer replay never lands on the next puzzle.
+  const [held, setHeld] = useState({ id: null, list: [] });
+  const moves = held.id === puzzle?.id ? held.list : [];
+  const setMoves = list => setHeld({ id: puzzle?.id, list });
   const [showSetup, setShowSetup] = useState(Boolean(puzzle?.setup));
   const [phase, setPhase] = useState('intro');
   const [temp, setTemp] = useState(null);
@@ -337,7 +340,7 @@ export function RushPage() {
     },
   });
 
-  if (review) return html`<${RushReview} all=${all} entries=${review} onClose=${() => setReview(null)} />`;
+  if (review) return html`<${RushReview} all=${all} entries=${review.entries ?? review} start=${review.start ?? 0} onClose=${() => setReview(null)} />`;
   if (phase === 'ready' || phase === 'countdown') {
     const rounds = rushRounds();
     return html`<div class="page">
@@ -359,19 +362,30 @@ export function RushPage() {
     </div>`;
   }
   if (phase === 'finished' && round) {
+    const decided = round.puzzles.filter(e => e.outcome !== 'Unfinished');
+    const misses = round.puzzles.filter(e => e.outcome === 'Missed');
+    const longest = round.puzzles.reduce((c, e) => { const run = e.outcome === 'Solved' ? c.run + 1 : e.outcome === 'Missed' ? 0 : c.run; return { run, best: Math.max(c.best, run) }; }, { run: 0, best: 0 }).best;
+    const accuracyText = round.correct + round.missed ? Math.round(round.correct / (round.correct + round.missed) * 100) + '%' : '—';
+    const per = round.correct ? (round.solvingSeconds / round.correct).toFixed(1) + ' s' : '—';
+    const shownCards = misses.length ? misses : decided;
+    const reviewFrom = id => setReview({ entries: round.puzzles, start: Math.max(0, decided.findIndex(e => e.id === id)) });
     return html`<div class="page">
       <${TitleBar} title="Puzzle Rush" backTo="/learn" />
-      <div class="rush-ready">
-        <p class="muted">${round.ending}</p>
+      <div class="card pad rush-result">
+        ${round.isNewBest ? html`<span class="record-pill">🏆 New best</span>` : html`<strong class="rush-ending">${round.ending === 'Time’s up' ? 'Time’s up' : 'Round ended'}</strong>`}
         <div class="rush-score">${round.correct}</div>
-        <p><strong>${round.isNewBest ? (round.first ? 'Your first personal best' : 'New personal best') : `Best ${rushBest()}`}</strong></p>
-        ${round.encouragement ? html`<p class="small muted">${round.encouragement}</p>` : null}
-        <div class="stat-grid"><div class="stat"><b>${round.correct}</b><span>Solved</span></div><div class="stat"><b>${round.missed}</b><span>Missed</span></div></div>
-        <div class="row" style="gap:10px;justify-content:center;margin-top:16px">
-          ${round.puzzles.length ? html`<button class="btn" onClick=${() => setReview(round.puzzles)}>Review puzzles</button>` : null}
-          <button class="btn primary" onClick=${start}>Play again</button>
-        </div>
+        <p class="small muted" style="margin-top:-6px">solved in ${DURATION} seconds</p>
+        <div class="stat-grid"><div class="stat"><b>${accuracyText}</b><span>Accuracy</span></div><div class="stat"><b>${longest}</b><span>Longest run</span></div><div class="stat"><b>${per}</b><span>Per puzzle</span></div></div>
+        ${round.isNewBest ? html`<p class="small muted">${round.first ? 'Your first personal best.' : 'New personal best.'}</p>` : round.encouragement ? html`<p class="small muted">${round.encouragement}</p>` : null}
+        ${!['Time’s up', 'Round ended'].includes(round.ending) ? html`<p class="small muted">${round.ending}</p>` : null}
       </div>
+      ${decided.length ? html`<div class="section">
+        <div class="section-head spread"><h2>${misses.length === 0 ? 'No misses' : misses.length === 1 ? 'Fix this one' : `Fix these ${misses.length}`}</h2>
+          <button class="btn small quiet" aria-label="Review all puzzles" onClick=${() => setReview({ entries: round.puzzles, start: 0 })}>Review ›</button></div>
+        <div class="rush-cards">${shownCards.map(e => { const p = all.find(x => x.id === e.id); return p ? html`<button class="card rush-card" onClick=${() => reviewFrom(e.id)}>
+          <${Thumb} fen=${p.fen} orientation=${p.fen.split(' ')[1]} /><strong>Puzzle ${round.puzzles.findIndex(x => x.id === e.id) + 1}</strong><span class="tiny muted">Rating ${p.rating.toLocaleString()}</span></button>` : null; })}</div>
+      </div>` : null}
+      <button class="btn primary wide section" onClick=${start}>Play again</button>
     </div>`;
   }
   if (!player) return null;
@@ -406,9 +420,9 @@ function encouragement(rounds, round) {
   return lines.length ? lines.join(' ') : null;
 }
 
-function RushReview({ all, entries, onClose }) {
+function RushReview({ all, entries, start = 0, onClose }) {
   const list = entries.filter(e => e.outcome !== 'Unfinished');
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(start);
   const entry = list[index];
   const puzzle = all.find(p => p.id === entry?.id);
   const [ply, setPly] = useState(0);
