@@ -1,0 +1,1906 @@
+[
+  {
+    "id": "video-0301",
+    "youtubeId": "yHb6RmkT7Eg",
+    "language": "pt",
+    "shortTitle": "Objetivo do jogo",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 301,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=yHb6RmkT7Eg",
+    "title": "Xadrez - Objetivo do Jogo # 1",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 65
+  },
+  {
+    "id": "video-0302",
+    "youtubeId": "0M1-OrbcGFM",
+    "language": "pt",
+    "shortTitle": "O tabuleiro",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 302,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=0M1-OrbcGFM",
+    "title": "Xadrez - Tabuleiro # 2",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 231
+  },
+  {
+    "id": "video-0303",
+    "youtubeId": "LEEIIQ5VUO8",
+    "language": "pt",
+    "shortTitle": "As peças",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 303,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=LEEIIQ5VUO8",
+    "title": "Xadrez - Nome das Peças # 3",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 246
+  },
+  {
+    "id": "video-0304",
+    "youtubeId": "IEtDYdYuhjY",
+    "language": "pt",
+    "shortTitle": "Movimentos: rei e dama",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 304,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=IEtDYdYuhjY",
+    "title": "Xadrez - Movimentos e capturas  - Rei e Dama # 4",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 417
+  },
+  {
+    "id": "video-0305",
+    "youtubeId": "D3IGDDPfXQg",
+    "language": "pt",
+    "shortTitle": "Xeque e xeque-mate",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 305,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=D3IGDDPfXQg",
+    "title": "Xadrez - Xeque e Xeque-mate # 5",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 339
+  },
+  {
+    "id": "video-0306",
+    "youtubeId": "_JymugJnKvY",
+    "language": "pt",
+    "shortTitle": "Movimentos: torre e bispo",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 306,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=_JymugJnKvY",
+    "title": "Xadrez - Movimentos e capturas de Torre e Bispo # 6",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 515
+  },
+  {
+    "id": "video-0307",
+    "youtubeId": "F2TZcgjtM5g",
+    "language": "pt",
+    "shortTitle": "Movimentos: cavalo",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 307,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=F2TZcgjtM5g",
+    "title": "Xadrez - Movimentos e capturas do Cavalo # 7",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 397
+  },
+  {
+    "id": "video-0308",
+    "youtubeId": "5p2zgOe5Q50",
+    "language": "pt",
+    "shortTitle": "Movimentos: peão",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 308,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=5p2zgOe5Q50",
+    "title": "Xadrez - Movimento e captura do Peão # 8",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 404
+  },
+  {
+    "id": "video-0309",
+    "youtubeId": "LUDqcgY6Tkc",
+    "language": "pt",
+    "shortTitle": "Como sair do xeque",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 309,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=LUDqcgY6Tkc",
+    "title": "Xadrez - As três formas de resolver o xeque # 9",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 385
+  },
+  {
+    "id": "video-0310",
+    "youtubeId": "LE7mV-yX8w0",
+    "language": "pt",
+    "shortTitle": "Promoção de peão",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 310,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=LE7mV-yX8w0",
+    "title": "Xadrez - Promoção do Peão # 12",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 290
+  },
+  {
+    "id": "video-0311",
+    "youtubeId": "-9K18pcFs0o",
+    "language": "pt",
+    "shortTitle": "Captura en passant",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 311,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=-9K18pcFs0o",
+    "title": "Xadrez - En Passant # 13",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 326
+  },
+  {
+    "id": "video-0312",
+    "youtubeId": "EIovisjFkxc",
+    "language": "pt",
+    "shortTitle": "O roque",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 312,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=EIovisjFkxc",
+    "title": "Xadrez - Roque # 14",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 191
+  },
+  {
+    "id": "video-0313",
+    "youtubeId": "1bvIXsYNe5M",
+    "language": "pt",
+    "shortTitle": "Cinco requisitos para rocar",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 313,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=1bvIXsYNe5M",
+    "title": "Xadrez - Os 5 requisitos para fazer o Roque # 15",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 376
+  },
+  {
+    "id": "video-0314",
+    "youtubeId": "HGxL83yfkf4",
+    "language": "pt",
+    "shortTitle": "O relógio de xadrez",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 314,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=HGxL83yfkf4",
+    "title": "Xadrez - Relógio de Xadrez # 17",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 323
+  },
+  {
+    "id": "video-0315",
+    "youtubeId": "87HLdIVCJQE",
+    "language": "pt",
+    "shortTitle": "As cinco formas de empate",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 315,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=87HLdIVCJQE",
+    "title": "Xadrez - Os 5 casos de Empate # 18",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 566
+  },
+  {
+    "id": "video-0316",
+    "youtubeId": "rx-QzMUH_q8",
+    "language": "pt",
+    "shortTitle": "Notação algébrica",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 316,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=rx-QzMUH_q8",
+    "title": "Xadrez - Notação Algébrica # 19",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 1417
+  },
+  {
+    "id": "video-0317",
+    "youtubeId": "J4_EJUpy-rc",
+    "language": "pt",
+    "shortTitle": "Mate da Ópera",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 317,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=J4_EJUpy-rc",
+    "title": "Xadrez - Mate da Ópera # 20",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 623
+  },
+  {
+    "id": "video-0318",
+    "youtubeId": "YHCgZyUBHTw",
+    "language": "pt",
+    "shortTitle": "Princípios de abertura",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 318,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=YHCgZyUBHTw",
+    "title": "Xadrez - Princípios da Abertura # 21",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 459
+  },
+  {
+    "id": "video-0319",
+    "youtubeId": "y7uKXn47Qs4",
+    "language": "pt",
+    "shortTitle": "Peões: passados e fracos",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 319,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=y7uKXn47Qs4",
+    "title": "Xadrez - Peão: Passado, Isolado, Dobrado e Atrasado # 29",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 217
+  },
+  {
+    "id": "video-0320",
+    "youtubeId": "GLuR7gF2AzU",
+    "language": "pt",
+    "shortTitle": "Ataque duplo",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 320,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=GLuR7gF2AzU",
+    "title": "Xadrez - Ataque Duplo # 30",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 728
+  },
+  {
+    "id": "video-0321",
+    "youtubeId": "fmqXmo-fxjI",
+    "language": "pt",
+    "shortTitle": "Xeque a descoberto",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 321,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=fmqXmo-fxjI",
+    "title": "Xadrez - Xeque Descoberto # 31",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 345
+  },
+  {
+    "id": "video-0322",
+    "youtubeId": "lgVYvHN0p6Y",
+    "language": "pt",
+    "shortTitle": "Cravada",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 322,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=lgVYvHN0p6Y",
+    "title": "Xadrez - Cravada # 32",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 685
+  },
+  {
+    "id": "video-0323",
+    "youtubeId": "OUYxqsZ5uPQ",
+    "language": "pt",
+    "shortTitle": "Raio X",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 323,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=OUYxqsZ5uPQ",
+    "title": "Xadrez - Raio X # 33",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 372
+  },
+  {
+    "id": "video-0324",
+    "youtubeId": "tQh9SVaSPVg",
+    "language": "pt",
+    "shortTitle": "Desvio",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "priority": 324,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=tQh9SVaSPVg",
+    "title": "Xadrez - Desvio # 34",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 675
+  },
+  {
+    "id": "video-0325",
+    "youtubeId": "fWtPdK8oXH4",
+    "language": "pt",
+    "shortTitle": "Atração",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 325,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=fWtPdK8oXH4",
+    "title": "Xadrez - Atração # 35",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 943
+  },
+  {
+    "id": "video-0326",
+    "youtubeId": "vcsVUU8FFKY",
+    "language": "pt",
+    "shortTitle": "Interceptação",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 326,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=vcsVUU8FFKY",
+    "title": "Xadrez - Interceptação # 36",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 654
+  },
+  {
+    "id": "video-0327",
+    "youtubeId": "Lt9rqZW8ow4",
+    "language": "pt",
+    "shortTitle": "Peça sobrecarregada",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 327,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=Lt9rqZW8ow4",
+    "title": "Xadrez - Peça Sobrecarregada # 37",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 611
+  },
+  {
+    "id": "video-0328",
+    "youtubeId": "TWNuqlwdN_g",
+    "language": "pt",
+    "shortTitle": "Sacrifício",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 328,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=TWNuqlwdN_g",
+    "title": "Xadrez - Sacrifício # 38",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 691
+  },
+  {
+    "id": "video-0329",
+    "youtubeId": "a-IilCBSpCM",
+    "language": "pt",
+    "shortTitle": "Princípios do meio-jogo",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 329,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=a-IilCBSpCM",
+    "title": "Xadrez - Princípios do Meio Jogo # 39",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 253
+  },
+  {
+    "id": "video-0330",
+    "youtubeId": "saBytqe16Ts",
+    "language": "pt",
+    "shortTitle": "Moinho de vento",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 330,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=saBytqe16Ts",
+    "title": "Xadrez - Moinho de Vento # 59",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 453
+  },
+  {
+    "id": "video-0331",
+    "youtubeId": "1jH5eVIkX0w",
+    "language": "pt",
+    "shortTitle": "Eliminação do defensor",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 331,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=1jH5eVIkX0w",
+    "title": "Xadrez - Eliminando o defensor # 60",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 453
+  },
+  {
+    "id": "video-0332",
+    "youtubeId": "WXj1KFwgINU",
+    "language": "pt",
+    "shortTitle": "Lance intermediário",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 332,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=WXj1KFwgINU",
+    "title": "Xadrez - Lance Intermediário # 68",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 545
+  },
+  {
+    "id": "video-0333",
+    "youtubeId": "-9GlC_nboNQ",
+    "language": "pt",
+    "shortTitle": "Xeque duplo",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 333,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=-9GlC_nboNQ",
+    "title": "Xadrez - Duplo xeque # 69",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 562
+  },
+  {
+    "id": "video-0334",
+    "youtubeId": "4S8SFVlpaBM",
+    "language": "pt",
+    "shortTitle": "Demolir a estrutura de peões",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 334,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=4S8SFVlpaBM",
+    "title": "A demolição da estrutura de peões # 70",
+    "channelId": "xadrez-prof-ailton",
+    "channelName": "Xadrez Prof. Ailton",
+    "durationSeconds": 772
+  },
+  {
+    "id": "video-0335",
+    "youtubeId": "JoWG9csFTPA",
+    "language": "pt",
+    "shortTitle": "Mate da escadinha",
+    "topics": [
+      "checkmating-patterns",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 335,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=JoWG9csFTPA",
+    "title": "Xeque Mate da ESCADINHA | Xadrez para iniciantes",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 288
+  },
+  {
+    "id": "video-0336",
+    "youtubeId": "g57ifvh_PqM",
+    "language": "pt",
+    "shortTitle": "Finais de peões na prática 1",
+    "topics": [
+      "pawn-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 336,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=g57ifvh_PqM",
+    "title": "FINAIS DE PEÕES NA PRÁTICA! - Xadrez para iniciantes",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 1329
+  },
+  {
+    "id": "video-0337",
+    "youtubeId": "W18AlwGz67Q",
+    "language": "pt",
+    "shortTitle": "Finais de peões na prática 2",
+    "topics": [
+      "pawn-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 337,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=W18AlwGz67Q",
+    "title": "Finais de peões na prática  #2",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 495
+  },
+  {
+    "id": "video-0338",
+    "youtubeId": "Sex8J8doz1I",
+    "language": "pt",
+    "shortTitle": "100 finais 1: regra do quadrado",
+    "topics": [
+      "pawn-endgames",
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 338,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=Sex8J8doz1I",
+    "title": "Você conhece a regra do quadrado? - 100 finais que você precisa saber #1",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 1098
+  },
+  {
+    "id": "video-0339",
+    "youtubeId": "W_F8YDO1VBE",
+    "language": "pt",
+    "shortTitle": "100 finais 2: rei ou peão?",
+    "topics": [
+      "pawn-endgames",
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 339,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=W_F8YDO1VBE",
+    "title": "Avançar o rei ou o peão??? Conceito importante! - 100 finais #2",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 665
+  },
+  {
+    "id": "video-0340",
+    "youtubeId": "9sD8du487xg",
+    "language": "pt",
+    "shortTitle": "100 finais 3: um empate teórico",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 340,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=9sD8du487xg",
+    "title": "esse final SEMPRE empata! 100 finais #3",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 258
+  },
+  {
+    "id": "video-0341",
+    "youtubeId": "JNWunvxdA-E",
+    "language": "pt",
+    "shortTitle": "100 finais 4: torre contra bispo",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 341,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=JNWunvxdA-E",
+    "title": "Rei e torre ganha de rei e bispo??? - 100finais #4",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 721
+  },
+  {
+    "id": "video-0342",
+    "youtubeId": "uphEqbcHBN0",
+    "language": "pt",
+    "shortTitle": "100 finais 5: torre contra cavalo",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 342,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=uphEqbcHBN0",
+    "title": "Esse final é perdido? Rei e torre vs Rei e cavalo - 100Finais #5",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 861
+  },
+  {
+    "id": "video-0343",
+    "youtubeId": "Dwz3fcyx9vg",
+    "language": "pt",
+    "shortTitle": "100 finais 6: a defesa correta",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 343,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=Dwz3fcyx9vg",
+    "title": "Só empata se jogar dessa forma! - 100 Finais #6",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 552
+  },
+  {
+    "id": "video-0344",
+    "youtubeId": "HZ_LROvJQtw",
+    "language": "pt",
+    "shortTitle": "100 finais 7: peão na sétima",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 344,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=HZ_LROvJQtw",
+    "title": "Ainda dá pra ganhar contra o peão na sétima? finais 100 finais #7",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 594
+  },
+  {
+    "id": "video-0345",
+    "youtubeId": "jKPoNFER3OI",
+    "language": "pt",
+    "shortTitle": "100 finais 8: um final raro",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 345,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=jKPoNFER3OI",
+    "title": "Você vai jogar 50 anos e esse final nunca vai acontecer... - 100 finais  #8",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 1245
+  },
+  {
+    "id": "video-0346",
+    "youtubeId": "fsvqsSauitY",
+    "language": "pt",
+    "shortTitle": "100 finais 9: derrota inevitável?",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 346,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=fsvqsSauitY",
+    "title": "Derrota certa nesse final? 100 finais #9",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 580
+  },
+  {
+    "id": "video-0347",
+    "youtubeId": "M8Y6QcYv2-8",
+    "language": "pt",
+    "shortTitle": "100 finais 10: dama contra torre",
+    "topics": [
+      "queen-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 347,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=M8Y6QcYv2-8",
+    "title": "Final de Dama vs torre contra o Stockfish - 100finais #10",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 623
+  },
+  {
+    "id": "video-0348",
+    "youtubeId": "0rSjfyOCK7o",
+    "language": "pt",
+    "shortTitle": "100 finais 11: dois peões ou torre?",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 348,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=0rSjfyOCK7o",
+    "title": "Dois peões ou uma torre? quem vence???  - 100finais #11",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 545
+  },
+  {
+    "id": "video-0349",
+    "youtubeId": "0Fho3upXAoA",
+    "language": "pt",
+    "shortTitle": "100 finais 12: torre e peões",
+    "topics": [
+      "rook-endgames",
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 349,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=0Fho3upXAoA",
+    "title": "Cálculos pesados no final de torre e peões - 100Finais #12",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 547
+  },
+  {
+    "id": "video-0350",
+    "youtubeId": "zTVbGh2aOBg",
+    "language": "pt",
+    "shortTitle": "100 finais 13: bispos e peão",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 350,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=zTVbGh2aOBg",
+    "title": "Como ganhar esse final de bispos e peão!? - 100finais #13",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 684
+  },
+  {
+    "id": "video-0351",
+    "youtubeId": "KVB7-mdWyNY",
+    "language": "pt",
+    "shortTitle": "100 finais 14: o lance correto",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 351,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=KVB7-mdWyNY",
+    "title": "Qual é o lance correto? (conceitualmente ÚNICO) - 100finais #14",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 497
+  },
+  {
+    "id": "video-0352",
+    "youtubeId": "iq5LUUK0tDA",
+    "language": "pt",
+    "shortTitle": "100 finais 15: aprender um novo final",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 352,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=iq5LUUK0tDA",
+    "title": "Primeira vez que vejo esse final, vamos aprender juntos! - 100finais #15",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 487
+  },
+  {
+    "id": "video-0353",
+    "youtubeId": "j0zzhlNdlns",
+    "language": "pt",
+    "shortTitle": "100 finais 17: o único lance",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 353,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=j0zzhlNdlns",
+    "title": "Não é tão fácil quanto parece! SÓ UM lance ganha  - 100finais #17",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 392
+  },
+  {
+    "id": "video-0354",
+    "youtubeId": "t4JhUDF9ZRc",
+    "language": "pt",
+    "shortTitle": "100 finais 18: zugzwang",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 354,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=t4JhUDF9ZRc",
+    "title": "A importância de entender o ZUG!!! - 100 finais #18",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 502
+  },
+  {
+    "id": "video-0355",
+    "youtubeId": "ly96JX3OZzM",
+    "language": "pt",
+    "shortTitle": "100 finais 19: dois peões a mais",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 355,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=ly96JX3OZzM",
+    "title": "DOIS PEÕES A MAIS AINDA EMPATA??? - 100Finais #19",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 1133
+  },
+  {
+    "id": "video-0356",
+    "youtubeId": "nCorZEyN92k",
+    "language": "pt",
+    "shortTitle": "100 finais 20: conter peões passados",
+    "topics": [
+      "pawn-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 356,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=nCorZEyN92k",
+    "title": "Quem segura os peões passados? - 100Finais #20",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 546
+  },
+  {
+    "id": "video-0357",
+    "youtubeId": "i6t1kYSJWZA",
+    "language": "pt",
+    "shortTitle": "A posição de Philidor",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 357,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=i6t1kYSJWZA",
+    "title": "Final de Philidor um dos mais IMPORTANTES do Xadrez!",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 356
+  },
+  {
+    "id": "video-0358",
+    "youtubeId": "xv_DAnK_khE",
+    "language": "pt",
+    "shortTitle": "A posição de Lucena",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 358,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=xv_DAnK_khE",
+    "title": "Você conhece a posição de LUCENA?",
+    "channelId": "gm-krikor",
+    "channelName": "GM Krikor",
+    "durationSeconds": 1762
+  },
+  {
+    "id": "video-0359",
+    "youtubeId": "9bCmH09jXDs",
+    "language": "pt",
+    "shortTitle": "Como começar uma partida",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 359,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=9bCmH09jXDs",
+    "title": "Curso de Xadrez 2.2 Como iniciar uma partida de Xadrez - Abertura",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 836
+  },
+  {
+    "id": "video-0360",
+    "youtubeId": "P7NWXmgy1UM",
+    "language": "pt",
+    "shortTitle": "Esquemas de mate 1: dama",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 360,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=P7NWXmgy1UM",
+    "title": "Curso de Xadrez 2.4 Esquemas de Mate - parte 1 Dama",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 797
+  },
+  {
+    "id": "video-0361",
+    "youtubeId": "y7x25s0Q4lg",
+    "language": "pt",
+    "shortTitle": "Esquemas de mate 2",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 361,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=y7x25s0Q4lg",
+    "title": "Curso de Xadrez 2.6 Esquemas de Mate 2",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 1291
+  },
+  {
+    "id": "video-0362",
+    "youtubeId": "ePuQ_gmNMN8",
+    "language": "pt",
+    "shortTitle": "Esquemas de mate 3",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 362,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=ePuQ_gmNMN8",
+    "title": "Curso de Xadrez 2.8 Esquemas de Mate3",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 910
+  },
+  {
+    "id": "video-0363",
+    "youtubeId": "xlIGHqRTawM",
+    "language": "pt",
+    "shortTitle": "Esquemas de mate: aula 2.9",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 363,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=xlIGHqRTawM",
+    "title": "Curso de Xadrez - 2.9 Esquemas de Mate",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 419
+  },
+  {
+    "id": "video-0364",
+    "youtubeId": "ReItKUvCiog",
+    "language": "pt",
+    "shortTitle": "Atividade das peças",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 364,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=ReItKUvCiog",
+    "title": "Curso de Xadrez - 4.1 Ação das Peças",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 481
+  },
+  {
+    "id": "video-0365",
+    "youtubeId": "7wQdN4dOvgA",
+    "language": "pt",
+    "shortTitle": "Desenvolvimento das peças",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 365,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=7wQdN4dOvgA",
+    "title": "Curso de Xadrez - 4.2   Desenvolvimento das Peças",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 491
+  },
+  {
+    "id": "video-0366",
+    "youtubeId": "7-CEA98E-DY",
+    "language": "pt",
+    "shortTitle": "Defesa",
+    "topics": [
+      "defense",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 366,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=7-CEA98E-DY",
+    "title": "Curso de Xadrez - 4.4 defesa",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 957
+  },
+  {
+    "id": "video-0367",
+    "youtubeId": "wnXsKDlF08M",
+    "language": "pt",
+    "shortTitle": "Raciocínio lance a lance",
+    "topics": [
+      "calculation",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 367,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=wnXsKDlF08M",
+    "title": "Curso de Xadrez - 4.5 Raciocinando lance a lance",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 526
+  },
+  {
+    "id": "video-0368",
+    "youtubeId": "YGlswjCUAEQ",
+    "language": "pt",
+    "shortTitle": "Iniciativa e superioridade de forças",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 368,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=YGlswjCUAEQ",
+    "title": "Curso de Xadrez - 4.6 Iniciativa, ataque com maioria de forças",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 665
+  },
+  {
+    "id": "video-0369",
+    "youtubeId": "Ozmoa5pyroI",
+    "language": "pt",
+    "shortTitle": "Trocas de material",
+    "topics": [
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 369,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=Ozmoa5pyroI",
+    "title": "Curso de Xadrez - 5.1 Troca de Material",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 544
+  },
+  {
+    "id": "video-0370",
+    "youtubeId": "CY3efFO19rE",
+    "language": "pt",
+    "shortTitle": "Vencer com vantagem material",
+    "topics": [
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 370,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=CY3efFO19rE",
+    "title": "Curso de Xadrez - 5.2 Como vencer com vantagem material",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 781
+  },
+  {
+    "id": "video-0371",
+    "youtubeId": "KbsqSQ-jHVg",
+    "language": "pt",
+    "shortTitle": "A arte da defesa",
+    "topics": [
+      "defense",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 371,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=KbsqSQ-jHVg",
+    "title": "Curso de Xadrez 5.5 A arte da defesa",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 695
+  },
+  {
+    "id": "video-0372",
+    "youtubeId": "xkUeXbpXIrw",
+    "language": "pt",
+    "shortTitle": "O centro",
+    "topics": [
+      "strategy",
+      "positional-chess",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 372,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=xkUeXbpXIrw",
+    "title": "Curso de Xadrez 5.6 Centro",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 661
+  },
+  {
+    "id": "video-0373",
+    "youtubeId": "qItlsDLfOoQ",
+    "language": "pt",
+    "shortTitle": "Peças bem colocadas",
+    "topics": [
+      "positional-chess",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 373,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=qItlsDLfOoQ",
+    "title": "Curso de Xadrez 5.7 peças bem colocadas",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 635
+  },
+  {
+    "id": "video-0374",
+    "youtubeId": "4P_7zDR4FQw",
+    "language": "pt",
+    "shortTitle": "Fraquezas dos peões",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 374,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=4P_7zDR4FQw",
+    "title": "Curso de Xadrez 5.8 Debilidade de Peões",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 610
+  },
+  {
+    "id": "video-0375",
+    "youtubeId": "c4lePBzUowU",
+    "language": "pt",
+    "shortTitle": "Atacar o rei mal colocado",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 375,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=c4lePBzUowU",
+    "title": "Curso de Xadrez 6.1 Ataques ao rei mal posicionado",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 1296
+  },
+  {
+    "id": "video-0376",
+    "youtubeId": "XLMMyKWA2EM",
+    "language": "pt",
+    "shortTitle": "Ataques sobre o roque",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 376,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=XLMMyKWA2EM",
+    "title": "Curso de Xadrez 6.2 Ataques sobre o Roque",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 872
+  },
+  {
+    "id": "video-0377",
+    "youtubeId": "rAswSQtSsfA",
+    "language": "pt",
+    "shortTitle": "Roques em lados opostos",
+    "topics": [
+      "attacking",
+      "king-safety",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 377,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=rAswSQtSsfA",
+    "title": "Curso de Xadrez 6.3 Roque de Flancos Opostos",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 937
+  },
+  {
+    "id": "video-0378",
+    "youtubeId": "oDsyZz-tkkw",
+    "language": "pt",
+    "shortTitle": "Combinações com bispos",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 378,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=oDsyZz-tkkw",
+    "title": "Curso de Xadrez 6.4 Combinações baseadas na ação dos Bispos",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 721
+  },
+  {
+    "id": "video-0379",
+    "youtubeId": "QUFglIoSy20",
+    "language": "pt",
+    "shortTitle": "Sacrifício de bispo em h7 e h2",
+    "topics": [
+      "attacking",
+      "tactics",
+      "king-safety"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 379,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=QUFglIoSy20",
+    "title": "Curso de Xadrez 6.5 O sacrifício do bispo em h7(h2).",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 773
+  },
+  {
+    "id": "video-0380",
+    "youtubeId": "kywgnGVnWK4",
+    "language": "pt",
+    "shortTitle": "Combinações com cavalos 1",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 380,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=kywgnGVnWK4",
+    "title": "Curso de Xadrez 6.6 Combinações baseadas na ação dos Cavalos 1",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 720
+  },
+  {
+    "id": "video-0381",
+    "youtubeId": "lQDvot5b7WA",
+    "language": "pt",
+    "shortTitle": "Combinações com cavalos 2",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 381,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=lQDvot5b7WA",
+    "title": "Curso de Xadrez 6.7 Combinações baseadas na ação dos Cavalos 2.",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 672
+  },
+  {
+    "id": "video-0382",
+    "youtubeId": "Tv6I8ZvPozg",
+    "language": "pt",
+    "shortTitle": "Combinações com peões 1",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 382,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=Tv6I8ZvPozg",
+    "title": "Curso de Xadrez 6.8 Combinações com Peões 1",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 714
+  },
+  {
+    "id": "video-0383",
+    "youtubeId": "N49A3E0Lxyg",
+    "language": "pt",
+    "shortTitle": "Combinações com peões 2",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 383,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=N49A3E0Lxyg",
+    "title": "Curso de Xadrez 7.1 Combinações com peoes 2",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 639
+  },
+  {
+    "id": "video-0384",
+    "youtubeId": "IUqTyO_9hjs",
+    "language": "pt",
+    "shortTitle": "Combinações com peças pesadas",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 384,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=IUqTyO_9hjs",
+    "title": "Curso de Xadrez 7.2 Combinação de Peças Pesadas1",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 677
+  },
+  {
+    "id": "video-0385",
+    "youtubeId": "4Y9Wm32n08w",
+    "language": "pt",
+    "shortTitle": "Liberar casas e abrir linhas",
+    "topics": [
+      "tactics",
+      "calculation",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 385,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=4Y9Wm32n08w",
+    "title": "Curso de Xadrez 7.5 Combinações baseadas liberação de casas e abertura de linhas.",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 573
+  },
+  {
+    "id": "video-0386",
+    "youtubeId": "38RrqrHl6jQ",
+    "language": "pt",
+    "shortTitle": "Combinações que impedem a defesa",
+    "topics": [
+      "defense",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 386,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=38RrqrHl6jQ",
+    "title": "Curso de Xadrez 7.6 Combinações que impedem a defesa",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 730
+  },
+  {
+    "id": "video-0387",
+    "youtubeId": "tgV7E8gMK_8",
+    "language": "pt",
+    "shortTitle": "Planejar combinações",
+    "topics": [
+      "calculation",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 387,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=tgV7E8gMK_8",
+    "title": "Curso de Xadrez 7.8 Planejamento de Combinações",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 725
+  },
+  {
+    "id": "video-0388",
+    "youtubeId": "OWdDGJtczMg",
+    "language": "pt",
+    "shortTitle": "Calcular combinações",
+    "topics": [
+      "calculation",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 388,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=OWdDGJtczMg",
+    "title": "Curso de Xadrez 8.1 Cálculo de Combinações",
+    "channelId": "julio-lapertosa",
+    "channelName": "Julio Lapertosa",
+    "durationSeconds": 657
+  },
+  {
+    "id": "video-0389",
+    "youtubeId": "zyjw4tuJg8w",
+    "language": "pt",
+    "shortTitle": "Esconder o rei para vencer",
+    "topics": [
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 389,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=zyjw4tuJg8w",
+    "title": "Às vezes o rei tem que se esconder para vencer #Finais",
+    "channelId": "renan-araujo",
+    "channelName": "Renan Araujo - Xadrez",
+    "durationSeconds": 512
+  },
+  {
+    "id": "video-0390",
+    "youtubeId": "GJ7L8212ghA",
+    "language": "pt",
+    "shortTitle": "Fortaleza ou falha?",
+    "topics": [
+      "defense",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 390,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=GJ7L8212ghA",
+    "title": "Fortaleza ou Falha?",
+    "channelId": "renan-araujo",
+    "channelName": "Renan Araujo - Xadrez",
+    "durationSeconds": 309
+  },
+  {
+    "id": "video-0391",
+    "youtubeId": "a46cyT4zSIg",
+    "language": "pt",
+    "shortTitle": "Mate de bispo e cavalo",
+    "topics": [
+      "checkmating-patterns",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 391,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=a46cyT4zSIg",
+    "title": "Mate de bispo e cavalo descomplicado",
+    "channelId": "renan-araujo",
+    "channelName": "Renan Araujo - Xadrez",
+    "durationSeconds": 1103
+  },
+  {
+    "id": "video-0392",
+    "youtubeId": "vHLZF90hJg0",
+    "language": "pt",
+    "shortTitle": "Mate do tolo",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 392,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=vHLZF90hJg0",
+    "title": "Padrões de Xeque-Mate que você precisa conhecer! EP.01 - Mate do Tolo",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 339
+  },
+  {
+    "id": "video-0393",
+    "youtubeId": "2qUair8xIEY",
+    "language": "pt",
+    "shortTitle": "Mate na última fileira",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 393,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=2qUair8xIEY",
+    "title": "Padrões de Xeque-Mate que você precisa conhecer! EP.02 - Mate na Fileira do Fundo",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 465
+  },
+  {
+    "id": "video-0394",
+    "youtubeId": "z_Huh-igg74",
+    "language": "pt",
+    "shortTitle": "Mate do beijo da morte",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 394,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=z_Huh-igg74",
+    "title": "Padrões de Xeque-Mate que você precisa conhecer! EP.03 - Mate do Beijo da Morte",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 317
+  },
+  {
+    "id": "video-0395",
+    "youtubeId": "ea9hg-WfBLw",
+    "language": "pt",
+    "shortTitle": "Mate de rei e torre",
+    "topics": [
+      "checkmating-patterns",
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 395,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=ea9hg-WfBLw",
+    "title": "Como dar Xeque-Mate com Rei e Torre (Rápido e Fácil!)",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 273
+  },
+  {
+    "id": "video-0396",
+    "youtubeId": "7zMyY78OZuM",
+    "language": "pt",
+    "shortTitle": "Mate árabe: torre e cavalo",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 396,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=7zMyY78OZuM",
+    "title": "Você Conhece o Mate Árabe no Xadrez? Aprenda com Torre e Cavalo Agora!",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 221
+  },
+  {
+    "id": "video-0397",
+    "youtubeId": "TbRdTu-1bIE",
+    "language": "pt",
+    "shortTitle": "Xeque-mate e peça cravada",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 397,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=TbRdTu-1bIE",
+    "title": "Xeque-mate e peça cravada || Dicas de xadrez com A.I. Mauro Amaral",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 223
+  },
+  {
+    "id": "video-0398",
+    "youtubeId": "bM94UgxTkoU",
+    "language": "pt",
+    "shortTitle": "Entenda o mate ajudado",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 398,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=bM94UgxTkoU",
+    "title": "Desde quando apenas Rei e Cavalo dão xeque-mate? Entendendo o \"Mate Ajudado\".",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 288
+  },
+  {
+    "id": "video-0399",
+    "youtubeId": "7nqc96kx3F4",
+    "language": "pt",
+    "shortTitle": "Mate de Anastasia",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 399,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=7nqc96kx3F4",
+    "title": "O Incrível Mate de Anastasia – Um Clássico que Você Precisa Conhecer!",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 250
+  },
+  {
+    "id": "video-0400",
+    "youtubeId": "v-JiKIf_1R4",
+    "language": "pt",
+    "shortTitle": "Os dez xeque-mates mais rápidos",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "priority": 400,
+    "featured": false,
+    "url": "https://www.youtube.com/watch?v=v-JiKIf_1R4",
+    "title": "Xeque Mate em 2 Lances? Os 10 Xeque-Mates Mais Rápidos do Mundo no Xadrez!",
+    "channelId": "xadrez-brasil",
+    "channelName": "Xadrez Brasil",
+    "durationSeconds": 1115
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "fundamentals",
+    "names": {
+      "en": "Fundamentals",
+      "fa": "مبانی",
+      "es": "Fundamentos"
+    },
+    "featured": true,
+    "group": "basics"
+  },
+  {
+    "id": "openings",
+    "names": {
+      "en": "Opening principles",
+      "fa": "اصول شروع بازی",
+      "es": "Principios de apertura"
+    },
+    "featured": true,
+    "group": "openings"
+  },
+  {
+    "id": "tactics",
+    "names": {
+      "en": "Tactics",
+      "fa": "تاکتیک",
+      "es": "Táctica"
+    },
+    "featured": true,
+    "group": "skills"
+  },
+  {
+    "id": "calculation",
+    "names": {
+      "en": "Calculation",
+      "fa": "محاسبه",
+      "es": "Cálculo"
+    },
+    "featured": true,
+    "group": "skills"
+  },
+  {
+    "id": "strategy",
+    "names": {
+      "en": "Strategy",
+      "fa": "استراتژی",
+      "es": "Estrategia"
+    },
+    "featured": true,
+    "group": "skills"
+  },
+  {
+    "id": "endgames",
+    "names": {
+      "en": "Endgames",
+      "fa": "آخر بازی",
+      "es": "Finales"
+    },
+    "featured": true,
+    "group": "endgames"
+  },
+  {
+    "id": "game-analysis",
+    "names": {
+      "en": "Game analysis",
+      "fa": "تحلیل بازی",
+      "es": "Análisis de partidas"
+    },
+    "featured": false,
+    "group": "basics"
+  },
+  {
+    "id": "improvement",
+    "names": {
+      "en": "Improve",
+      "fa": "پیشرفت",
+      "es": "Mejora"
+    },
+    "featured": false,
+    "group": "basics"
+  },
+  {
+    "id": "middlegames",
+    "names": {
+      "en": "Middlegames",
+      "fa": "وسط بازی",
+      "es": "Medio juego"
+    },
+    "featured": false,
+    "group": "skills"
+  },
+  {
+    "id": "positional-chess",
+    "names": {
+      "en": "Positional chess",
+      "fa": "شطرنج پوزیسیونی",
+      "es": "Juego posicional"
+    },
+    "featured": false,
+    "group": "skills"
+  },
+  {
+    "id": "pawn-structures",
+    "names": {
+      "en": "Pawn structures",
+      "fa": "ساختار پیاده",
+      "es": "Estructuras de peones"
+    },
+    "featured": false,
+    "group": "skills"
+  },
+  {
+    "id": "king-safety",
+    "names": {
+      "en": "King safety",
+      "fa": "امنیت شاه",
+      "es": "Seguridad del rey"
+    },
+    "featured": false,
+    "group": "skills"
+  },
+  {
+    "id": "attacking",
+    "names": {
+      "en": "Attacking",
+      "fa": "حمله",
+      "es": "Ataque"
+    },
+    "featured": false,
+    "group": "skills"
+  },
+  {
+    "id": "defense",
+    "names": {
+      "en": "Defense",
+      "fa": "دفاع",
+      "es": "Defensa"
+    },
+    "featured": false,
+    "group": "skills"
+  },
+  {
+    "id": "checkmating-patterns",
+    "names": {
+      "en": "Checkmates",
+      "fa": "الگوهای مات",
+      "es": "Mates"
+    },
+    "featured": false,
+    "group": "endgames"
+  },
+  {
+    "id": "pawn-endgames",
+    "names": {
+      "en": "Pawn endgames",
+      "fa": "آخر بازی پیاده",
+      "es": "Finales de peones"
+    },
+    "featured": false,
+    "group": "endgames"
+  },
+  {
+    "id": "rook-endgames",
+    "names": {
+      "en": "Rook endgames",
+      "fa": "آخر بازی رخ",
+      "es": "Finales de torres"
+    },
+    "featured": false,
+    "group": "endgames"
+  },
+  {
+    "id": "queen-endgames",
+    "names": {
+      "en": "Queen endgames",
+      "fa": "آخر بازی وزیر",
+      "es": "Finales de damas"
+    },
+    "featured": false,
+    "group": "endgames"
+  },
+  {
+    "id": "italian-game",
+    "names": {
+      "en": "Italian",
+      "fa": "ایتالیایی",
+      "es": "Italiana"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "ruy-lopez",
+    "names": {
+      "en": "Ruy Lopez",
+      "fa": "روی لوپز",
+      "es": "Española"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "queens-gambit",
+    "names": {
+      "en": "Queen’s Gambit",
+      "fa": "گامبی وزیر",
+      "es": "Gambito de dama"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "london-system",
+    "names": {
+      "en": "London",
+      "fa": "لندن",
+      "es": "Londres"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "caro-kann",
+    "names": {
+      "en": "Caro-Kann",
+      "fa": "کاروکان",
+      "es": "Caro-Kann"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "sicilian-defense",
+    "names": {
+      "en": "Sicilian",
+      "fa": "سیسیلی",
+      "es": "Siciliana"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "french-defense",
+    "names": {
+      "en": "French",
+      "fa": "فرانسوی",
+      "es": "Francesa"
+    },
+    "featured": false,
+    "group": "openings"
+  },
+  {
+    "id": "kings-indian",
+    "names": {
+      "en": "King’s Indian",
+      "fa": "هندی شاه",
+      "es": "India de rey"
+    },
+    "featured": false,
+    "group": "openings"
+  }
+]

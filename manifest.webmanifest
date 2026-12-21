@@ -1,0 +1,11 @@
+{
+  "name": "Square Force",
+  "short_name": "Square Force",
+  "description": "Learn chess with lessons, puzzles and reviews of your own games.",
+  "start_url": "./#/learn",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f4",
+  "theme_color": "#f2f2f4",
+  "icons": [{ "src": "assets/icon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }]
+}

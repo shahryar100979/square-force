@@ -1,0 +1,844 @@
+[
+  {
+    "id": "video-0046",
+    "youtubeId": "gRbFsSC6FXU",
+    "url": "https://www.youtube.com/watch?v=gRbFsSC6FXU",
+    "title": "✅ 5 recursos ESENCIALES en los FINALES de ajedrez",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "pawn-endgames",
+      "rook-endgames",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 879,
+    "priority": 56,
+    "featured": false,
+    "shortTitle": "5 recursos esenciales en los finales"
+  },
+  {
+    "id": "video-0047",
+    "youtubeId": "NffFx6g_z58",
+    "url": "https://www.youtube.com/watch?v=NffFx6g_z58",
+    "title": "Aprender Ajedrez: Los finales de torre",
+    "channelId": "chess-com-es",
+    "channelName": "Chess.com ES",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3625,
+    "priority": 57,
+    "featured": false
+  },
+  {
+    "id": "video-0048",
+    "youtubeId": "xPwRI7OJAYY",
+    "url": "https://www.youtube.com/watch?v=xPwRI7OJAYY",
+    "title": "Finales Esenciales de Ajedrez: Finales de peones",
+    "channelId": "chess-com-es",
+    "channelName": "Chess.com ES",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "pawn-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 4370,
+    "priority": 58,
+    "featured": false,
+    "shortTitle": "Finales de peones: guía esencial"
+  },
+  {
+    "id": "video-0049",
+    "youtubeId": "tfuCKd0mlX4",
+    "url": "https://www.youtube.com/watch?v=tfuCKd0mlX4",
+    "title": "Finales de ajedrez esenciales para principiantes",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 4663,
+    "priority": 59,
+    "featured": false,
+    "shortTitle": "Finales para principiantes"
+  },
+  {
+    "id": "video-0050",
+    "youtubeId": "_IdnjemKMpM",
+    "url": "https://www.youtube.com/watch?v=_IdnjemKMpM",
+    "title": "APRENDE TRES FINALES BÁSICOS 👉 Esto te HACE SUBIR MUCHO de NIVEL",
+    "channelId": "pepe-cuenca",
+    "channelName": "Pepe Cuenca",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 795,
+    "priority": 60,
+    "featured": false,
+    "shortTitle": "Tres finales básicos"
+  },
+  {
+    "id": "video-0051",
+    "youtubeId": "YErbyexhNdU",
+    "url": "https://www.youtube.com/watch?v=YErbyexhNdU",
+    "title": "🏆 La IDEA CLAVE para jugar los FINALES como un EXPERTO 🏆",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 606,
+    "priority": 61,
+    "featured": false,
+    "shortTitle": "Finales: una idea clave"
+  },
+  {
+    "id": "video-0052",
+    "youtubeId": "EAFOt1U4LTo",
+    "url": "https://www.youtube.com/watch?v=EAFOt1U4LTo",
+    "title": "DAMA vs. REY | TORRE vs. REY | 2 ALFILES vs. REY (SUPERFÁCIL)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "queen-endgames",
+      "rook-endgames",
+      "checkmating-patterns"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 791,
+    "priority": 62,
+    "featured": false,
+    "shortTitle": "Mates básicos: dama, torre y dos alfiles"
+  },
+  {
+    "id": "video-0053",
+    "youtubeId": "NWTTuq1yLrU",
+    "url": "https://www.youtube.com/watch?v=NWTTuq1yLrU",
+    "title": "SUTILEZAS en los FINALES de PEONES ♟️",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "pawn-endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 545,
+    "priority": 63,
+    "featured": false
+  },
+  {
+    "id": "video-0054",
+    "youtubeId": "ZGzi5kH5Lj0",
+    "url": "https://www.youtube.com/watch?v=ZGzi5kH5Lj0",
+    "title": "🚀 5 CONCEPTOS para REVOLUCIONAR tu AJEDREZ",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "improvement",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "all",
+    "durationSeconds": 734,
+    "priority": 64,
+    "featured": false,
+    "shortTitle": "5 conceptos para mejorar tu ajedrez"
+  },
+  {
+    "id": "video-0055",
+    "youtubeId": "D4Nvfxgdo6g",
+    "url": "https://www.youtube.com/watch?v=D4Nvfxgdo6g",
+    "title": "Estrategia en ajedrez: Finales de Alfil contra Caballo",
+    "channelId": "chess-com-es",
+    "channelName": "Chess.com ES",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "positional-chess",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 3352,
+    "priority": 65,
+    "featured": false,
+    "shortTitle": "Finales: alfil contra caballo"
+  },
+  {
+    "id": "video-0056",
+    "youtubeId": "Egs_jP-_koU",
+    "url": "https://www.youtube.com/watch?v=Egs_jP-_koU",
+    "title": "3 FINALES MILAGROSOS ¡Aprende estos recursos!",
+    "channelId": "chess-com-es",
+    "channelName": "Chess.com ES",
+    "language": "es",
+    "topics": [
+      "endgames",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 537,
+    "priority": 66,
+    "featured": false,
+    "shortTitle": "3 recursos de finales sorprendentes"
+  },
+  {
+    "id": "video-0057",
+    "youtubeId": "yH_v2iMIHWo",
+    "url": "https://www.youtube.com/watch?v=yH_v2iMIHWo",
+    "title": "Apertura ITALIANA para TORPES | Aperturas de ajedrez para dummies",
+    "channelId": "chess-com-es",
+    "channelName": "Chess.com ES",
+    "language": "es",
+    "topics": [
+      "italian-game",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 818,
+    "priority": 1,
+    "featured": true,
+    "shortTitle": "Apertura Italiana: guía sencilla"
+  },
+  {
+    "id": "video-0058",
+    "youtubeId": "8dEKDbi18fg",
+    "url": "https://www.youtube.com/watch?v=8dEKDbi18fg",
+    "title": "El GAMBITO de DAMA para TORPES | Aperturas de ajedrez para dummies",
+    "channelId": "chess-com-es",
+    "channelName": "Chess.com ES",
+    "language": "es",
+    "topics": [
+      "queens-gambit",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 664,
+    "priority": 68,
+    "featured": false,
+    "shortTitle": "Gambito de Dama: guía sencilla"
+  },
+  {
+    "id": "video-0059",
+    "youtubeId": "_RsO0yrVV20",
+    "url": "https://www.youtube.com/watch?v=_RsO0yrVV20",
+    "title": "⬆️ El PLAN en la APERTURA ITALIANA que debes conocer",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "italian-game",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 424,
+    "priority": 69,
+    "featured": false,
+    "shortTitle": "Apertura Italiana: el plan clave"
+  },
+  {
+    "id": "video-0267",
+    "youtubeId": "Wf1yer25-E8",
+    "url": "https://www.youtube.com/watch?v=Wf1yer25-E8",
+    "title": "Trucos, trampas y celadas de ajedrez: Apertura Española",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1172,
+    "priority": 267,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: trucos y trampas"
+  },
+  {
+    "id": "video-0268",
+    "youtubeId": "k5JVfKTsQ_k",
+    "url": "https://www.youtube.com/watch?v=k5JVfKTsQ_k",
+    "title": "Aperturas de ajedrez en 15 minutos: Apertura Española Gambito Marshall",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 933,
+    "priority": 268,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Gambito Marshall"
+  },
+  {
+    "id": "video-0269",
+    "youtubeId": "CDSm2RpEJG0",
+    "url": "https://www.youtube.com/watch?v=CDSm2RpEJG0",
+    "title": "La Apertura Española MÁS SENCILLA | Aperturas de ajedrez para VAGOS",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 640,
+    "priority": 269,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: una guía sencilla"
+  },
+  {
+    "id": "video-0270",
+    "youtubeId": "6HQz8mHrjQw",
+    "url": "https://www.youtube.com/watch?v=6HQz8mHrjQw",
+    "title": "Partida de ajedrez comentada. La Apertura Española según Grischuk",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1019,
+    "priority": 270,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: una partida de Grischuk"
+  },
+  {
+    "id": "video-0271",
+    "youtubeId": "v2T97lNoOSQ",
+    "url": "https://www.youtube.com/watch?v=v2T97lNoOSQ",
+    "title": "Apertura Española Defensa Berlinesa según Magnus Carlsen",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1805,
+    "priority": 271,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: la Berlinesa de Carlsen"
+  },
+  {
+    "id": "video-0272",
+    "youtubeId": "QI_jtcx7PVM",
+    "url": "https://www.youtube.com/watch?v=QI_jtcx7PVM",
+    "title": "Aperturas de Ajedrez. 5 maneras creativas de jugar contra la Española",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 550,
+    "priority": 272,
+    "featured": false,
+    "shortTitle": "5 formas de jugar contra la Española"
+  },
+  {
+    "id": "video-0273",
+    "youtubeId": "Oxx7TdMb920",
+    "url": "https://www.youtube.com/watch?v=Oxx7TdMb920",
+    "title": "Aperturas de ajedrez para VAGOS 💤 Apertura ESPAÑOLA COZIO",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 718,
+    "priority": 273,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Defensa Cozio"
+  },
+  {
+    "id": "video-0274",
+    "youtubeId": "DaUUUMsfcvE",
+    "url": "https://www.youtube.com/watch?v=DaUUUMsfcvE",
+    "title": "Ajedrez para niños y adultos. Apertura Española. Caruana - Magnus Carlsen",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1085,
+    "priority": 274,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Caruana contra Carlsen"
+  },
+  {
+    "id": "video-0275",
+    "youtubeId": "I3sgJihKkOM",
+    "url": "https://www.youtube.com/watch?v=I3sgJihKkOM",
+    "title": "Aperturas de ajedrez para niños: Apertura española del cambio",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1382,
+    "priority": 275,
+    "featured": false,
+    "shortTitle": "Ruy Lopez: Variante del Cambio"
+  },
+  {
+    "id": "video-0276",
+    "youtubeId": "2eLIOvyHjwQ",
+    "url": "https://www.youtube.com/watch?v=2eLIOvyHjwQ",
+    "title": "Ajedrez. Apertura Española o Ruy Lopez (1) - Nivel Básico. Trucos y celadas.",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 622,
+    "priority": 276,
+    "featured": false,
+    "shortTitle": "Ruy Lopez 1: trucos y celadas"
+  },
+  {
+    "id": "video-0277",
+    "youtubeId": "x4F0lehfsNo",
+    "url": "https://www.youtube.com/watch?v=x4F0lehfsNo",
+    "title": "Ajedrez. Apertura Española o Ruy Lopez (2) - Nivel Básico. Trucos y celadas",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 617,
+    "priority": 277,
+    "featured": false,
+    "shortTitle": "Ruy Lopez 2: trucos y celadas"
+  },
+  {
+    "id": "video-0278",
+    "youtubeId": "Z3EjLIzwnJU",
+    "url": "https://www.youtube.com/watch?v=Z3EjLIzwnJU",
+    "title": "Ajedrez. Apertura Española o Ruy Lopez (3). Nivel Básico. Trucos y celadas",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "openings",
+      "ruy-lopez"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 611,
+    "priority": 278,
+    "featured": false,
+    "shortTitle": "Ruy Lopez 3: trucos y celadas"
+  },
+  {
+    "id": "video-0279",
+    "youtubeId": "bzJVRdrsCoU",
+    "url": "https://www.youtube.com/watch?v=bzJVRdrsCoU",
+    "title": "Ajedrez. Jugar contra los peones colgantes (1)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2550,
+    "priority": 279,
+    "featured": false,
+    "shortTitle": "Contra los peones colgantes 1"
+  },
+  {
+    "id": "video-0280",
+    "youtubeId": "bqf1hdlPNaI",
+    "url": "https://www.youtube.com/watch?v=bqf1hdlPNaI",
+    "title": "Ajedrez. Jugar contra los peones colgantes (y 2)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 564,
+    "priority": 280,
+    "featured": false,
+    "shortTitle": "Contra los peones colgantes 2"
+  },
+  {
+    "id": "video-0281",
+    "youtubeId": "vvYfL9_Pptk",
+    "url": "https://www.youtube.com/watch?v=vvYfL9_Pptk",
+    "title": "Ajedrez. Jugando contra los peones doblados. (Defensa Nimzoindia y otras)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2138,
+    "priority": 281,
+    "featured": false,
+    "shortTitle": "Contra los peones doblados 1"
+  },
+  {
+    "id": "video-0282",
+    "youtubeId": "cFhfU0TKby0",
+    "url": "https://www.youtube.com/watch?v=cFhfU0TKby0",
+    "title": "Ajedrez. Jugando contra los peones doblados (y 2). (Apertura Ruy Lopez y otras)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1249,
+    "priority": 282,
+    "featured": false,
+    "shortTitle": "Contra los peones doblados 2"
+  },
+  {
+    "id": "video-0283",
+    "youtubeId": "Go41NX8zZ8w",
+    "url": "https://www.youtube.com/watch?v=Go41NX8zZ8w",
+    "title": "Clase de ajedrez online. Peón central pasado en el medio juego (1).",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2828,
+    "priority": 283,
+    "featured": false,
+    "shortTitle": "Peón pasado central: medio juego 1"
+  },
+  {
+    "id": "video-0284",
+    "youtubeId": "M9NT6Hzkzd4",
+    "url": "https://www.youtube.com/watch?v=M9NT6Hzkzd4",
+    "title": "Clase de ajedrez online. Peón central pasado en el medio juego (y 2)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 738,
+    "priority": 284,
+    "featured": false,
+    "shortTitle": "Peón pasado central: medio juego 2"
+  },
+  {
+    "id": "video-0285",
+    "youtubeId": "ypqSynlJz1E",
+    "url": "https://www.youtube.com/watch?v=ypqSynlJz1E",
+    "title": "Ajedrez. Estrategia. Cómo jugar contra los peones retrasados (1). Trucos y secretos.",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2064,
+    "priority": 285,
+    "featured": false,
+    "shortTitle": "Contra los peones retrasados 1"
+  },
+  {
+    "id": "video-0286",
+    "youtubeId": "vkOxs0_N1Vg",
+    "url": "https://www.youtube.com/watch?v=vkOxs0_N1Vg",
+    "title": "Ajedrez. Estrategia. Cómo jugar contra los peones retrasados (2). Trucos y secretos",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1612,
+    "priority": 286,
+    "featured": false,
+    "shortTitle": "Contra los peones retrasados 2"
+  },
+  {
+    "id": "video-0287",
+    "youtubeId": "E3VrpFQCC2g",
+    "url": "https://www.youtube.com/watch?v=E3VrpFQCC2g",
+    "title": "5 planes de ajedrez que usan los Grandes Maestros",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "strategy",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 947,
+    "priority": 287,
+    "featured": false,
+    "shortTitle": "5 planes de los grandes maestros"
+  },
+  {
+    "id": "video-0288",
+    "youtubeId": "BMlt23RIKLk",
+    "url": "https://www.youtube.com/watch?v=BMlt23RIKLk",
+    "title": "5 conceptos de ajedrez que usa Magnus Carlsen (y tú no)",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "strategy",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1733,
+    "priority": 288,
+    "featured": false,
+    "shortTitle": "5 conceptos que usa Carlsen"
+  },
+  {
+    "id": "video-0289",
+    "youtubeId": "lPfQQFJh-nU",
+    "url": "https://www.youtube.com/watch?v=lPfQQFJh-nU",
+    "title": "7 Claves para revolucionar tu ajedrez",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 5683,
+    "priority": 289,
+    "featured": false
+  },
+  {
+    "id": "video-0290",
+    "youtubeId": "5uGEDqtuEKU",
+    "url": "https://www.youtube.com/watch?v=5uGEDqtuEKU",
+    "title": "La defensa activa en ajedrez",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 645,
+    "priority": 290,
+    "featured": false
+  },
+  {
+    "id": "video-0291",
+    "youtubeId": "7XBlVA_E6nc",
+    "url": "https://www.youtube.com/watch?v=7XBlVA_E6nc",
+    "title": "Trucos de ajedrez: cómo atrapar la dama enemiga",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 718,
+    "priority": 291,
+    "featured": false,
+    "shortTitle": "Cómo atrapar la dama enemiga"
+  },
+  {
+    "id": "video-0292",
+    "youtubeId": "CeN02NbfWXw",
+    "url": "https://www.youtube.com/watch?v=CeN02NbfWXw",
+    "title": "Técnicas para calcular mejor en ajedrez",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 2134,
+    "priority": 292,
+    "featured": false
+  },
+  {
+    "id": "video-0293",
+    "youtubeId": "bUD8IsYhKoM",
+    "url": "https://www.youtube.com/watch?v=bUD8IsYhKoM",
+    "title": "Cómo GANAR al AJEDREZ 💪 con el principio de la SEGUNDA DEBILIDAD",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 830,
+    "priority": 293,
+    "featured": false,
+    "shortTitle": "El principio de la segunda debilidad"
+  },
+  {
+    "id": "video-0294",
+    "youtubeId": "xfBlp-070bQ",
+    "url": "https://www.youtube.com/watch?v=xfBlp-070bQ",
+    "title": "💡 10 CONSEJOS para mantener TU REY a SALVO",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "king-safety",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 753,
+    "priority": 294,
+    "featured": false,
+    "shortTitle": "10 consejos para proteger tu rey"
+  },
+  {
+    "id": "video-0295",
+    "youtubeId": "esgge6YHp_c",
+    "url": "https://www.youtube.com/watch?v=esgge6YHp_c",
+    "title": "📈 El concepto para PROGRESAR en AJEDREZ que los maestros NO cuentan",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 778,
+    "priority": 295,
+    "featured": false,
+    "shortTitle": "Una idea clave para progresar"
+  },
+  {
+    "id": "video-0296",
+    "youtubeId": "pwnkVOhDHK8",
+    "url": "https://www.youtube.com/watch?v=pwnkVOhDHK8",
+    "title": "FIROUZJA vs. CARUANA ⭐ 5 REGLAS de ORO para la DEFENSA en ajedrez",
+    "channelId": "luison",
+    "channelName": "Luis Fernández Siles",
+    "language": "es",
+    "topics": [
+      "defense",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1008,
+    "priority": 296,
+    "featured": false,
+    "shortTitle": "5 reglas de defensa: Firouzja–Caruana"
+  }
+]

@@ -1,0 +1,178 @@
+// Learning progress and the free daily allowance, kept per account in this browser and synced with the
+// apps (sync.js). The numbers and rules are the apps' (`FreeDailyLimits`, `DailyAllowanceLedger`).
+// Every record here only grows (first dates, union of ids, per-device counts), so copies from several
+// devices merge without losing anything.
+import { localDay } from './lib.js';
+import { persisted, readDevice, writeDevice } from './storage.js';
+import { pro } from './account.js';
+
+export const LIMITS = { lessons: 10, reviews: 2, bonusLessons: 3, bonusReviews: 1, puzzleGoal: 5, warnAt: 3 };
+
+/** This browser's name in per-device counts. */
+export const DEVICE = readDevice('device', null) ?? (() => { const id = 'web-' + crypto.randomUUID().slice(0, 8); writeDevice('device', id); return id; })();
+
+/** done: id → first date; started: id → first date; watched: id → true (a watched solution never solves it). */
+export const lessons = persisted('lessons', { done: {}, started: {}, watched: {} });
+/**
+ * solved: clean solves; completed: finished at all; failed: last miss — each id → date.
+ * counts: day → { device → puzzles completed }; recent/review/exposed choose the next puzzle;
+ * rating: { value, at }; rush: Puzzle Rush rounds by id.
+ */
+export const puzzles = persisted('puzzles', { solved: {}, completed: {}, failed: {}, counts: {}, rating: { value: 800, at: '' },
+  recent: [], review: [], exposed: {}, rush: { best: 0, rounds: {}, recent: [] } });
+/** opened: 'lesson:<id>' / 'review:<id>' → first opened; bonus: day → true; date guards against a clock moved back. */
+export const ledger = persisted('allowance', { date: '', opened: {}, bonus: {} });
+
+function guard() {
+  const day = localDay();
+  const record = ledger.get();
+  if (record.date < day) ledger.set({ ...record, date: day });
+  // A later saved date means the clock moved back: that day's use still counts, so nothing refills.
+  return record.date > day ? record.date : day;
+}
+const prefix = kind => (kind === 'lessons' ? 'lesson:' : 'review:');
+// Lessons and every practice course share the lesson allowance ('lesson:<id>', 'brilliant:<id>', 'master:<id>', …); reviews have their own.
+const ofKind = (kind, key) => (kind === 'reviews') === key.startsWith('review:');
+function usedToday(kind, day = guard()) {
+  return Object.entries(ledger.get().opened).filter(([key, at]) => ofKind(kind, key) && localDay(new Date(at)) >= day).map(([key]) => key);
+}
+export function bonusToday() { return Boolean(ledger.get().bonus[guard()]); }
+
+export function limitOf(kind) {
+  return LIMITS[kind] + (bonusToday() ? (kind === 'lessons' ? LIMITS.bonusLessons : LIMITS.bonusReviews) : 0);
+}
+export function remaining(kind) { return Math.max(0, limitOf(kind) - usedToday(kind).length); }
+
+/** Basics, anything started before or anything already opened stays open; otherwise it needs room today. */
+export function permits(kind, id, { basics = false } = {}) {
+  if (pro.get().pro || basics) return true;
+  if (ledger.get().opened[prefix(kind) + id]) return true;
+  if (kind === 'lessons' && lessons.get().started[id]) return true;
+  return usedToday(kind).length < limitOf(kind);
+}
+
+/** Records a newly opened item. Returns false when today's allowance is used. */
+export function open(kind, id, options = {}) {
+  if (!permits(kind, id, options)) return false;
+  if (pro.get().pro || options.basics) return true;
+  const key = prefix(kind) + id, record = ledger.get();
+  if (!record.opened[key] && !(kind === 'lessons' && lessons.get().started[id])) ledger.set({ ...record, opened: { ...record.opened, [key]: new Date().toISOString() } });
+  return true;
+}
+
+export function startLesson(id) {
+  const value = lessons.get();
+  if (!value.started[id]) lessons.set({ ...value, started: { ...value.started, [id]: new Date().toISOString() } });
+}
+export function finishLesson(id) {
+  const value = lessons.get();
+  if (!value.done[id]) lessons.set({ ...value, done: { ...value.done, [id]: new Date().toISOString() } });
+}
+export function watchedLesson(id) {
+  const value = lessons.get();
+  if (!value.watched[id]) lessons.set({ ...value, watched: { ...value.watched, [id]: true } });
+}
+
+/** Puzzles finished today on every device of this account. */
+export function puzzlesToday() {
+  const counts = puzzles.get().counts[localDay()] ?? {};
+  return { solved: Object.values(counts).reduce((a, b) => a + b, 0) };
+}
+export const puzzleRating = () => puzzles.get().rating.value ?? 800;
+
+/** Remembers a puzzle as shown, so the next ones are fresh. */
+export function notePuzzle(id, { answer = false, rush = false } = {}) {
+  const value = puzzles.get();
+  const next = { ...value, recent: [...value.recent.filter(x => x !== id), id].slice(-300) };
+  if (answer) next.exposed = { ...value.exposed, [id]: true };
+  if (rush) next.rush = { ...value.rush, recent: [...value.rush.recent.filter(x => x !== id), id].slice(-12) };
+  puzzles.set(next);
+}
+
+/**
+ * A finished puzzle, as the apps count it: a completed one counts toward today's goal and the streak;
+ * only a clean, unaided solve counts as solved. The fifth of the day earns the free bonus once.
+ */
+export function recordPuzzle(puzzle, { clean, assisted = false, completed = true }) {
+  const value = puzzles.get();
+  const day = localDay(), now = new Date().toISOString();
+  const id = puzzle.id;
+  const solvedNow = completed && clean && !assisted;
+  const repeated = Boolean(value.solved[id]) || value.recent.includes(id);
+  const next = { ...value };
+  if (solvedNow && !value.solved[id]) next.solved = { ...value.solved, [id]: now };
+  if (!solvedNow) next.failed = { ...value.failed, [id]: now };
+  if (completed && !value.completed[id]) next.completed = { ...value.completed, [id]: now };
+  if (completed) {
+    const counts = value.counts[day] ?? {};
+    next.counts = { ...value.counts, [day]: { ...counts, [DEVICE]: (counts[DEVICE] ?? 0) + 1 } };
+  }
+  // A practice estimate that sets the difficulty; it is not a chess rating.
+  const rating = value.rating.value ?? 800;
+  const expected = 1 / (1 + 10 ** ((puzzle.rating - rating) / 400));
+  next.rating = { value: Math.round(Math.max(400, Math.min(3000, rating + (repeated ? 8 : 24) * ((solvedNow ? 1 : 0) - expected)))), at: now };
+  next.review = value.review.filter(x => x !== id);
+  if (!solvedNow) next.review = [...next.review, id].slice(-300);
+  next.recent = [...value.recent.filter(x => x !== id), id].slice(-300);
+  puzzles.set(next);
+  let bonus = false;
+  if (completed && !pro.get().pro && puzzlesToday().solved >= LIMITS.puzzleGoal && !bonusToday()) {
+    ledger.set({ ...ledger.get(), bonus: { ...ledger.get().bonus, [guard()]: true } });
+    bonus = true;
+  }
+  return { bonus };
+}
+
+export function rushRounds() { return Object.values(puzzles.get().rush.rounds).sort((a, b) => a.date.localeCompare(b.date)); }
+export function rushBest() { return rushRounds().reduce((best, r) => Math.max(best, r.correct), puzzles.get().rush.best ?? 0); }
+export function finishRush(round) {
+  const value = puzzles.get();
+  const rounds = { ...value.rush.rounds, [round.id]: round };
+  // Keep the newest 60 rounds, as the apps do.
+  const kept = Object.values(rounds).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 60);
+  puzzles.set({ ...value, rush: { ...value.rush, best: Math.max(value.rush.best ?? 0, round.correct), rounds: Object.fromEntries(kept.map(r => [r.id, r])) } });
+}
+
+/** Days in a row with a finished puzzle on any device, today or ending yesterday. */
+export function streakDays() {
+  const counts = puzzles.get().counts;
+  const active = day => Object.values(counts[day] ?? {}).some(n => n > 0);
+  const date = new Date();
+  if (!active(localDay(date))) date.setDate(date.getDate() - 1);
+  let count = 0;
+  while (active(localDay(date))) { count++; date.setDate(date.getDate() - 1); }
+  return count;
+}
+
+/** Own-game practice: '<game id>:<ply>' → date solved; tried keeps a miss so it comes back first. */
+export const ownPractice = persisted('ownPractice', { solved: {}, tried: {} });
+/**
+ * Practice courses and Road to 2000+: '<course>:<id>' → date solved (no help) or finished at all.
+ * coins: Grandmasters' best coins per position. Course keys are the apps' allowance keys:
+ * brilliant, looksNatural, openingTraps, sacrifices, master, decision, draw, road.
+ */
+export const courses = persisted('courses', { solved: {}, completed: {}, coins: {} });
+
+/** A practice position takes one of today's free lessons at the learner's first move in it, as in the apps. */
+export function permitsPractice(key) {
+  if (pro.get().pro) return true;
+  const c = courses.get();
+  if (ledger.get().opened[key] || c.completed[key] || c.solved[key]) return true;
+  return usedToday('lessons').length < limitOf('lessons');
+}
+export function openPractice(key) {
+  if (!permitsPractice(key)) return false;
+  if (pro.get().pro) return true;
+  const record = ledger.get();
+  if (!record.opened[key]) ledger.set({ ...record, opened: { ...record.opened, [key]: new Date().toISOString() } });
+  return true;
+}
+export function finishPractice(key, { clean = false, coins = null } = {}) {
+  const c = courses.get(), at = new Date().toISOString();
+  const next = { ...c, completed: c.completed[key] ? c.completed : { ...c.completed, [key]: at } };
+  if (clean && !c.solved[key]) next.solved = { ...c.solved, [key]: at };
+  if (coins != null && !(c.coins?.[key] >= coins)) next.coins = { ...c.coins, [key]: coins };
+  courses.set(next);
+}
+/** Videos: watched / saved / unsaved, each id → latest date. */
+export const videos = persisted('watch', { saved: {}, watched: {}, unsaved: {} });

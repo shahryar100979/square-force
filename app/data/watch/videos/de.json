@@ -1,0 +1,1940 @@
+[
+  {
+    "id": "video-0601",
+    "youtubeId": "HxzkZOkhs_E",
+    "url": "https://www.youtube.com/watch?v=HxzkZOkhs_E",
+    "title": "Schach lernen || Der Turm",
+    "shortTitle": "Der Turm",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 494,
+    "priority": 605,
+    "featured": false
+  },
+  {
+    "id": "video-0602",
+    "youtubeId": "wE71uYXYLvE",
+    "url": "https://www.youtube.com/watch?v=wE71uYXYLvE",
+    "title": "Schach lernen || Das Schachbrett und die Schachfiguren",
+    "shortTitle": "Brett und Figuren",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 408,
+    "priority": 601,
+    "featured": false
+  },
+  {
+    "id": "video-0603",
+    "youtubeId": "2fO1UxPT2f8",
+    "url": "https://www.youtube.com/watch?v=2fO1UxPT2f8",
+    "title": "Schach lernen || Der Läufer",
+    "shortTitle": "Der Läufer",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 557,
+    "priority": 606,
+    "featured": false
+  },
+  {
+    "id": "video-0604",
+    "youtubeId": "xGizNrzuKgI",
+    "url": "https://www.youtube.com/watch?v=xGizNrzuKgI",
+    "title": "Schach lernen || Die Dame",
+    "shortTitle": "Die Dame",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 440,
+    "priority": 607,
+    "featured": false
+  },
+  {
+    "id": "video-0605",
+    "youtubeId": "oTJ5okzKnko",
+    "url": "https://www.youtube.com/watch?v=oTJ5okzKnko",
+    "title": "Schach lernen || Der Springer",
+    "shortTitle": "Der Springer",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 516,
+    "priority": 608,
+    "featured": false
+  },
+  {
+    "id": "video-0606",
+    "youtubeId": "1lOiszeUT88",
+    "url": "https://www.youtube.com/watch?v=1lOiszeUT88",
+    "title": "Schach lernen || Der König",
+    "shortTitle": "Der König",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 465,
+    "priority": 609,
+    "featured": false
+  },
+  {
+    "id": "video-0607",
+    "youtubeId": "yfMuZqqsY5M",
+    "url": "https://www.youtube.com/watch?v=yfMuZqqsY5M",
+    "title": "Schach lernen || Der Bauer (En passant und Umwandlung)",
+    "shortTitle": "Der Bauer: en passant und Umwandlung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 755,
+    "priority": 610,
+    "featured": false
+  },
+  {
+    "id": "video-0608",
+    "youtubeId": "a3-tNT9iBD8",
+    "url": "https://www.youtube.com/watch?v=a3-tNT9iBD8",
+    "title": "Schach lernen || Der Wert der Figuren",
+    "shortTitle": "Der Wert der Figuren",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 978,
+    "priority": 603,
+    "featured": false
+  },
+  {
+    "id": "video-0609",
+    "youtubeId": "pNV6QOGf50E",
+    "url": "https://www.youtube.com/watch?v=pNV6QOGf50E",
+    "title": "Schach lernen || Die Rochade",
+    "shortTitle": "Die Rochade",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 709,
+    "priority": 604,
+    "featured": false
+  },
+  {
+    "id": "video-0610",
+    "youtubeId": "27wdfkClmkE",
+    "url": "https://www.youtube.com/watch?v=27wdfkClmkE",
+    "title": "Schach lernen || Schach, Matt & Patt",
+    "shortTitle": "Schach, Matt und Patt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 920,
+    "priority": 602,
+    "featured": false
+  },
+  {
+    "id": "video-0611",
+    "youtubeId": "s0a7Pio_F3U",
+    "url": "https://www.youtube.com/watch?v=s0a7Pio_F3U",
+    "title": "Mattsetzen mit TURM und KÖNIG",
+    "shortTitle": "Matt mit Turm und König",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "endgames",
+      "rook-endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 811,
+    "priority": 613,
+    "featured": false
+  },
+  {
+    "id": "video-0612",
+    "youtubeId": "VetH3Q7Ea8w",
+    "url": "https://www.youtube.com/watch?v=VetH3Q7Ea8w",
+    "title": "Dieses Turmendspiel versteht noch nicht mal Stockfish! 🤯",
+    "shortTitle": "Ein überraschendes Turmendspiel",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1157,
+    "priority": 616,
+    "featured": false
+  },
+  {
+    "id": "video-0613",
+    "youtubeId": "J_4duPV7DVs",
+    "url": "https://www.youtube.com/watch?v=J_4duPV7DVs",
+    "title": "Schachtechnik 5 || Bauernschwächen kreieren und attackieren || Souleidis vs. Kahlert",
+    "shortTitle": "Schachtechnik 5: Bauernschwächen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "pawn-structures",
+      "strategy",
+      "positional-chess",
+      "middlegames"
+    ],
+    "subtopics": [
+      "Bauernschwächen erzeugen und angreifen"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 883,
+    "priority": 617,
+    "featured": false
+  },
+  {
+    "id": "video-0614",
+    "youtubeId": "uokObdo2x1I",
+    "url": "https://www.youtube.com/watch?v=uokObdo2x1I",
+    "title": "Die GOLDENEN Mittelspielregeln || Wie man Schach strategisch spielt",
+    "shortTitle": "Goldene Mittelspielregeln",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "strategy",
+      "middlegames",
+      "positional-chess",
+      "defense"
+    ],
+    "subtopics": [
+      "Prophylaxe",
+      "Figuren verbessern",
+      "Bauernstruktur"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 2677,
+    "priority": 618,
+    "featured": false
+  },
+  {
+    "id": "video-0615",
+    "youtubeId": "87tfZ2MZKGw",
+    "url": "https://www.youtube.com/watch?v=87tfZ2MZKGw",
+    "title": "Pattalarm 4 || Wichtige theoretische Remisendspiele",
+    "shortTitle": "Pattalarm 4: theoretische Remis",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "Patt"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1047,
+    "priority": 619,
+    "featured": false
+  },
+  {
+    "id": "video-0616",
+    "youtubeId": "DOtzcd71Bpc",
+    "url": "https://www.youtube.com/watch?v=DOtzcd71Bpc",
+    "title": "Pattalarm 3 || Patt erzwingen",
+    "shortTitle": "Pattalarm 3: Patt erzwingen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "Patt"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 887,
+    "priority": 620,
+    "featured": false
+  },
+  {
+    "id": "video-0617",
+    "youtubeId": "cAbbZWjN58s",
+    "url": "https://www.youtube.com/watch?v=cAbbZWjN58s",
+    "title": "Pattalarm 1 || Unachtsamkeit bei Materialvorteil",
+    "shortTitle": "Pattalarm 1: Vorsicht mit Mehrmaterial",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "Patt"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 747,
+    "priority": 621,
+    "featured": false
+  },
+  {
+    "id": "video-0618",
+    "youtubeId": "HowmMAIXa_4",
+    "url": "https://www.youtube.com/watch?v=HowmMAIXa_4",
+    "title": "Pattalarm 2 || Eingeklemmter König",
+    "shortTitle": "Pattalarm 2: der eingesperrte König",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "Patt"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1076,
+    "priority": 622,
+    "featured": false
+  },
+  {
+    "id": "video-0619",
+    "youtubeId": "LN47kWh_N0I",
+    "url": "https://www.youtube.com/watch?v=LN47kWh_N0I",
+    "title": "Die Lucena-Stellung || Das zweitwichtigste Turmendspiel, das jeder kennen sollte",
+    "shortTitle": "Die Lucena-Stellung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 897,
+    "priority": 623,
+    "featured": false
+  },
+  {
+    "id": "video-0620",
+    "youtubeId": "0WHBw0AId0I",
+    "url": "https://www.youtube.com/watch?v=0WHBw0AId0I",
+    "title": "Ein SUPER seltenes Endspiel",
+    "shortTitle": "Ein sehr seltenes Endspiel",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 946,
+    "priority": 624,
+    "featured": false
+  },
+  {
+    "id": "video-0621",
+    "youtubeId": "sgG62s1oRwY",
+    "url": "https://www.youtube.com/watch?v=sgG62s1oRwY",
+    "title": "Die Philidor-Stellung || Das wichtigste Turmendspiel, das jeder kennen sollte",
+    "shortTitle": "Die Philidor-Stellung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1131,
+    "priority": 625,
+    "featured": false
+  },
+  {
+    "id": "video-0622",
+    "youtubeId": "iwKSH3nrkJw",
+    "url": "https://www.youtube.com/watch?v=iwKSH3nrkJw",
+    "title": "Schachtechnik 7 || Zugzwang",
+    "shortTitle": "Schachtechnik 7: Zugzwang",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [
+      "Zugzwang"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 854,
+    "priority": 626,
+    "featured": false
+  },
+  {
+    "id": "video-0623",
+    "youtubeId": "yH7DDiP4ufY",
+    "url": "https://www.youtube.com/watch?v=yH7DDiP4ufY",
+    "title": "Turmendspiele sind sooo schwierig 🤯 || Schachtechnik 20",
+    "shortTitle": "Turmendspiele: Schachtechnik 20",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 917,
+    "priority": 627,
+    "featured": false
+  },
+  {
+    "id": "video-0624",
+    "youtubeId": "sSLBHozJ6kM",
+    "url": "https://www.youtube.com/watch?v=sSLBHozJ6kM",
+    "title": "Das ist gewonnen? || Das wunderschöne Lasker-Manöver",
+    "shortTitle": "Das Lasker-Manöver",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 586,
+    "priority": 628,
+    "featured": false
+  },
+  {
+    "id": "video-0625",
+    "youtubeId": "BDk41hKVap0",
+    "url": "https://www.youtube.com/watch?v=BDk41hKVap0",
+    "title": "Mit diesem REGENSCHIRM spielst du besser Schach || Schachtechnik 19",
+    "shortTitle": "Der Regenschirm: Schachtechnik 19",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 754,
+    "priority": 629,
+    "featured": false
+  },
+  {
+    "id": "video-0626",
+    "youtubeId": "qZmUysritsg",
+    "url": "https://www.youtube.com/watch?v=qZmUysritsg",
+    "title": "MAGISCHE SCHACHENDSPIELE #01 || Patttricks",
+    "shortTitle": "Magische Endspiele 1: Patt-Tricks",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "defense"
+    ],
+    "subtopics": [
+      "Patt"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1164,
+    "priority": 630,
+    "featured": false
+  },
+  {
+    "id": "video-0627",
+    "youtubeId": "C10v3co7jxU",
+    "url": "https://www.youtube.com/watch?v=C10v3co7jxU",
+    "title": "Mattsetzen mit Dame und König",
+    "shortTitle": "Matt mit Dame und König",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1118,
+    "priority": 614,
+    "featured": false
+  },
+  {
+    "id": "video-0628",
+    "youtubeId": "hpoaarnyK-I",
+    "url": "https://www.youtube.com/watch?v=hpoaarnyK-I",
+    "title": "Das wichtigste Schachendspiel, das JEDER kennen sollte || König und Bauer gegen König",
+    "shortTitle": "König und Bauer gegen König",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "pawn-endgames",
+      "endgames",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1144,
+    "priority": 615,
+    "featured": false
+  },
+  {
+    "id": "video-0629",
+    "youtubeId": "wJKzOZuYQ-k",
+    "url": "https://www.youtube.com/watch?v=wJKzOZuYQ-k",
+    "title": "Der STARKE KÖNIG im Endspiel ♚",
+    "shortTitle": "Der starke König im Endspiel",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1336,
+    "priority": 631,
+    "featured": false
+  },
+  {
+    "id": "video-0630",
+    "youtubeId": "YY0C2B1BWKQ",
+    "url": "https://www.youtube.com/watch?v=YY0C2B1BWKQ",
+    "title": "Die GOLDENEN Endspielregeln || Der perfekte Umgang mit wenig Figuren",
+    "shortTitle": "Goldene Endspielregeln",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 2423,
+    "priority": 612,
+    "featured": false
+  },
+  {
+    "id": "video-0631",
+    "youtubeId": "CeLsJlBqe4Q",
+    "url": "https://www.youtube.com/watch?v=CeLsJlBqe4Q",
+    "title": "AKTIVIERE deine Figuren im Endspiel || Heidenheimschweiz vs. The Big Greek",
+    "shortTitle": "Figuren im Endspiel aktivieren",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "strategy"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1009,
+    "priority": 632,
+    "featured": false
+  },
+  {
+    "id": "video-0632",
+    "youtubeId": "Nifo2IarwF4",
+    "url": "https://www.youtube.com/watch?v=Nifo2IarwF4",
+    "title": "Beherrsche das TURMENDSPIEL || Schachtechnik 15",
+    "shortTitle": "Turmendspiele: Schachtechnik 15",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "rook-endgames",
+      "endgames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1412,
+    "priority": 633,
+    "featured": false
+  },
+  {
+    "id": "video-0633",
+    "youtubeId": "Qdb5omGGnAw",
+    "url": "https://www.youtube.com/watch?v=Qdb5omGGnAw",
+    "title": "MAGISCHE Endspiele 🤩",
+    "shortTitle": "Magische Endspiele",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1345,
+    "priority": 634,
+    "featured": false
+  },
+  {
+    "id": "video-0634",
+    "youtubeId": "YzSgLjmEV4c",
+    "url": "https://www.youtube.com/watch?v=YzSgLjmEV4c",
+    "title": "Die GOLDENEN Eröffnungsregeln || Wie man eine Schachpartie eröffnet",
+    "shortTitle": "Goldene Eröffnungsregeln",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "fundamentals"
+    ],
+    "subtopics": [
+      "Zentrum",
+      "Entwicklung",
+      "Rochade"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1224,
+    "priority": 611,
+    "featured": false
+  },
+  {
+    "id": "video-0635",
+    "youtubeId": "V6DnIlxYudU",
+    "url": "https://www.youtube.com/watch?v=V6DnIlxYudU",
+    "title": "Weiß gewinnt? || Die wunderschöne Saavedra-Studie",
+    "shortTitle": "Die Saavedra-Studie",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 698,
+    "priority": 635,
+    "featured": false
+  },
+  {
+    "id": "video-0636",
+    "youtubeId": "vFKFhi62cFw",
+    "url": "https://www.youtube.com/watch?v=vFKFhi62cFw",
+    "title": "Weiß gewinnt? || Die wunderschöne Heuäcker-Studie",
+    "shortTitle": "Die Heuäcker-Studie",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 667,
+    "priority": 636,
+    "featured": false
+  },
+  {
+    "id": "video-0637",
+    "youtubeId": "QKEDpBCcxU0",
+    "url": "https://www.youtube.com/watch?v=QKEDpBCcxU0",
+    "title": "Geniale Schachtaktik || Die Springergabel",
+    "shortTitle": "Die Springergabel",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 820,
+    "priority": 637,
+    "featured": false
+  },
+  {
+    "id": "video-0638",
+    "youtubeId": "4RP7AeKK2Zk",
+    "url": "https://www.youtube.com/watch?v=4RP7AeKK2Zk",
+    "title": "Geniale Schachtaktik || Der Doppelangriff",
+    "shortTitle": "Der Doppelangriff",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 806,
+    "priority": 638,
+    "featured": false
+  },
+  {
+    "id": "video-0639",
+    "youtubeId": "lMDI-YICuVI",
+    "url": "https://www.youtube.com/watch?v=lMDI-YICuVI",
+    "title": "Brutale Mattmotive || Ersticktes Matt",
+    "shortTitle": "Ersticktes Matt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1248,
+    "priority": 639,
+    "featured": false
+  },
+  {
+    "id": "video-0640",
+    "youtubeId": "fB1A67EJm5s",
+    "url": "https://www.youtube.com/watch?v=fB1A67EJm5s",
+    "title": "Geniale Schachtaktik || Der Abzugsangriff",
+    "shortTitle": "Der Abzugsangriff",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 825,
+    "priority": 640,
+    "featured": false
+  },
+  {
+    "id": "video-0641",
+    "youtubeId": "6k3zujrOK4Q",
+    "url": "https://www.youtube.com/watch?v=6k3zujrOK4Q",
+    "title": "Geniale Schachtaktik || Die Fesselung",
+    "shortTitle": "Die Fesselung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1410,
+    "priority": 641,
+    "featured": false
+  },
+  {
+    "id": "video-0642",
+    "youtubeId": "5zPoopyJC5w",
+    "url": "https://www.youtube.com/watch?v=5zPoopyJC5w",
+    "title": "Brutale Mattmotive || Das Grundreihenmatt",
+    "shortTitle": "Das Grundreihenmatt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1117,
+    "priority": 642,
+    "featured": false
+  },
+  {
+    "id": "video-0643",
+    "youtubeId": "SZTbVO5NJ_w",
+    "url": "https://www.youtube.com/watch?v=SZTbVO5NJ_w",
+    "title": "The Big Greek || Die fünf schönsten Züge meiner Karriere",
+    "shortTitle": "Meine fünf besten Züge",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "game-analysis",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 948,
+    "priority": 643,
+    "featured": false
+  },
+  {
+    "id": "video-0644",
+    "youtubeId": "-wSPCQp_vEw",
+    "url": "https://www.youtube.com/watch?v=-wSPCQp_vEw",
+    "title": "Schachbooster || Taktiktraining mit The Big Greek auf Twitch!",
+    "shortTitle": "Schach-Booster: Taktiktraining",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 399,
+    "priority": 644,
+    "featured": false
+  },
+  {
+    "id": "video-0645",
+    "youtubeId": "k2ObZNoqcHI",
+    "url": "https://www.youtube.com/watch?v=k2ObZNoqcHI",
+    "title": "Taktiktraining mit MAGNUS CARLSEN || Carlsen vs Maghsoodloo",
+    "shortTitle": "Taktiktraining mit Carlsen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "game-analysis"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1129,
+    "priority": 645,
+    "featured": false
+  },
+  {
+    "id": "video-0646",
+    "youtubeId": "ZSgsyFl1_xM",
+    "url": "https://www.youtube.com/watch?v=ZSgsyFl1_xM",
+    "title": "Geniale Schachtaktik || Der Spieß",
+    "shortTitle": "Der Spieß",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 755,
+    "priority": 646,
+    "featured": false
+  },
+  {
+    "id": "video-0647",
+    "youtubeId": "vEpz0nnKdlk",
+    "url": "https://www.youtube.com/watch?v=vEpz0nnKdlk",
+    "title": "Brutale Mattmotive || Das Arabische Matt",
+    "shortTitle": "Das Arabische Matt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 715,
+    "priority": 647,
+    "featured": false
+  },
+  {
+    "id": "video-0648",
+    "youtubeId": "sDRKrL0WoXw",
+    "url": "https://www.youtube.com/watch?v=sDRKrL0WoXw",
+    "title": "Kandidatenzüge 6 || Wie berechnet man Varianten im Schach",
+    "shortTitle": "Kandidatenzüge 6: Varianten berechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1125,
+    "priority": 648,
+    "featured": false
+  },
+  {
+    "id": "video-0649",
+    "youtubeId": "4_lc9Mh01Og",
+    "url": "https://www.youtube.com/watch?v=4_lc9Mh01Og",
+    "title": "Kandidatenzüge 2 || Wie berechnet man Varianten im Schach",
+    "shortTitle": "Kandidatenzüge 2: Varianten berechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1437,
+    "priority": 649,
+    "featured": false
+  },
+  {
+    "id": "video-0650",
+    "youtubeId": "tdPfsIhHqPg",
+    "url": "https://www.youtube.com/watch?v=tdPfsIhHqPg",
+    "title": "Kandidatenzüge 3 || Wie berechnet man Varianten im Schach",
+    "shortTitle": "Kandidatenzüge 3: Varianten berechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1299,
+    "priority": 650,
+    "featured": false
+  },
+  {
+    "id": "video-0651",
+    "youtubeId": "ymGg4pRMtLQ",
+    "url": "https://www.youtube.com/watch?v=ymGg4pRMtLQ",
+    "title": "Kandidatenzüge 4 || Wie berechnet man Varianten im Schach",
+    "shortTitle": "Kandidatenzüge 4: Varianten berechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1374,
+    "priority": 651,
+    "featured": false
+  },
+  {
+    "id": "video-0652",
+    "youtubeId": "q3hdxn_4h_E",
+    "url": "https://www.youtube.com/watch?v=q3hdxn_4h_E",
+    "title": "Kandidatenzüge 5 || Wie berechnet man Varianten im Schach",
+    "shortTitle": "Kandidatenzüge 5: Varianten berechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1208,
+    "priority": 652,
+    "featured": false
+  },
+  {
+    "id": "video-0653",
+    "youtubeId": "kNIkrjrRM2M",
+    "url": "https://www.youtube.com/watch?v=kNIkrjrRM2M",
+    "title": "Werde zum RECHENMONSTER 👻 || Kandidatenzüge 7",
+    "shortTitle": "Kandidatenzüge 7: besser rechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 927,
+    "priority": 653,
+    "featured": false
+  },
+  {
+    "id": "video-0654",
+    "youtubeId": "X2U1h2lGbwg",
+    "url": "https://www.youtube.com/watch?v=X2U1h2lGbwg",
+    "title": "Rechnen wie Anish Giri oder Daniil Dubov || Kandidatenzüge 8",
+    "shortTitle": "Kandidatenzüge 8: Giri und Dubov",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 903,
+    "priority": 654,
+    "featured": false
+  },
+  {
+    "id": "video-0655",
+    "youtubeId": "FZ9tLbQXFkc",
+    "url": "https://www.youtube.com/watch?v=FZ9tLbQXFkc",
+    "title": "BRUTALE Mattmotive || Das Boden-Matt",
+    "shortTitle": "Das Boden-Matt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 797,
+    "priority": 655,
+    "featured": false
+  },
+  {
+    "id": "video-0656",
+    "youtubeId": "ndm-9qLcFLs",
+    "url": "https://www.youtube.com/watch?v=ndm-9qLcFLs",
+    "title": "BRUTALE Mattmotive || Das Matt der Anastasia",
+    "shortTitle": "Das Anastasia-Matt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 835,
+    "priority": 656,
+    "featured": false
+  },
+  {
+    "id": "video-0657",
+    "youtubeId": "dp00YQu4LTY",
+    "url": "https://www.youtube.com/watch?v=dp00YQu4LTY",
+    "title": "Brutale Mattmotive || Das Hakenmatt",
+    "shortTitle": "Das Hakenmatt",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 982,
+    "priority": 657,
+    "featured": false
+  },
+  {
+    "id": "video-0658",
+    "youtubeId": "yy4qnK1xObk",
+    "url": "https://www.youtube.com/watch?v=yy4qnK1xObk",
+    "title": "So rechnen Großmeister || Kandidatenzüge 9",
+    "shortTitle": "Kandidatenzüge 9: Rechnen wie GMs",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 827,
+    "priority": 658,
+    "featured": false
+  },
+  {
+    "id": "video-0659",
+    "youtubeId": "INHYTR0xv_A",
+    "url": "https://www.youtube.com/watch?v=INHYTR0xv_A",
+    "title": "So rechnet TBG im Blitzen (oder nicht) || Kandidatenzüge 10",
+    "shortTitle": "Kandidatenzüge 10: Blitzberechnung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 930,
+    "priority": 659,
+    "featured": false
+  },
+  {
+    "id": "video-0660",
+    "youtubeId": "w62kcx0zgdc",
+    "url": "https://www.youtube.com/watch?v=w62kcx0zgdc",
+    "title": "VORSICHT 🖐 | Dieses taktische Motiv müsst ihr kennen!",
+    "shortTitle": "Vorsicht: ein taktisches Motiv",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 761,
+    "priority": 660,
+    "featured": false
+  },
+  {
+    "id": "video-0661",
+    "youtubeId": "GGjYZVZib2M",
+    "url": "https://www.youtube.com/watch?v=GGjYZVZib2M",
+    "title": "Geniale Schachtaktik || Die Ablenkung",
+    "shortTitle": "Die Ablenkung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 933,
+    "priority": 661,
+    "featured": false
+  },
+  {
+    "id": "video-0662",
+    "youtubeId": "yQUzBLg7Rxk",
+    "url": "https://www.youtube.com/watch?v=yQUzBLg7Rxk",
+    "title": "Geniale Schachtaktik || Der Röntgenangriff",
+    "shortTitle": "Der Röntgenangriff",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "tactics",
+      "fundamentals"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1016,
+    "priority": 662,
+    "featured": false
+  },
+  {
+    "id": "video-0663",
+    "youtubeId": "Um4k147FSZU",
+    "url": "https://www.youtube.com/watch?v=Um4k147FSZU",
+    "title": "UPDATE! Lerne Varianten zu berechnen! || Kandidatenzüge 17",
+    "shortTitle": "Kandidatenzüge 17: Varianten berechnen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "calculation",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1717,
+    "priority": 663,
+    "featured": false
+  },
+  {
+    "id": "video-0664",
+    "youtubeId": "OBiSs-AYXTk",
+    "url": "https://www.youtube.com/watch?v=OBiSs-AYXTk",
+    "title": "🔑 DER Schlüssel zu besserem Schach!",
+    "shortTitle": "Der Schlüssel zu besserem Schach",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "improvement"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1267,
+    "priority": 664,
+    "featured": false
+  },
+  {
+    "id": "video-0665",
+    "youtubeId": "Zyp7-mPxZlY",
+    "url": "https://www.youtube.com/watch?v=Zyp7-mPxZlY",
+    "title": "Überraschungswaffe gegen Rossolimo!",
+    "shortTitle": "Sizilianisch: gegen Rossolimo",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 956,
+    "priority": 665,
+    "featured": false
+  },
+  {
+    "id": "video-0666",
+    "youtubeId": "Am3clskOc-k",
+    "url": "https://www.youtube.com/watch?v=Am3clskOc-k",
+    "title": "Schachtechnik 1 || Zugzwang || Fragkos vs. Souleidis",
+    "shortTitle": "Schachtechnik 1: Zugzwang",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "endgames",
+      "calculation",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Fragkos gegen Souleidis"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1007,
+    "priority": 666,
+    "featured": false
+  },
+  {
+    "id": "video-0667",
+    "youtubeId": "MM9NUnvt8yQ",
+    "url": "https://www.youtube.com/watch?v=MM9NUnvt8yQ",
+    "title": "Das Nordische Gambit || Züge, Ideen und Pläne",
+    "shortTitle": "Nordisches Gambit: Ideen und Pläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1554,
+    "priority": 667,
+    "featured": false
+  },
+  {
+    "id": "video-0668",
+    "youtubeId": "7HLH8Q5FTwg",
+    "url": "https://www.youtube.com/watch?v=7HLH8Q5FTwg",
+    "title": "Die 10 BESTEN Schacheröffnungen ♟",
+    "shortTitle": "Eröffnungen im Überblick",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "ruy-lopez",
+      "italian-game",
+      "sicilian-defense",
+      "caro-kann",
+      "queens-gambit",
+      "kings-indian"
+    ],
+    "subtopics": [
+      "Eröffnungsübersicht"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1263,
+    "priority": 668,
+    "featured": false
+  },
+  {
+    "id": "video-0669",
+    "youtubeId": "x8Q6jNsrpN4",
+    "url": "https://www.youtube.com/watch?v=x8Q6jNsrpN4",
+    "title": "Eine giftige Waffe für Weiß nach 1.e4 e5",
+    "shortTitle": "Eine giftige Waffe nach 1.e4 e5",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1251,
+    "priority": 669,
+    "featured": false
+  },
+  {
+    "id": "video-0670",
+    "youtubeId": "xsbV9twKcK0",
+    "url": "https://www.youtube.com/watch?v=xsbV9twKcK0",
+    "title": "Das Schara-Hennig-Gambit || Züge, Ideen und Pläne",
+    "shortTitle": "Das Schara-Hennig-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1355,
+    "priority": 670,
+    "featured": false
+  },
+  {
+    "id": "video-0671",
+    "youtubeId": "zfpoIhT9Zyg",
+    "url": "https://www.youtube.com/watch?v=zfpoIhT9Zyg",
+    "title": "Angreifen mit dem Belgrader Gambit || Teil 4",
+    "shortTitle": "Belgrader Gambit 4: Angriffspläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "Belgrader Gambit"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 884,
+    "priority": 671,
+    "featured": false
+  },
+  {
+    "id": "video-0672",
+    "youtubeId": "nIuaPg71YNg",
+    "url": "https://www.youtube.com/watch?v=nIuaPg71YNg",
+    "title": "Angreifen mit dem Belgrader Gambit || Teil 3",
+    "shortTitle": "Belgrader Gambit 3: Angriffspläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "Belgrader Gambit"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 918,
+    "priority": 672,
+    "featured": false
+  },
+  {
+    "id": "video-0673",
+    "youtubeId": "BRQ8FmhdOGg",
+    "url": "https://www.youtube.com/watch?v=BRQ8FmhdOGg",
+    "title": "Angreifen mit dem Belgrader Gambit || Teil 2",
+    "shortTitle": "Belgrader Gambit 2: Angriffspläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "Belgrader Gambit"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 964,
+    "priority": 673,
+    "featured": false
+  },
+  {
+    "id": "video-0674",
+    "youtubeId": "rAObmy1AFXs",
+    "url": "https://www.youtube.com/watch?v=rAObmy1AFXs",
+    "title": "Angreifen mit dem Belgrader Gambit || Teil 1",
+    "shortTitle": "Belgrader Gambit 1: Angriffspläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [
+      "Belgrader Gambit"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 933,
+    "priority": 674,
+    "featured": false
+  },
+  {
+    "id": "video-0675",
+    "youtubeId": "eqSMZQHTQUM",
+    "url": "https://www.youtube.com/watch?v=eqSMZQHTQUM",
+    "title": "Das verzögerte Flügelgambit gegen Sizilianisch",
+    "shortTitle": "Sizilianisch: verzögertes Flügelgambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "sicilian-defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1367,
+    "priority": 675,
+    "featured": false
+  },
+  {
+    "id": "video-0676",
+    "youtubeId": "Q5vL_AZJaak",
+    "url": "https://www.youtube.com/watch?v=Q5vL_AZJaak",
+    "title": "Das Mittelgambit || Züge, Ideen und Pläne",
+    "shortTitle": "Mittelgambit: Ideen und Pläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1195,
+    "priority": 676,
+    "featured": false
+  },
+  {
+    "id": "video-0677",
+    "youtubeId": "qAS5cAaPGDM",
+    "url": "https://www.youtube.com/watch?v=qAS5cAaPGDM",
+    "title": "Das Rousseau-Gambit || Ist das Schach oder kann das weg?",
+    "shortTitle": "Das Rousseau-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1102,
+    "priority": 677,
+    "featured": false
+  },
+  {
+    "id": "video-0678",
+    "youtubeId": "DmTa7MikV00",
+    "url": "https://www.youtube.com/watch?v=DmTa7MikV00",
+    "title": "Die Spanische Partie || Schacheröffnungen",
+    "shortTitle": "Spanisch: Ideen und Varianten",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "ruy-lopez",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1989,
+    "priority": 678,
+    "featured": false
+  },
+  {
+    "id": "video-0679",
+    "youtubeId": "0ZOg9z6mSV0",
+    "url": "https://www.youtube.com/watch?v=0ZOg9z6mSV0",
+    "title": "Das Urusov-Gambit || Ist das Schach, oder kann das weg?",
+    "shortTitle": "Das Urusov-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1436,
+    "priority": 679,
+    "featured": false
+  },
+  {
+    "id": "video-0680",
+    "youtubeId": "SCwh4-sORu8",
+    "url": "https://www.youtube.com/watch?v=SCwh4-sORu8",
+    "title": "Das Läuferspiel || Züge, Ideen und Pläne",
+    "shortTitle": "Läuferspiel: Ideen und Pläne",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1449,
+    "priority": 680,
+    "featured": false
+  },
+  {
+    "id": "video-0681",
+    "youtubeId": "FwTRvvsA5cw",
+    "url": "https://www.youtube.com/watch?v=FwTRvvsA5cw",
+    "title": "Das Boden-Kieseritzky-Gambit || Ist das Schach, oder kann das weg?",
+    "shortTitle": "Das Boden-Kieseritzky-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1392,
+    "priority": 681,
+    "featured": false
+  },
+  {
+    "id": "video-0682",
+    "youtubeId": "0Dip6OGUV5s",
+    "url": "https://www.youtube.com/watch?v=0Dip6OGUV5s",
+    "title": "Das Cochrane-Gambit || Ist das Schach oder kann das weg?",
+    "shortTitle": "Das Cochrane-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1328,
+    "priority": 682,
+    "featured": false
+  },
+  {
+    "id": "video-0683",
+    "youtubeId": "6_KuWUxr7v0",
+    "url": "https://www.youtube.com/watch?v=6_KuWUxr7v0",
+    "title": "Wie lernt man eine Schacheröffnung? || Lichess Tutorial",
+    "shortTitle": "Eine Eröffnung lernen mit Lichess",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "improvement"
+    ],
+    "subtopics": [
+      "Lichess"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1263,
+    "priority": 683,
+    "featured": false
+  },
+  {
+    "id": "video-0684",
+    "youtubeId": "hQZ2o5ktfkg",
+    "url": "https://www.youtube.com/watch?v=hQZ2o5ktfkg",
+    "title": "The Elephant Gambit || Ist das Schach oder kann das weg?",
+    "shortTitle": "Das Elefantengambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1461,
+    "priority": 684,
+    "featured": false
+  },
+  {
+    "id": "video-0685",
+    "youtubeId": "pdKBE8rw8n8",
+    "url": "https://www.youtube.com/watch?v=pdKBE8rw8n8",
+    "title": "Wie man BESSER Schach spielt || Fünf ultimative Tipps",
+    "shortTitle": "Fünf Tipps für besseres Schach",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "improvement",
+      "game-analysis"
+    ],
+    "subtopics": [
+      "Eigene Partien analysieren",
+      "Training"
+    ],
+    "difficulty": "beginner",
+    "durationSeconds": 1261,
+    "priority": 685,
+    "featured": false
+  },
+  {
+    "id": "video-0686",
+    "youtubeId": "cBHe0KbpXXo",
+    "url": "https://www.youtube.com/watch?v=cBHe0KbpXXo",
+    "title": "Die Roozybaby-Falle 😁",
+    "shortTitle": "Die Roozybaby-Falle",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 844,
+    "priority": 686,
+    "featured": false
+  },
+  {
+    "id": "video-0687",
+    "youtubeId": "5DgHhk7fVds",
+    "url": "https://www.youtube.com/watch?v=5DgHhk7fVds",
+    "title": "ANGREIFEN LERNEN mit The Big Greek 💪🧠",
+    "shortTitle": "Angreifen lernen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "attacking",
+      "tactics",
+      "middlegames"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1208,
+    "priority": 687,
+    "featured": false
+  },
+  {
+    "id": "video-0688",
+    "youtubeId": "PMrqDK-H6G4",
+    "url": "https://www.youtube.com/watch?v=PMrqDK-H6G4",
+    "title": "Lerne die CARO-KANN-Verteidigung || Schacheröffnungen",
+    "shortTitle": "Caro-Kann: Grundlagen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "caro-kann",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 1342,
+    "priority": 688,
+    "featured": false
+  },
+  {
+    "id": "video-0689",
+    "youtubeId": "fMtlkUppwgY",
+    "url": "https://www.youtube.com/watch?v=fMtlkUppwgY",
+    "title": "DER SKANDINAVISCH-BLUFF 😎",
+    "shortTitle": "Skandinavisch: der Bluff",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Skandinavisch"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1850,
+    "priority": 689,
+    "featured": false
+  },
+  {
+    "id": "video-0690",
+    "youtubeId": "ccbm9YrsMqg",
+    "url": "https://www.youtube.com/watch?v=ccbm9YrsMqg",
+    "title": "Das STAFFORD-GAMBIT || Ist das Schach oder kann das weg?",
+    "shortTitle": "Das Stafford-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1642,
+    "priority": 690,
+    "featured": false
+  },
+  {
+    "id": "video-0691",
+    "youtubeId": "HgC7F1b293A",
+    "url": "https://www.youtube.com/watch?v=HgC7F1b293A",
+    "title": "Das HALLOWEEN-GAMBIT || Ist das Schach oder kann das weg?",
+    "shortTitle": "Das Halloween-Gambit",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1481,
+    "priority": 691,
+    "featured": false
+  },
+  {
+    "id": "video-0692",
+    "youtubeId": "r1IdoaNflHo",
+    "url": "https://www.youtube.com/watch?v=r1IdoaNflHo",
+    "title": "Die listige FALLE im Englund-Gambit",
+    "shortTitle": "Englund-Gambit: eine raffinierte Falle",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "tactics"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 600,
+    "priority": 692,
+    "featured": false
+  },
+  {
+    "id": "video-0693",
+    "youtubeId": "4AUBaBC9wvo",
+    "url": "https://www.youtube.com/watch?v=4AUBaBC9wvo",
+    "title": "Eine strategische Lehrstunde mit Stockfish und Torch",
+    "shortTitle": "Strategie: Stockfish gegen Torch",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "strategy",
+      "game-analysis",
+      "positional-chess",
+      "endgames"
+    ],
+    "subtopics": [
+      "Läufer gegen Springer",
+      "Zentrumskontrolle"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1027,
+    "priority": 693,
+    "featured": false
+  },
+  {
+    "id": "video-0694",
+    "youtubeId": "dEpknUxnb_8",
+    "url": "https://www.youtube.com/watch?v=dEpknUxnb_8",
+    "title": "Schacheröffnungen || Die Schottische Partie",
+    "shortTitle": "Schottisch: Grundlagen",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Schottisch"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1038,
+    "priority": 694,
+    "featured": false
+  },
+  {
+    "id": "video-0695",
+    "youtubeId": "HKtgXsjQr6Y",
+    "url": "https://www.youtube.com/watch?v=HKtgXsjQr6Y",
+    "title": "Damianos Verteidigung || Die schlechteste Schacheröffnung",
+    "shortTitle": "Damianos Verteidigung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings",
+      "defense"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 714,
+    "priority": 695,
+    "featured": false
+  },
+  {
+    "id": "video-0696",
+    "youtubeId": "wtN90Y9h8i4",
+    "url": "https://www.youtube.com/watch?v=wtN90Y9h8i4",
+    "title": "Schacheröffnungen || Die Königsindische Verteidigung",
+    "shortTitle": "Königsindische Verteidigung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "kings-indian",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1586,
+    "priority": 696,
+    "featured": false
+  },
+  {
+    "id": "video-0697",
+    "youtubeId": "G-u2h-lZ3Wk",
+    "url": "https://www.youtube.com/watch?v=G-u2h-lZ3Wk",
+    "title": "Schacheröffnungen || Die Russische Verteidigung",
+    "shortTitle": "Russische Verteidigung",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "openings"
+    ],
+    "subtopics": [
+      "Petrow"
+    ],
+    "difficulty": "intermediate",
+    "durationSeconds": 1225,
+    "priority": 697,
+    "featured": false
+  },
+  {
+    "id": "video-0698",
+    "youtubeId": "jqbHL_Cp1RM",
+    "url": "https://www.youtube.com/watch?v=jqbHL_Cp1RM",
+    "title": "Schacheröffnungen || Der Italienische KILLERANGRIFF",
+    "shortTitle": "Italienisch: Killer-Angriff",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "italian-game",
+      "openings",
+      "attacking"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1037,
+    "priority": 698,
+    "featured": false
+  },
+  {
+    "id": "video-0699",
+    "youtubeId": "n9QrIkdW1eY",
+    "url": "https://www.youtube.com/watch?v=n9QrIkdW1eY",
+    "title": "Schacheröffnungen || Schäfermatt (abwehren)",
+    "shortTitle": "Schäfermatt: so verteidigst du",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "checkmating-patterns",
+      "defense",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "beginner",
+    "durationSeconds": 874,
+    "priority": 699,
+    "featured": false
+  },
+  {
+    "id": "video-0700",
+    "youtubeId": "YPt8BLgKr0o",
+    "url": "https://www.youtube.com/watch?v=YPt8BLgKr0o",
+    "title": "Schacheröffnungen || Preußische Partie",
+    "shortTitle": "Italienisch: Preußische Partie",
+    "channelId": "the-big-greek",
+    "channelName": "The Big Greek",
+    "language": "de",
+    "topics": [
+      "italian-game",
+      "openings"
+    ],
+    "subtopics": [],
+    "difficulty": "intermediate",
+    "durationSeconds": 1165,
+    "priority": 700,
+    "featured": false
+  }
+]

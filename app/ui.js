@@ -1,0 +1,87 @@
+// Shared pieces of the interface: routing, icons, toasts, dialogs and page frames.
+import { html, store, useStore, useEffect, cx } from './lib.js';
+
+export const route = store(parse());
+function parse() {
+  const path = (location.hash.replace(/^#/, '') || '/learn').split('?')[0];
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const query = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] ?? ''));
+  return { parts, query, path };
+}
+addEventListener('hashchange', () => { route.set(parse()); window.scrollTo(0, 0); });
+export function go(path, replace = false) {
+  const target = '#' + path;
+  if (replace) { history.replaceState(null, '', target); route.set(parse()); }
+  else location.hash = path;
+}
+export function back(fallback) {
+  if (history.length > 1 && document.referrer !== undefined && window.__sfNavigated) history.back();
+  else go(fallback, true);
+}
+addEventListener('hashchange', () => { window.__sfNavigated = true; }, { once: true });
+
+export const toast = store(null);
+let toastTimer;
+export function showToast(text) {
+  toast.set(text);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.set(null), 2600);
+}
+export function Toast() {
+  const text = useStore(toast);
+  return text ? html`<div class="toast" role="status">${text}</div>` : null;
+}
+
+export const dialog = store(null);
+export function openDialog(render) { dialog.set({ render }); }
+export function closeDialog() { dialog.set(null); }
+export function DialogHost() {
+  const current = useStore(dialog);
+  useEffect(() => {
+    if (!current) return;
+    const key = event => { if (event.key === 'Escape') closeDialog(); };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [current]);
+  if (!current) return null;
+  return html`<div class="overlay" onClick=${event => { if (event.target === event.currentTarget) closeDialog(); }}>
+    <div class="card dialog" role="dialog" aria-modal="true">${current.render()}</div>
+  </div>`;
+}
+
+export function TitleBar({ title, backTo, right }) {
+  return html`<div class="titlebar">
+    ${backTo ? html`<a class="back" href=${'#' + backTo} aria-label="Back">${icons.back}</a>` : null}
+    <h1>${title}</h1>
+    ${right ? html`<div style="position:absolute;right:0;top:12px">${right}</div>` : null}
+  </div>`;
+}
+
+export function Coach({ title, text, tone, face = '♞', children }) {
+  return html`<div class=${cx('card coach', tone)} aria-live="polite">
+    <div class="coach-face" aria-hidden="true">${face}</div>
+    <div class="says">${title ? html`<strong>${title}</strong>` : null}${text ? html`<p>${text}</p>` : null}${children}</div>
+  </div>`;
+}
+
+const svg = (paths, fill = false) => html`<svg viewBox="0 0 24 24" fill=${fill ? 'currentColor' : 'none'} stroke=${fill ? 'none' : 'currentColor'} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+export const icons = {
+  learn: svg(html`<path d="M2 9l10-5 10 5-10 5z" fill="currentColor"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>`),
+  foryou: svg(html`<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z" fill="currentColor"/>`),
+  play: svg(html`<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke-width="1.2"/><path d="M3 3h6v6H3zM9 9h6v6H9zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z" fill="currentColor" stroke="none"/>`),
+  library: svg(html`<path d="M4 4h4v16H4zM10 4h4v16h-4z" fill="currentColor" stroke="none"/><path d="M16.5 4.5l3.6-1 3 15.5-3.6 1z" fill="currentColor" stroke="none"/>`),
+  settings: svg(html`<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>`),
+  back: svg(html`<path d="M15 5l-7 7 7 7"/>`),
+  chevron: svg(html`<path d="M9 5l7 7-7 7"/>`),
+  search: svg(html`<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>`),
+  flip: svg(html`<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>`),
+  prev: svg(html`<path d="M15 5l-7 7 7 7"/>`),
+  next: svg(html`<path d="M9 5l7 7-7 7"/>`),
+  first: svg(html`<path d="M17 5l-7 7 7 7M7 5v14"/>`),
+  last: svg(html`<path d="M7 5l7 7-7 7M17 5v14"/>`),
+  bulb: svg(html`<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>`),
+  undo: svg(html`<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>`),
+  flame: svg(html`<path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.8-4-8.2-.5 2-1.6 3.2-3 3.7C12.6 7.4 11 4.3 8.6 2 8.9 5.6 5 8.4 5 14.9 5 19 8 22 12 22z" fill="currentColor" stroke="none"/>`),
+  check: svg(html`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
+};
+export const chevron = html`<span class="chev">${icons.chevron}</span>`;

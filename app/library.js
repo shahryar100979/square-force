@@ -1,0 +1,338 @@
+// Library: the player's games, their summaries and the move-by-move review.
+import { html, useState, useEffect, useMemo, useRef, useStore, useStores, plural, shortDate, localDay, cx } from './lib.js';
+import { Board, Thumb, GRADE_COLORS } from './board.js';
+import { replay, sanOf, sanLine, toPGN } from './chess.js';
+import { TitleBar, Coach, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
+import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGame, saveGame, syncProfiles, validName } from './games.js';
+import { cloud } from './cloud.js';
+import { MATE, chance, reviewGame, summarize, GRADE_ORDER } from './review.js';
+import { records, owner } from './storage.js';
+import { open as openAllowance, permits } from './progress.js';
+import { LimitPage } from './limits.js';
+import { BoardFrame, MoveStrip } from './lesson.js';
+import { pro } from './account.js';
+
+export const SITE_LABEL = { 'chess.com': 'Chess.com', lichess: 'Lichess', here: 'Played here', account: 'In your account' };
+export const opponentOf = game => (game.color === 'w' ? game.black : game.white) ?? 'Opponent';
+const opponentElo = game => (game.color === 'w' ? game.blackElo : game.whiteElo);
+export const RESULT_WORD = { win: 'Won', loss: 'Lost', draw: 'Draw' };
+export function finalFen(game) { try { return replay(game.root, game.moves).fen(); } catch { return game.root; } }
+
+export function scoreText(score) {
+  if (score == null) return '';
+  if (Math.abs(score) >= MATE - 1000) return (score > 0 ? '' : '-') + 'M' + (MATE - Math.abs(score));
+  const pawns = score / 100;
+  return (pawns > 0 ? '+' : '') + pawns.toFixed(Math.abs(pawns) >= 10 ? 0 : 1);
+}
+
+export function LibraryPage() {
+  useStores(games, profiles, checking, importing, cloud);
+  const { list, loaded, reviews } = games.get();
+  const sync = profiles.get();
+  const check = checking.get();
+  const shared = cloud.get();
+  const [query, setQuery] = useState('');
+  const [source, setSource] = useState('all');
+  const [result, setResult] = useState('all');
+  useEffect(() => { syncProfiles(); }, []);
+  const all = useMemo(() => [...list, ...shared.games.filter(g => !list.some(l => l.id === g.id))].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')), [list, shared.games]);
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return all.filter(g => (source === 'all' || g.source === source) && (result === 'all' || g.outcome === result) &&
+      (!q || [g.white, g.black, g.opening, g.note, g.title].some(v => v?.toLowerCase().includes(q))));
+  }, [all, query, source, result]);
+  if (!loaded) return html`<div class="page"><h1 class="page-title">Library</h1><div class="spinner" style="margin:60px auto"></div></div>`;
+  if (!all.length) return html`<div class="page"><h1 class="page-title">Library</h1><${AddGames} first=${true} /></div>`;
+  const sources = [...new Set(all.map(g => g.source))];
+  const groups = [];
+  for (const game of shown.slice(0, 300)) {
+    const day = localDay(new Date(game.date));
+    let group = groups[groups.length - 1];
+    if (!group || group.day !== day) groups.push(group = { day, label: shortDate(game.date), games: [] });
+    group.games.push(game);
+  }
+  const names = [sync.chesscom && ['Chess.com', sync.chesscom], sync.lichess && ['Lichess', sync.lichess]].filter(Boolean);
+  const job = importing.get();
+  return html`<div class="page">
+    <h1 class="page-title">Library</h1>
+    <div class="card pad stack" style="gap:8px">
+      ${names.length ? html`<div class="spread row"><strong>${names.map(n => n[1]).join(' · ')}</strong>
+        <span class="small muted">${job?.status === 'running' ? `Adding games… ${job.count}` : sync.lastSync ? `Synced ${ago(sync.lastSync)}` : ''}</span></div>` : null}
+      ${check.active ? html`<div class="progress"><i style=${`width:${(check.done / Math.max(1, check.total)) * 100}%`}></i></div>
+        <div class="spread row small muted"><span>Checking your games for mistakes</span><span>${check.done.toLocaleString()} of ${check.total.toLocaleString()}</span></div>`
+        : html`<div class="spread row small muted"><span>${plural(all.length, 'game')}</span><a href="#/library/import" class="small">Add games</a></div>`}
+      ${job?.status === 'failed' ? html`<p class="small error">${job.error}</p>` : null}
+    </div>
+    <${Scorecard} list=${all} reviews=${reviews} />
+    <label class="search section"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
+      <input type="search" placeholder="Player, opening or notes" value=${query} onInput=${e => setQuery(e.target.value)} aria-label="Search games" /></label>
+    <div class="chips" style="margin-top:10px">
+      ${sources.length > 1 ? [['all', 'All'], ...sources.map(s => [s, SITE_LABEL[s] ?? s])].map(([id, name]) => html`<button class=${cx('chip', source === id && 'on')} onClick=${() => setSource(id)}>${name}</button>`) : null}
+      ${[['all', 'Any result'], ['win', 'Won'], ['draw', 'Drawn'], ['loss', 'Lost']].map(([id, name]) => html`<button class=${cx('chip', result === id && 'on')} onClick=${() => setResult(id)}>${name}</button>`)}
+    </div>
+    ${groups.map(group => html`<div class="section">
+      <div class="section-head"><h2>${group.label}</h2><span class="small muted">${plural(group.games.length, 'game')}</span></div>
+      <div class="card list">${group.games.map(game => html`<${GameRow} game=${game} review=${reviews[game.id]} />`)}</div>
+    </div>`)}
+    ${!shown.length ? html`<p class="empty">No game matches.</p>` : null}
+    ${shown.length > 300 ? html`<p class="empty small">Showing the newest 300. Search to find older games.</p>` : null}
+  </div>`;
+}
+
+function ago(time) {
+  const minutes = Math.round((Date.now() - time) / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  return hours < 24 ? `${hours} h ago` : shortDate(time);
+}
+
+export function GameRow({ game, review }) {
+  const mistakes = review ? (review.counts[game.color]?.Mistake ?? 0) + (review.counts[game.color]?.Blunder ?? 0) : null;
+  const accuracy = review?.accuracy?.[game.color];
+  const side = game.color === 'w' ? 'White' : 'Black';
+  const elo = opponentElo(game);
+  return html`<a href=${'#/library/game/' + encodeURIComponent(game.id)} class="game-row">
+    ${accuracy != null
+      ? html`<div class=${'acc ' + (game.outcome ?? '')}><b>${Math.round(accuracy)}</b><span>${RESULT_WORD[game.outcome] ?? ''}</span></div>`
+      : html`<div style="width:56px;flex:none"><${Thumb} fen=${finalFen(game)} orientation=${game.color} /></div>`}
+    <div class="grow">
+      <div class="row" style="gap:8px"><strong class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.title ?? game.opening ?? 'Game'}</strong>
+        ${accuracy == null && game.outcome ? html`<span class=${'result ' + game.outcome}>${RESULT_WORD[game.outcome]}</span>` : null}</div>
+      <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${game.title ? side : `vs ${opponentOf(game)}${elo ? ` (${elo})` : ''}`}</div>
+      <div class="small muted">${game.title ? '' : side + ' · '}${plural(Math.ceil(game.moves.length / 2), 'move')}${mistakes ? html` · <span style="color:var(--danger)">${plural(mistakes, 'mistake')}</span>` : ''}${review && !review.complete ? ' · Checking' : ''}</div>
+    </div>
+    ${chevron}
+  </a>`;
+}
+
+/** Last 20 reviewed games: accuracy, results, and the moves worth a look. */
+function Scorecard({ list, reviews }) {
+  const recent = list.filter(g => g.outcome && reviews[g.id]?.complete).slice(0, 20);
+  if (recent.length < 3) return null;
+  const values = recent.map(g => reviews[g.id].accuracy[g.color]).filter(v => v != null);
+  const average = values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : null;
+  const won = recent.filter(g => g.outcome === 'win').length, drawn = recent.filter(g => g.outcome === 'draw').length, lost = recent.length - won - drawn;
+  const count = label => recent.reduce((sum, g) => sum + (reviews[g.id].counts[g.color]?.[label] ?? 0), 0);
+  return html`<div class="card pad section scorecard">
+    ${average != null ? html`<div class="ring-score"><b>${average}</b><span>accuracy</span></div>` : null}
+    <div class="grow stack" style="gap:8px">
+      <strong>Last ${recent.length} games</strong>
+      <div class="wdl"><i class="win" style=${`flex:${won}`}></i><i class="draw" style=${`flex:${drawn}`}></i><i class="loss" style=${`flex:${lost}`}></i></div>
+      <div class="spread row small"><span style="color:var(--good)">${won} won</span><span class="muted">${plural(drawn, 'draw')}</span><span style="color:var(--danger)">${lost} lost</span></div>
+      <div class="spread row small muted"><span><b style="color:${GRADE_COLORS.Brilliant}">!!</b> ${count('Brilliant')} brilliant</span><span><b style="color:${GRADE_COLORS.Mistake}">?</b> ${count('Mistake')} mistakes</span><span><b style="color:${GRADE_COLORS.Blunder}">??</b> ${count('Blunder')} blunders</span></div>
+    </div>
+  </div>`;
+}
+
+export function AddGames({ first = false }) {
+  const job = useStore(importing);
+  const saved = useStore(profiles);
+  const [site, setSite] = useState(saved.lichess && !saved.chesscom ? 'lichess' : 'chesscom');
+  const [name, setName] = useState(saved[site] ?? '');
+  const running = job?.status === 'running';
+  async function submit(event) {
+    event.preventDefault();
+    if (!validName(site, name)) { importing.set({ site, name, error: `Enter a valid ${site === 'chesscom' ? 'Chess.com' : 'Lichess'} username.`, status: 'failed' }); return; }
+    const ok = await importGames(site, name);
+    if (ok) { const added = importing.get().count; showToast(added ? `${plural(added, 'game')} added` : 'No new games'); if (!first) go('/library'); }
+  }
+  return html`<form class="card pad stack" onSubmit=${submit}>
+    ${first ? html`<h2>Add your games</h2><p class="muted">Square Force checks each game for mistakes and turns them into practice. Your games stay in this browser${''}.</p>` : null}
+    <div class="segmented" role="group" aria-label="Site">
+      <button type="button" aria-pressed=${site === 'chesscom'} onClick=${() => { setSite('chesscom'); setName(saved.chesscom ?? ''); }}>Chess.com</button>
+      <button type="button" aria-pressed=${site === 'lichess'} onClick=${() => { setSite('lichess'); setName(saved.lichess ?? ''); }}>Lichess</button>
+    </div>
+    <input class="field" placeholder="Username" autocomplete="off" autocapitalize="off" spellcheck="false" value=${name} onInput=${e => setName(e.target.value)} aria-label="Username" />
+    <button class="btn primary wide" disabled=${running || !name.trim()}>${running ? html`<span class="spinner"></span> Adding games… ${job.count || ''}` : 'Add games'}</button>
+    ${job?.status === 'failed' && job.site === site ? html`<p class="small error">${job.error}</p>` : null}
+    <p class="tiny muted">We send the username to ${site === 'chesscom' ? 'Chess.com' : 'Lichess'} to download public games. No password is needed.</p>
+  </form>`;
+}
+
+export function ImportPage() {
+  return html`<div class="page"><${TitleBar} title="Add games" backTo="/library" /><${AddGames} /></div>`;
+}
+
+// One game: its summary first; the move-by-move review opens from it.
+export function GamePage({ id, ply: startPly }) {
+  useStores(games, cloud);
+  const game = gameByID(id) ?? cloud.get().games.find(g => g.id === id);
+  const summary = games.get().reviews[id];
+  const [mode, setMode] = useState(startPly != null ? 'review' : 'summary');
+  const [allowed, setAllowed] = useState(null);
+  useEffect(() => {
+    if (mode === 'review' && allowed === null && game) setAllowed(permits('reviews', id) && openAllowance('reviews', id));
+  }, [mode, allowed, game?.id]);
+  if (!games.get().loaded) return html`<div class="page"><${TitleBar} title="Game" backTo="/library" /></div>`;
+  if (!game) return html`<div class="page"><${TitleBar} title="Game" backTo="/library" /><p class="empty">This game isn’t in your library.</p></div>`;
+  if (mode === 'review') {
+    if (allowed === null) return null;
+    if (!allowed) return html`<${LimitPage} kind="reviews" title=${game.title ?? `vs ${opponentOf(game)}`} onClose=${() => { setMode('summary'); setAllowed(null); }} />`;
+    return html`<${ReviewPage} game=${game} startPly=${startPly != null ? +startPly : null} onClose=${() => { setMode('summary'); setAllowed(null); }} />`;
+  }
+  return html`<${GameSummary} game=${game} summary=${summary} onReview=${() => setMode('review')} />`;
+}
+
+function GameSummary({ game, summary, onReview }) {
+  const me = game.color, them = me === 'w' ? 'b' : 'w';
+  const names = { w: game.white ?? 'White', b: game.black ?? 'Black' };
+  const elos = { w: game.whiteElo, b: game.blackElo };
+  const complete = summary?.complete;
+  const isPro = useStore(pro, p => p.pro);
+  async function remove() {
+    if (!confirm('Delete this game from this browser?')) return;
+    await deleteGame(game.id);
+    go('/library', true);
+    showToast('Game deleted');
+  }
+  function download() {
+    const blob = new Blob([toPGN({ root: game.root, moves: game.moves, headers: { White: names.w, Black: names.b, Result: game.result ?? '*', Date: (game.date ?? '').slice(0, 10).replace(/-/g, '.') } })], { type: 'application/x-chess-pgn' });
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `square-force-${game.id}.pgn` });
+    link.click(); URL.revokeObjectURL(link.href);
+  }
+  return html`<div class="page wide">
+    <${TitleBar} title=${game.title ?? game.opening ?? 'Game'} backTo="/library" />
+    <div class="board-page">
+      <div class="board-wrap"><${Board} fen=${finalFen(game)} orientation=${me} lastMove=${game.moves[game.moves.length - 1]} sound=${false} label="Final position" /></div>
+      <div class="board-side">
+        <div class="card pad stack" style="gap:10px">
+          ${[me, them].map(side => html`<div class="spread row">
+            <span><strong>${names[side]}</strong>${elos[side] ? html` <span class="muted small">(${elos[side]})</span>` : null}</span>
+            ${complete && summary.accuracy[side] != null ? html`<span class="pill" title="Accuracy">${Math.round(summary.accuracy[side])}</span>` : null}
+          </div>`)}
+          <div class="small muted">${[RESULT_WORD[game.outcome], game.termination, shortDate(game.date), SITE_LABEL[game.source]].filter(Boolean).join(' · ')}</div>
+        </div>
+        ${complete ? html`<${EvalCurve} curve=${summary.curve} color=${me} />
+          <${GradeTable} counts=${summary.counts} names=${names} />` : html`<${CheckingNote} game=${game} />`}
+        <div class="board-actions">
+          <button class="btn primary" onClick=${onReview} data-testid="reviewGame">${complete ? 'Review' : 'Review now'}</button>
+          ${summary?.practice?.length ? html`<a class="btn" href=${'#/foryou/mistakes/' + encodeURIComponent(game.id)}>Fix ${summary.practice.length === 1 ? 'the mistake' : `${summary.practice.length} mistakes`}</a>` : null}
+        </div>
+        <div class="row" style="justify-content:center;gap:4px">
+          ${game.url ? html`<a class="btn small quiet" href=${game.url} target="_blank" rel="noopener">Open on ${SITE_LABEL[game.source]}</a>` : null}
+          <button class="btn small quiet" onClick=${download}>Download PGN</button>
+          ${game.source !== 'account' ? html`<button class="btn small quiet" onClick=${remove}>Delete</button>` : null}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function CheckingNote({ game }) {
+  const state = useStore(checking);
+  const busy = state.current === game.id;
+  return html`<div class="card pad small muted">${busy ? 'Checking this game for mistakes now.' : 'This game is waiting to be checked for mistakes. Review it now to check it first.'}</div>`;
+}
+
+function EvalCurve({ curve, color, ply, onPick }) {
+  if (!curve?.length) return null;
+  const w = 300, h = 64;
+  const points = curve.map((c, i) => `${(i / Math.max(1, curve.length - 1)) * w},${h - (c / 100) * h}`);
+  const flip = color === 'b';
+  return html`<div class="card" style="padding:10px 12px">
+    <svg viewBox=${`0 0 ${w} ${h}`} style=${`width:100%;height:64px;display:block;${flip ? 'transform:scaleY(-1)' : ''}`} preserveAspectRatio="none" aria-label="Advantage over the game"
+      onClick=${onPick ? e => { const r = e.currentTarget.getBoundingClientRect(); onPick(Math.round(((e.clientX - r.left) / r.width) * (curve.length - 1))); } : null}>
+      <rect width=${w} height=${h} fill="#3a3a3c" />
+      <polygon points=${`0,${h} ${points.join(' ')} ${w},${h}`} fill="#f4f1ea" />
+      <line x1="0" x2=${w} y1=${h / 2} y2=${h / 2} stroke="#888" stroke-width="0.6" stroke-dasharray="3 3" />
+      ${ply != null ? html`<line x1=${(ply / Math.max(1, curve.length - 1)) * w} x2=${(ply / Math.max(1, curve.length - 1)) * w} y1="0" y2=${h} stroke="var(--primary)" stroke-width="2" />` : null}
+    </svg>
+  </div>`;
+}
+
+function GradeTable({ counts, names }) {
+  const rows = GRADE_ORDER.filter(label => (counts.w[label] ?? 0) + (counts.b[label] ?? 0) > 0);
+  return html`<div class="card grades">
+    <div class="grade-head"><span></span><span>${names.w}</span><span>${names.b}</span></div>
+    ${rows.map(label => html`<div class="grade-line"><span><i class="grade-dot" style=${`background:${GRADE_COLORS[label]}`}></i> ${label}</span><b>${counts.w[label] ?? 0}</b><b>${counts.b[label] ?? 0}</b></div>`)}
+  </div>`;
+}
+
+const GRADE_TEXT = {
+  Brilliant: 'A sacrifice that works.', Best: 'The strongest move.', Great: 'Close to the best move.', Good: 'A sound move.',
+  Inaccuracy: 'A weaker move.', Mistake: 'This gives away part of the advantage.', Blunder: 'This changes the game.',
+};
+
+function ReviewPage({ game, startPly, onClose }) {
+  const [review, setReview] = useState(null);
+  const [frames, setFrames] = useState([]);
+  const [ply, setPly] = useState(startPly ?? 0);
+  const [showBest, setShowBest] = useState(true);
+  const [error, setError] = useState(null);
+  const orientation = game.color ?? 'w';
+  useEffect(() => {
+    let live = true;
+    const controller = new AbortController();
+    (async () => {
+      const saved = await fullReview(game.id);
+      if (!live) return;
+      if (saved?.complete) { setReview(saved); return; }
+      // Check it now, ahead of the background queue.
+      try {
+        const who = owner.get();
+        const result = await reviewGame(game, { priority: 2, signal: controller.signal, onFrame: frame => live && setFrames(list => [...list, frame]) });
+        if (!live) return;
+        if (game.source !== 'account' && gameByID(game.id)) {
+          await records.put('reviews', result, who);
+          const { frames: _, ...summary } = result;
+          games.patch({ reviews: { ...games.get().reviews, [game.id]: summary } });
+        }
+        setReview(result);
+      } catch (e) { if (live && e.name !== 'AbortError') setError('The review stopped. Try again.'); }
+    })();
+    return () => { live = false; controller.abort(); };
+  }, [game.id]);
+  useEffect(() => {
+    const key = event => {
+      if (event.target.closest?.('input, textarea')) return;
+      if (event.key === 'ArrowLeft') setPly(p => Math.max(0, p - 1));
+      if (event.key === 'ArrowRight') setPly(p => Math.min(game.moves.length, p + 1));
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, []);
+  const title = game.title ?? `vs ${opponentOf(game)}`;
+  if (!review) {
+    const done = frames.length, total = game.moves.length + 1;
+    return html`<${BoardFrame} title=${title} right=${html`<button class="btn small quiet" onClick=${onClose}>Done</button>`}
+      board=${html`<${Board} fen=${replay(game.root, game.moves.slice(0, Math.max(0, done - 1))).fen()} orientation=${orientation} lastMove=${done > 1 ? game.moves[done - 2] : null} sound=${false} />`}
+      side=${html`<${Coach} title=${error ? 'Review stopped' : 'Checking every move'} text=${error ?? `${done} of ${total} positions`} tone=${error ? 'bad' : null}>
+        ${error ? null : html`<div class="progress" style="margin-top:8px"><i style=${`width:${(done / total) * 100}%`}></i></div>`}</${Coach}>`} />`;
+  }
+  const grades = review.grades;
+  const grade = grades[ply];
+  const frame = review.frames[ply];
+  const before = review.frames[ply - 1];
+  const fen = replay(game.root, game.moves.slice(0, ply)).fen();
+  const beforeFen = ply ? replay(game.root, game.moves.slice(0, ply - 1)).fen() : null;
+  const move = ply ? game.moves[ply - 1] : null;
+  const better = grade && grade.best && grade.best !== move && !['Best', 'Brilliant'].includes(grade.label);
+  const arrows = [];
+  if (showBest && better) arrows.push({ from: grade.best.slice(0, 2), to: grade.best.slice(2, 4), color: 'best' });
+  const score = frame?.best ?? (frame?.result === '1-0' ? MATE : frame?.result === '0-1' ? -MATE : 0);
+  const mover = before?.turn === 'w' ? 'White' : 'Black';
+  let coachTitle = 'Start', coachText = 'Step through the game, or tap a move.';
+  if (ply && grade) {
+    coachTitle = `${sanOf(beforeFen, move)} is ${/^[AEIOU]/.test(grade.label) ? 'an' : 'a'} ${grade.label.toLowerCase()} move`;
+    coachText = better ? `${GRADE_TEXT[grade.label]} ${mover} had ${sanOf(beforeFen, grade.best)} instead.` : GRADE_TEXT[grade.label];
+  } else if (ply) { coachTitle = sanOf(beforeFen, move); coachText = frame?.result ? (frame.reason ?? 'Game over.') : null; }
+  const whiteShare = chance(score);
+  return html`<${BoardFrame} title=${title} right=${html`<button class="btn small quiet" onClick=${onClose}>Done</button>`}
+    board=${html`<div class="review-board"><div class="evalbar vertical" aria-hidden="true" style=${orientation === 'b' ? 'transform:rotate(180deg)' : ''}><i style=${`height:${whiteShare}%`}></i></div>
+      <${Board} fen=${fen} orientation=${orientation} lastMove=${move} arrows=${arrows} badge=${grade && move ? { square: move.slice(2, 4), grade: grade.label } : null} label="Review board" /></div>`}
+    side=${html`<${Coach} title=${coachTitle} text=${coachText} tone=${grade && ['Mistake', 'Blunder'].includes(grade.label) ? 'bad' : grade && ['Best', 'Brilliant', 'Great'].includes(grade.label) ? 'good' : null}>
+        <span class="tiny muted">${scoreText(score)}${frame?.depth ? ` · depth ${frame.depth}` : ''}</span></${Coach}>
+      <${EvalCurve} curve=${review.curve} color=${orientation} ply=${ply} onPick=${setPly} />
+      <${MoveStrip} root=${game.root} moves=${game.moves} ply=${ply} onSelect=${setPly} grades=${grades} />
+      <div class="board-actions">
+        <button class="btn" onClick=${() => setPly(0)} aria-label="First move">${icons.first}</button>
+        <button class="btn" onClick=${() => setPly(Math.max(0, ply - 1))} aria-label="Previous move">${icons.prev}</button>
+        <button class="btn" onClick=${() => setPly(Math.min(game.moves.length, ply + 1))} aria-label="Next move">${icons.next}</button>
+        <button class="btn" onClick=${() => setPly(game.moves.length)} aria-label="Last move">${icons.last}</button>
+      </div>
+      <div class="row" style="justify-content:center;gap:6px;flex-wrap:wrap">
+        <button class="btn small quiet" onClick=${() => setShowBest(!showBest)}>${showBest ? 'Hide best move' : 'Show best move'}</button>
+        <button class="btn small quiet" onClick=${() => { const next = Object.keys(grades).map(Number).find(p => p > ply && grades[p] && ['Mistake', 'Blunder'].includes(grades[p].label) && review.frames[p - 1].turn === orientation); if (next) setPly(next); else showToast('No more mistakes'); }}>Next mistake</button>
+      </div>`} />`;
+}
