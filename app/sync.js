@@ -21,12 +21,13 @@ export function register(domain) { domains.push(domain); }
 
 register({
   collect() {
-    const { done, started, watched } = lessons.get();
+    const { done, started, watched, recalled = {} } = lessons.get();
     const rows = {};
     const row = id => (rows[id] ??= { kind: 'lesson', item_id: id, value: {} });
     for (const [id, at] of Object.entries(started)) if (typeof at === 'string') row(id).value.started_at = at;
     for (const [id, at] of Object.entries(done)) row(id).value.done_at = at;
     for (const id of Object.keys(watched)) row(id).value.watched = true;
+    for (const [id, { at }] of Object.entries(recalled)) row(id).value.recalled_at = at;
     return Object.values(rows);
   },
   apply(rows) {
@@ -36,6 +37,7 @@ register({
       if (v.done_at && !(value.done[id] <= v.done_at)) value.done[id] = v.done_at;
       if (v.started_at && !value.started[id]) value.started[id] = v.started_at;
       if (v.watched) value.watched[id] = true;
+      if (v.recalled_at && !(value.recalled[id]?.at <= v.recalled_at)) value.recalled[id] = { assisted: false, ...value.recalled[id], at: v.recalled_at };
     }
     lessons.set(value);
   },
