@@ -135,6 +135,21 @@ async function computerMove(root, moves, strength, signal) {
   return found.best && legal.includes(found.best) ? found.best : legal[0];
 }
 
+// Draw offers, as in the apps: three per side, ten plies apart. The computer agrees only after 40 plies,
+// when its own search says it has nothing to play for.
+function drawUnavailable(draws, side, ply) {
+  if (draws?.pending) return 'Draw offer pending';
+  const mine = draws?.[side];
+  if (mine?.count >= 3) return 'All 3 draw offers used';
+  if (mine?.ply != null && ply - mine.ply < 10) return `Offer again in ${10 - Math.max(0, ply - mine.ply)} moves`;
+  return null;
+}
+/** Whether a side still has material that could ever give checkmate. */
+function canMate(position, side) {
+  const own = position.board().flat().filter(p => p && p.color === side).map(p => p.type);
+  return own.some(t => ['p', 'r', 'q'].includes(t)) || own.filter(t => t === 'b' || t === 'n').length >= 2;
+}
+
 const clockText = ms => {
   const total = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(total / 60), sec = total % 60;
   return ms < 10000 && ms > 0 ? (Math.max(0, ms) / 1000).toFixed(1) : `${m}:${String(sec).padStart(2, '0')}`;
@@ -154,6 +169,7 @@ export function ComputerGame() {
   const [flipped, setFlipped] = useState(false);
   const [view, setView] = useState(null); // a ply being looked at, or null for the live position
   const [ended, setEnded] = useState(null);
+  const [drawNotice, setDrawNotice] = useState(null);
   const [, tick] = useState(0);
   const abort = useRef(null);
   const mode = modeOf(game), root = rootOf(game);
@@ -202,7 +218,10 @@ export function ComputerGame() {
       const now = Date.now();
       clock = clock.since ? { ...clock, [side]: timeLeft(clock, side, side, now) + clock.increment, since: now } : { ...clock, since: now };
     }
-    update({ moves: [...g.moves, uci], clock });
+    // A move by the other side passes over a pending offer.
+    const draws = g.draws?.pending && g.draws.pending !== side ? { ...g.draws, pending: null } : g.draws;
+    setDrawNotice(null);
+    update({ moves: [...g.moves, uci], clock, draws });
   }
   async function finish(resultText, reason) {
     const g = current.get().game;
@@ -248,11 +267,35 @@ export function ComputerGame() {
     const side = mode === 'computer' ? game.color : turn;
     if (!confirm(mode === 'computer' ? 'Resign this game?' : `${side === 'w' ? 'White' : 'Black'} resigns?`)) return;
     abort.current?.abort();
-    finish(side === 'w' ? '0-1' : '1-0', 'Resignation');
+    const winner = side === 'w' ? 'b' : 'w';
+    // A winner without mating material can't win: the game is drawn.
+    if (!canMate(position, winner)) finish('1/2-1/2', 'Resignation · insufficient material');
+    else finish(side === 'w' ? '0-1' : '1-0', 'Resignation');
   }
-  function agreeDraw() {
-    if (!confirm('Agree to a draw?')) return;
-    finish('1/2-1/2', 'Draw agreed');
+  const offering = mode === 'computer' ? game?.color : turn;
+  const drawBlocked = game ? drawUnavailable(game.draws, offering, game.moves.length) : null;
+  async function offerDraw() {
+    if (drawBlocked) return;
+    const ply = game.moves.length;
+    const draws = { ...game.draws, [offering]: { count: (game.draws?.[offering]?.count ?? 0) + 1, ply }, pending: offering };
+    update({ draws });
+    if (mode !== 'computer') { setDrawNotice(`${offering === 'w' ? 'White' : 'Black'} offers a draw. ${offering === 'w' ? 'Black' : 'White'} can accept after this move.`); return; }
+    let accepts = false;
+    if (ply >= 40) {
+      try {
+        const found = await search({ fen: root, moves: game.moves, movetime: 700 }, { priority: 2 });
+        const score = found.lines[0]?.score;
+        accepts = score != null && (game.color === 'w' ? -score : score) <= 20;
+      } catch { accepts = false; }
+    }
+    if (accepts) { abort.current?.abort(); finish('1/2-1/2', 'Draw by agreement'); return; }
+    update({ draws: { ...draws, pending: null } });
+    setDrawNotice('Draw declined. The computer plays on.');
+  }
+  function answerDraw(accept) {
+    if (accept) { finish('1/2-1/2', 'Draw by agreement'); return; }
+    update({ draws: { ...game.draws, pending: null } });
+    setDrawNotice('Draw declined · keep playing');
   }
   const won = { win: 'You won', loss: 'You lost', draw: 'Draw' };
   if (ended) {
@@ -298,9 +341,12 @@ export function ComputerGame() {
       <div class="board-actions">
         ${mode !== 'two' || game.allowUndo ? html`<button class="btn" onClick=${takeback} disabled=${!canUndo}><span style="width:20px;height:20px">${icons.undo}</span>Undo</button>` : null}
         ${mode !== 'two' ? html`<button class="btn" onClick=${showHint} disabled=${!canHint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>` : null}
-        ${mode === 'two' ? html`<button class="btn" onClick=${agreeDraw} disabled=${!game.moves.length}>Draw</button>` : null}
+        ${mode !== 'solo' && game.draws?.pending && mode === 'two' && game.draws.pending !== turn
+          ? html`<button class="btn" onClick=${() => answerDraw(true)}>Accept draw</button><button class="btn" onClick=${() => answerDraw(false)}>Decline</button>`
+          : mode !== 'solo' ? html`<button class="btn" onClick=${offerDraw} disabled=${!game.moves.length || !!drawBlocked || computerTurn} title=${drawBlocked ?? ''}>Offer draw</button>` : null}
         ${mode !== 'solo' ? html`<button class="btn" onClick=${resign} disabled=${!game.moves.length}>Resign</button>`
           : html`<button class="btn" onClick=${() => { if (confirm('End this practice game?')) finish('*', 'Ended'); }}>End</button>`}
       </div>
-      ${hint ? html`<p class="small muted" style="text-align:center">Try ${sanOf(fen, hint)}.</p>` : null}`} />`;
+      ${hint ? html`<p class="small muted" style="text-align:center">Try ${sanOf(fen, hint)}.</p>` : null}
+      ${drawNotice ? html`<p class="small muted" style="text-align:center">${drawNotice}</p>` : null}`} />`;
 }
