@@ -41,6 +41,8 @@ const PracticeHome = lazy('./practice.js', 'PracticeHome');
 const Road = lazy('./road.js', 'RoadPage');
 const ForYou = lazy('./foryou.js', 'ForYouPage');
 const Stats = lazy('./stats.js', 'StatsPage');
+const StatsGames = lazy('./stats.js', 'StatsGamesPage');
+const Trends = lazy('./stats.js', 'MoveTrendsPage');
 const Mistakes = lazy('./foryou.js', 'MistakesPage');
 const FindAgain = lazy('./foryou.js', 'FindAgainPage');
 const TrapsMet = lazy('./foryou.js', 'TrapsMetPage');
@@ -50,6 +52,7 @@ const Computer = lazy('./play.js', 'ComputerGame');
 const Library = lazy('./library.js', 'LibraryPage');
 const Game = lazy('./library.js', 'GamePage');
 const Import = lazy('./library.js', 'ImportPage');
+const Storage = lazy('./library.js', 'StoragePage');
 const Settings = lazy('./settings.js', 'SettingsPage');
 const Pro = lazy('./pro.js', 'ProPage');
 
@@ -68,7 +71,7 @@ function page({ parts, query }) {
       if (a === 'road') return html`<${Road} parts=${parts.slice(2)} />`;
       return html`<${LearnHome} />`;
     case 'foryou':
-      if (a === 'stats') return html`<${Stats} />`;
+      if (a === 'stats') return b === 'games' ? html`<${StatsGames} />` : b === 'trends' ? html`<${Trends} period=${query.period} />` : html`<${Stats} />`;
       if (a === 'mistakes') return html`<${Mistakes} id=${b} />`;
       if (a === 'review') return html`<${FindAgain} id=${b} key=${b} />`;
       if (a === 'traps') return html`<${TrapsMet} />`;
@@ -80,6 +83,7 @@ function page({ parts, query }) {
     case 'library':
       if (a === 'game') return html`<${Game} id=${b} ply=${query.ply} key=${b} />`;
       if (a === 'import') return html`<${Import} site=${b} />`;
+      if (a === 'storage') return html`<${Storage} />`;
       return html`<${Library} />`;
     case 'settings': return html`<${Settings} page=${a} key=${a ?? ''} />`;
     case 'pro': return html`<${Pro} />`;

@@ -86,6 +86,9 @@ export const records = {
   async remove(name, id, who = owner.get()) {
     return tx(name, 'readwrite', objects => { objects.delete(`${who}:${id}`); });
   },
+  async removeMany(name, ids, who = owner.get()) {
+    return tx(name, 'readwrite', objects => { for (const id of ids) objects.delete(`${who}:${id}`); });
+  },
   async clearOwner(who) {
     for (const name of ['games', 'reviews']) {
       const list = await records.all(name, who);
