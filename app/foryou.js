@@ -12,6 +12,7 @@ import { BoardFrame } from './lesson.js';
 import { topOpenings, PHASES } from './learn.js';
 import { lessons as lessonProgress, ownPractice, mistakeReviews, dueReviews, answerReview, REVIEW_SESSION } from './progress.js';
 import { pro } from './account.js';
+import { trapEncounters, encounterMessage, trapTitle } from './encounters.js';
 
 export { ownPractice };
 
@@ -98,6 +99,7 @@ export function ForYouPage() {
   useStores(games, ownPractice, lessonProgress, mistakeReviews, pro);
   const { list, loaded, reviews } = games.get();
   const { data: lessons } = useData('./data/lessons.json');
+  const traps = useTraps(list);
   const solved = ownPractice.get().solved;
   const items = useMemo(() => practiceItems(), [list, reviews]);
   const open = items.filter(i => !solved[i.id]);
@@ -155,6 +157,58 @@ export function ForYouPage() {
       <div class="section-head"><h2>Your openings</h2><a href="#/foryou/openings">All</a></div>
       <div class="card list">${openings.map(o => html`<${OpeningRow} opening=${o} />`)}</div>
     </div>` : null}
+    ${traps?.length ? html`<div class="section">
+      <div class="section-head"><h2>Traps you meet</h2><a href="#/foryou/traps">All</a></div>
+      <div class="card list">${traps.filter(r => r.first).slice(0, 3).map(row => html`<${TrapRow} row=${row} />`)}</div>
+    </div>` : null}
+  </div>`;
+}
+
+/** Trap encounters with their Road to 2000+ lessons; `first` marks the first row of each name. */
+function useTraps(list) {
+  const { data: index } = useData('./data/road/traps.json');
+  const [counts, setCounts] = useState(null);
+  useEffect(() => {
+    let live = true;
+    if (list.length) trapEncounters(list).then(found => live && setCounts(found), () => live && setCounts([]));
+    return () => { live = false; };
+  }, [list]);
+  return useMemo(() => {
+    if (!index || !counts) return null;
+    const lessons = new Map(index.lessons.map(l => [l.id, l])), titles = new Set();
+    return counts.map(count => {
+      const lesson = lessons.get(count.lessonID);
+      if (!lesson) return null;
+      const title = trapTitle(lesson), first = !titles.has(title);
+      titles.add(title);
+      return { count, lesson, title, first };
+    }).filter(Boolean);
+  }, [index, counts]);
+}
+
+function TrapRow({ row }) {
+  const { count, lesson, title } = row;
+  // Shown from the player's side: the one who could punish it, or the one who could fall for it.
+  const orientation = count.role === 'trap' ? lesson.side : lesson.side === 'w' ? 'b' : 'w';
+  return html`<a href=${`#/learn/road/trap/${lesson.id}/${Math.max(0, lesson.exercises.indexOf(count.id))}`}>
+    <div style="width:44px;flex:none"><${Thumb} fen=${lesson.previewFEN} orientation=${orientation} lastMove=${count.threat} /></div>
+    <div class="grow"><strong>${title}</strong><div class="small muted">${encounterMessage(count)}</div></div>
+    ${chevron}
+  </a>`;
+}
+
+export function TrapsMetPage() {
+  useStore(games);
+  const traps = useTraps(games.get().list);
+  const groups = [[3, 'You fell for'], [2, 'Your chances'], [1, 'You stopped']];
+  return html`<div class="page"><${TitleBar} title="Traps you meet" backTo="/foryou" />
+    ${!traps ? html`<div class="spinner" style="margin:40px auto"></div>`
+      : !traps.length ? html`<p class="empty">Opening traps from your games appear here.</p>`
+      : groups.map(([priority, title]) => {
+        const rows = traps.filter(r => r.count.priority === priority);
+        return rows.length ? html`<div class="section"><div class="section-head"><h2>${title}</h2></div>
+          <div class="card list">${rows.map(row => html`<${TrapRow} row=${row} />`)}</div></div>` : null;
+      })}
   </div>`;
 }
 
