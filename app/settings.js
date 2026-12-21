@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useInterval, useStore, useStores, cx, plural } from './lib.js';
 import { TitleBar, icons, chevron, showToast, openDialog, closeDialog } from './ui.js';
 import { account, pro, signIn, signOut, linkIdentity, displayName, providers, lichessName, deleteAccount, adoptGuest, sendEmailLink, signInWithPassword } from './account.js';
-import { prefs, BOARD_THEMES, FEEDBACK_STYLES, chooseFeedback } from './settings-store.js';
+import { prefs, BOARD_THEMES, FEEDBACK_STYLES, chooseFeedback, PIECE_STYLES, pieceURL } from './settings-store.js';
 import { Board } from './board.js';
 import { profiles, games, saveGame } from './games.js';
 import { cloud, cloudReason, copyToAccount, deleteCloudGame, deviceCopy, gameTitle } from './cloud.js';
@@ -237,6 +237,9 @@ export function BoardStyleOptions() {
           <label class="row small" style="gap:8px">Light squares <input type="color" value=${value.light} onInput=${e => set({ board: 'Custom', light: e.target.value })} /></label>
           <label class="row small" style="gap:8px">Dark squares <input type="color" value=${value.dark} onInput=${e => set({ board: 'Custom', dark: e.target.value })} /></label>
         </div>` : null}
+        <div class="piece-styles" role="group" aria-label="Pieces">${PIECE_STYLES.map(name => html`<button class="piece-style" aria-pressed=${(value.pieces ?? 'Classic') === name}
+            aria-label=${name + ' pieces'} onClick=${() => set({ pieces: name })}>
+            <span aria-hidden="true"><img src=${pieceURL('wn', name)} alt="" /><img src=${pieceURL('wk', name)} alt="" /></span>${name}</button>`)}</div>
         <div class="stack" style="gap:6px"><strong class="small">Move feedback</strong>
           <div class="segmented" role="group" aria-label="Move feedback">${FEEDBACK_STYLES.map(f => html`<button aria-pressed=${value.moveFeedback === f.id} onClick=${() => chooseFeedback(f.id, 'computer')}>${f.title}</button>`)}</div>
           <span class="small muted">${FEEDBACK_STYLES.find(f => f.id === value.moveFeedback)?.explanation}</span></div>

@@ -1,9 +1,9 @@
 import { html, useState, useRef, useLayoutEffect, useMemo, useEffect, cx } from './lib.js';
 import { Chess, legalUci } from './chess.js';
-import { prefs, playSound } from './settings-store.js';
+import { prefs, playSound, pieceURL } from './settings-store.js';
 
 const FILES = 'abcdefgh';
-const PIECE_URL = name => new URL(`./pieces/${name}.svg`, import.meta.url).href;
+const PIECE_URL = name => pieceURL(name);
 
 export function squareXY(square, orientation) {
   const file = FILES.indexOf(square[0]), rank = +square[1] - 1;

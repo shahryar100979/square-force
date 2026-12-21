@@ -14,7 +14,7 @@ import { proOffer } from './pro.js';
 import { practiceItems, ownPractice } from './foryou.js';
 import { mistakeWords } from './insights.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
-import { playSound, prefs, feedbackStyle, chooseFeedback, FEEDBACK_STYLES } from './settings-store.js';
+import { playSound, prefs, feedbackStyle, chooseFeedback, FEEDBACK_STYLES, pieceURL } from './settings-store.js';
 import { quality, reviewGame, summarize, GRADE_ORDER } from './review.js';
 
 export const LEVELS = [
@@ -269,13 +269,13 @@ function PositionEditor({ fen, flipped: startFlipped, onCancel, onDone }) {
           const piece = board[square], dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
           return html`<button class=${'edit-sq ' + (dark ? 'dark' : 'light') + (selected === square ? ' sel' : '') + (flagged.has(square) ? ' flag' : '')}
               aria-label=${square + (piece ? ', ' + pieceName(piece) : ', empty')} onClick=${() => tap(square)}>
-            ${piece ? html`<img src=${new URL(`./pieces/${piece === piece.toUpperCase() ? 'w' : 'b'}${piece.toLowerCase()}.svg`, import.meta.url).href} alt="" draggable="false" />` : null}</button>`;
+            ${piece ? html`<img src=${pieceURL(`${piece === piece.toUpperCase() ? 'w' : 'b'}${piece.toLowerCase()}`)} alt="" draggable="false" />` : null}</button>`;
         })}</div>
         <p class="tiny muted">${instruction}</p>
       </div>
       <div class="palette" role="group" aria-label="Pieces">
         ${['K', 'Q', 'R', 'B', 'N', 'P'].map(p => [p, p.toLowerCase()]).flat().map(p => html`<button class=${'pal' + (brush === p ? ' on' : '')} aria-pressed=${brush === p}
-            aria-label=${'Place ' + pieceName(p)} onClick=${() => choose(p)}><img src=${new URL(`./pieces/${p === p.toUpperCase() ? 'w' : 'b'}${p.toLowerCase()}.svg`, import.meta.url).href} alt="" /></button>`)}
+            aria-label=${'Place ' + pieceName(p)} onClick=${() => choose(p)}><img src=${pieceURL(`${p === p.toUpperCase() ? 'w' : 'b'}${p.toLowerCase()}`)} alt="" /></button>`)}
         <button class=${'pal word' + (brush === '.' ? ' on' : '')} aria-pressed=${brush === '.'} onClick=${() => choose('.')}>Erase</button>
         <button class=${'pal word' + (brush == null ? ' on' : '')} aria-pressed=${brush == null} onClick=${() => { setBrush(null); setSelected(null); }}>Move</button>
       </div>

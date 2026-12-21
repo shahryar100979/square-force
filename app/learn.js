@@ -4,6 +4,7 @@ import { lessons as lessonProgress, puzzlesToday, puzzles, remaining, LIMITS, st
 import { pro } from './account.js';
 import { games } from './games.js';
 import { icons, chevron, TitleBar, Menu } from './ui.js';
+import { pieceURL } from './settings-store.js';
 import { PracticeSection, COURSES } from './practice.js';
 
 export const PHASES = [
@@ -12,7 +13,6 @@ export const PHASES = [
   { id: 'Middlegame', title: 'Middlegame', piece: 'wr' },
   { id: 'Endgame', title: 'Endgame', piece: 'wk' },
 ];
-const pieceURL = name => new URL(`./pieces/${name}.svg`, import.meta.url).href;
 
 export function lessonRoot(lesson) { return lesson.fen; }
 export function lessonSide(lesson) { return lesson.practiceSide ?? lesson.fen.split(' ')[1]; }

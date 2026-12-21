@@ -8,7 +8,7 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 export const prefs = store({
   theme: (() => { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } })(),
   sound: true, coordinates: true, legal: true, animation: true, autoImport: true,
-  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieceScale: 1, moveFeedback: 'words', twoFeedback: false, music: true, musicLevel: 25,
+  board: 'Forest', light: '#e6dcc0', dark: '#486e5c', pieces: 'Classic', pieceScale: 1, moveFeedback: 'words', twoFeedback: false, music: true, musicLevel: 25,
   ...readDevice('prefs', {}),
 });
 prefs.subscribe(value => {
@@ -17,6 +17,13 @@ prefs.subscribe(value => {
   try { if (theme === 'system') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, theme); } catch {}
   applyTheme();
 });
+
+/** The apps' six piece styles, drawn from the same artwork (tools/build_pieces.py). */
+export const PIECE_STYLES = ['Classic', 'Tournament', 'Club', 'Modern', 'Minimal', 'Porcelain'];
+export function pieceURL(name, style = prefs.get().pieces) {
+  const key = PIECE_STYLES.includes(style) ? style.toLowerCase() : 'classic';
+  return new URL(`./pieces/${key}/${name}.${key === 'porcelain' ? 'png' : 'svg'}`, import.meta.url).href;
+}
 
 /** How a graded move is announced in games. One choice serves every game; two players sharing a
  * screen keep their own on/off, as in the apps. */
