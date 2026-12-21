@@ -63,7 +63,7 @@ export async function trapEncounters(list) {
       counts.set(id, count);
     }
   }
-  return [...counts.values()].map(c => ({ ...c, priority: c.fell > 0 ? 3 : c.role === 'trap' && c.found < c.met ? 2 : c.found > 0 ? 1 : 0, threat: c.role === 'defense' ? data.reply[c.lessonID] : null }))
+  return [...counts.values()].map(c => ({ ...c, priority: c.fell > 0 ? 3 : c.role === 'trap' && c.found < c.met ? 2 : c.found > 0 ? 1 : 0, threat: c.role === 'defense' ? data.reply[c.lessonID] : null, reply: data.reply[c.lessonID] }))
     .filter(c => c.priority > 0)
     .sort((a, b) => b.priority - a.priority || b.fell - a.fell || b.met - a.met || a.id.localeCompare(b.id));
 }
@@ -73,6 +73,15 @@ export function encounterMessage(count) {
   return count.role === 'defense'
     ? 'Met ' + times(count.met) + (count.fell > 0 ? ', fell ' + times(count.fell) : count.found > 0 ? ', never fell' : '')
     : 'Your chance ' + times(count.met) + (count.found > 0 ? ', found ' + times(count.found) : '');
+}
+/** The same in three words for a tile, and how it went: bad where the trap keeps working, good where it doesn't. */
+export function encounterShort(count) {
+  const of = (word, part) => `${word} ${part.toLocaleString()} of ${count.met.toLocaleString()}`;
+  if (count.role === 'defense') {
+    if (count.fell > 0) return { text: of('Fell', count.fell), tone: count.fell * 4 >= count.met ? 'bad' : 'good' };
+    return { text: of('Stopped', count.found), tone: 'good' };
+  }
+  return { text: of('Found', count.found), tone: count.found >= count.met ? 'good' : 'plain' };
 }
 
 const GENERIC = ['Accepted', 'Declined', 'Main', 'Exchange', 'Classical', 'Modern', 'Normal', 'Open', 'Closed', 'Italian', 'Russian', 'French', 'Old', 'Advance'];
