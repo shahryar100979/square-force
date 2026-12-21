@@ -12,7 +12,7 @@ export const LIMITS = { lessons: 10, reviews: 2, bonusLessons: 3, bonusReviews: 
 export const DEVICE = readDevice('device', null) ?? (() => { const id = 'web-' + crypto.randomUUID().slice(0, 8); writeDevice('device', id); return id; })();
 
 /** done: id → first date; started: id → first date; watched: id → true (a watched solution never solves it). */
-export const lessons = persisted('lessons', { done: {}, started: {}, watched: {}, recalled: {}, marked: {}, resume: {} });
+export const lessons = persisted('lessons', { done: {}, started: {}, watched: {}, recalled: {}, marked: {}, resume: {}, openings: {} });
 /**
  * solved: clean solves; completed: finished at all; failed: last miss — each id → date.
  * counts: day → { device → puzzles completed }; recent/review/exposed choose the next puzzle;
@@ -88,7 +88,22 @@ export function resetStudy(id) {
   const { [id]: _w, ...watched } = value.watched ?? {};
   const { [id]: _p, ...resume } = value.resume ?? {};
   // Done dates sync as first finishes and stay; here the lesson shows as not studied until finished again.
-  lessons.set({ ...value, recalled, watched, resume, marked: { ...(value.marked ?? {}), [id]: false } });
+  const { [id]: _o, ...openings } = value.openings ?? {};
+  lessons.set({ ...value, recalled, watched, resume, openings, marked: { ...(value.marked ?? {}), [id]: false } });
+}
+
+/** An opening lesson's lines, as the apps keep them in this browser: the side last chosen and each finished line ('w:<id>'). */
+export function openingRecord(id, value = lessons.get()) { return value.openings?.[id] ?? { side: null, routes: [] }; }
+export function chooseOpeningSide(id, side) {
+  const value = lessons.get(), record = openingRecord(id, value);
+  if (record.side !== side) lessons.set({ ...value, openings: { ...(value.openings ?? {}), [id]: { ...record, side } } });
+}
+/** A finished line. The lesson counts as studied once every essential line for that side is finished. */
+export function completeOpeningRoute(id, side, routeID, essential) {
+  const value = lessons.get(), record = openingRecord(id, value), key = side + ':' + routeID;
+  const routes = record.routes.includes(key) ? record.routes : [...record.routes, key].sort();
+  lessons.set({ ...value, openings: { ...(value.openings ?? {}), [id]: { side, routes } } });
+  if (essential.length && essential.every(r => routes.includes(side + ':' + r))) finishLesson(id);
 }
 
 export function watchedLesson(id) {

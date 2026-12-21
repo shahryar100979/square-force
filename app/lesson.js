@@ -1,8 +1,9 @@
-import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait } from './lib.js';
-import { Board } from './board.js';
-import { Chess, replay, applyUci, sanLine, positionKey, outcome, outcomeReason, materialBalance, PIECE_NAMES, sanOf } from './chess.js';
-import { TitleBar, Coach, icons, go } from './ui.js';
-import { lessons as lessonProgress, startLesson, finishLesson, watchedLesson, recallLesson, open as openAllowance, permits } from './progress.js';
+import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait, plural } from './lib.js';
+import { Board, Thumb } from './board.js';
+import { Chess, START, replay, applyUci, sanLine, positionKey, outcome, outcomeReason, materialBalance, PIECE_NAMES, sanOf } from './chess.js';
+import { TitleBar, Coach, icons, chevron, go, openDialog, closeDialog } from './ui.js';
+import { lessons as lessonProgress, startLesson, finishLesson, watchedLesson, recallLesson, open as openAllowance, permits, openingRecord, chooseOpeningSide, completeOpeningRoute } from './progress.js';
+import { games } from './games.js';
 import { LimitPage } from './limits.js';
 import { lessonSide, PHASES } from './learn.js';
 
@@ -28,6 +29,7 @@ export function LessonPage({ id }) {
   const index = list.indexOf(lesson);
   const next = list.slice(index + 1).find(l => l.phase === lesson.phase) ?? null;
   const backTo = '/learn/phase/' + lesson.phase;
+  if (lesson.phase === 'Opening') return html`<${OpeningLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} />`;
   const onTry = canRecall(lesson) && !lessonProgress.get().recalled?.[lesson.id] ? () => setTrying(true) : null;
   if (trying) return lesson.recall
     ? html`<${TaskLesson} key=${'recall-' + lesson.id} lesson=${lesson} tasks=${[lesson.recall]} recall=${true} next=${next} backTo=${backTo} onBack=${() => setTrying(false)} />`
@@ -130,7 +132,7 @@ export function MoveStrip({ root, moves, ply = moves.length, onSelect, grades })
 import { GRADE_COLORS } from './board.js';
 function gradeColor(label) { return GRADE_COLORS[label] ?? '#999'; }
 
-function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart }) {
+function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart, context, right, onComplete, doneActions }) {
   const root = lesson.fen, line = lesson.example ?? [], side = lessonSide(lesson);
   const [ply, setPly] = useState(0);
   const [temp, setTemp] = useState(null); // a move shown for a moment: {move, kind}
@@ -161,8 +163,9 @@ function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart }) {
   }, [ply, temp, done]);
   useEffect(() => {
     if (!done) return;
-    if (!watched.current) finishLesson(lesson.id); else watchedLesson(lesson.id);
-    setCoach({ title: watched.current ? 'Solution shown' : 'Lesson complete', text: note(line.length) ?? (watched.current ? 'Play it yourself to finish the lesson.' : 'Well played.'), tone: 'good' });
+    if (!watched.current) (onComplete ?? (() => finishLesson(lesson.id)))(); else watchedLesson(lesson.id);
+    setCoach({ title: watched.current ? 'Solution shown' : onComplete ? 'Line complete' : 'Lesson complete',
+      text: note(line.length) ?? (watched.current ? 'Play it yourself to finish the lesson.' : lesson.conclusion ?? 'Well played.'), tone: 'good' });
   }, [done]);
   // A watched solution plays the rest of the line, one move at a time.
   useEffect(() => {
@@ -199,9 +202,11 @@ function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart }) {
 
   const arrows = hint && learnerTurn && !temp ? [{ from: line[ply].slice(0, 2), to: line[ply].slice(2, 4), color: 'hint' }] : [];
   const lastMove = temp ? temp.move : ply ? line[ply - 1] : null;
-  const actions = done
+  const again = () => { watched.current = false; setPly(0); setPlaying(false); setCoach({ title: null, text: lesson.focus }); };
+  const actions = done && doneActions ? doneActions({ again, watched: watched.current })
+    : done
     ? html`<div class="board-actions">
-        <button class="btn" onClick=${() => { watched.current = false; setPly(0); setPlaying(false); setCoach({ title: null, text: lesson.focus }); }}>Again</button>
+        <button class="btn" onClick=${again}>Again</button>
         ${onTry && !watched.current ? html`<button class="btn primary" onClick=${onTry}>Try alone</button>`
           : next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}
       </div>`
@@ -209,11 +214,11 @@ function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart }) {
         <button class="btn" onClick=${() => setHint(true)} disabled=${!learnerTurn || hint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>
         <button class="btn" onClick=${() => { watched.current = true; setPlaying(true); }} disabled=${playing}>Solution</button>
       </div>`;
-  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo} right=${restartButton(onRestart)}
+  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo} right=${right ?? restartButton(onRestart)}
     board=${html`<div style="position:relative"><${Board} fen=${fen} orientation=${side} movable=${learnerTurn && !temp && !playing ? side : null}
       onMove=${move} lastMove=${lastMove} arrows=${arrows} label=${lesson.title + ' board'} />
       ${!learnerTurn && !done ? html`<span class="turn-note">${turnAt(ply) === 'w' ? 'White' : 'Black'} to move</span>` : null}</div>`}
-    side=${html`<${Coach} title=${coach.title} text=${coach.text} tone=${coach.tone} />
+    side=${html`${context}<${Coach} title=${coach.title} text=${coach.text} tone=${coach.tone} />
       <${MoveStrip} root=${root} moves=${line.slice(0, ply)} />
       ${actions}
       <p class="tiny muted" style="text-align:center">${PHASES.find(p => p.id === lesson.phase)?.title} · ${lesson.category}</p>`} />`;
@@ -377,4 +382,144 @@ function TaskLesson({ lesson, next, backTo, onTry, onBack, onRestart, tasks = le
           ? html`<button class="btn primary" onClick=${() => setIndex(index + 1)}>${index === tasks.length - 1 ? 'Finish' : 'Next'}</button>`
           : html`<button class="btn" onClick=${() => { setHint(true); setAssisted(true); }} disabled=${phase !== 'move' || hint || !task.hint}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>`}
       </div>`} />`;
+}
+
+// ---------- Opening lessons: choose a side, then practise the course's lines, as in the apps ----------
+
+const SIDE_NAME = { w: 'White', b: 'Black' };
+const plain = text => text.replace(/’/g, "'");
+/** A line's name inside its course: "Italian Game: Two Knights Defense" reads "Two Knights Defense". */
+function displayTitle(route, courseTitle) {
+  const prefix = courseTitle + ': ';
+  const value = plain(route.title).startsWith(plain(prefix)) ? route.title.slice(prefix.length) : route.title;
+  return value.endsWith(', Main Line') ? value.slice(0, -11) : value;
+}
+/** The last part of a book name; the page already says the rest. */
+function lineName(name) {
+  const at = name.indexOf(': ');
+  const variation = at >= 0 ? name.slice(at + 2) : name;
+  const parts = variation.split(', ');
+  const index = parts.findLastIndex(p => p !== 'Main Line');
+  if (index < 0) return variation;
+  return index > 0 && parts[index].startsWith('with ') ? parts[index - 1] + ', ' + parts[index] : parts[index];
+}
+const essentialRoutes = routes => { const core = routes.filter(r => r.core); return core.length ? [...core].sort((a, b) => (a.coreOrder ?? 1e9) - (b.coreOrder ?? 1e9)) : routes; };
+/** The order lines are studied in: the essential plans, then the rest; lines related to the current one first. */
+function studyOrder(routes, current) {
+  const ordered = [...essentialRoutes(routes), ...routes.filter(r => !r.core)];
+  const seen = new Set(current ? [current.line.join(' ')] : []);
+  const related = current ? ordered.filter(r => r.group === current.group && !!r.adjacent === !!current.adjacent) : [];
+  return [...related, ...ordered.filter(r => !r.adjacent), ...ordered.filter(r => r.adjacent)]
+    .filter(r => { const key = r.line.join(' '); if (!r.complete || seen.has(key)) return false; seen.add(key); return true; });
+}
+const THEMES = [['Sacrifice', /\bsacrifice\b/], ['Gambit', /\bgambit\b/], ['Attack', /\b(attack|attacking)\b/], ['Fianchetto', /\bfianchetto\b/]];
+const themesOf = title => THEMES.filter(([, re]) => re.test(title.toLowerCase())).map(([name]) => name);
+const badgeOf = route => (route.main && !route.adjacent ? 'Main line' : themesOf(route.title)[0] ?? 'Variation');
+const LINE_FILTERS = [
+  { id: 'all', title: 'All' },
+  { id: 'main', title: 'Main lines', test: r => r.main && !r.adjacent },
+  { id: 'popular', title: 'Your games', detail: 'Lines you’ve played in your recent saved games.' },
+  { id: 'gambits', title: 'Gambits', detail: 'Named gambit variations, including accepted and declined lines.', test: r => themesOf(r.title).includes('Gambit') },
+  { id: 'attacks', title: 'Attacks', detail: 'Named attacks and sacrifice variations.', test: r => themesOf(r.title).some(t => t === 'Attack' || t === 'Sacrifice') },
+  { id: 'fianchetto', title: 'Fianchetto', detail: 'Variations named for a fianchetto setup.', test: r => themesOf(r.title).includes('Fianchetto') },
+];
+
+function OpeningLesson({ lesson, next, backTo, alternatives }) {
+  const { data: course, error } = useData(`./data/openings/${lesson.id}.json`);
+  const value = useStore(lessonProgress);
+  const record = openingRecord(lesson.id, value);
+  const [side, setSide] = useState(null);
+  const [routeID, setRouteID] = useState(null);
+  const [round, setRound] = useState(0);
+  if (error) return html`<div class="page"><${TitleBar} title=${lesson.title} backTo=${backTo} /><p class="empty">This opening course couldn’t load. Check your connection and try again.</p></div>`;
+  if (!course) return html`<div class="page"><${TitleBar} title=${lesson.title} backTo=${backTo} /><div class="spinner" style="margin:40px auto"></div></div>`;
+  const finished = color => new Set(record.routes.filter(k => k.startsWith(color + ':')).map(k => k.slice(2)));
+  const nextRoute = (color, after) => {
+    const done = finished(color), list = course.routes[color] ?? [];
+    const lines = new Set(list.filter(r => done.has(r.id)).map(r => r.line.join(' ')));
+    return studyOrder(list, after).find(r => !lines.has(r.line.join(' '))) ?? null;
+  };
+  const begin = (color, id) => { chooseOpeningSide(lesson.id, color); setSide(color); setRouteID(id ?? (nextRoute(color) ?? course.routes[color]?.find(r => !r.adjacent) ?? course.routes[color]?.[0])?.id); setRound(r => r + 1); };
+  if (!side) return html`<${OpeningStart} lesson=${lesson} course=${course} backTo=${backTo} saved=${record.side} onChoose=${begin} />`;
+  const routes = course.routes[side] ?? [];
+  const route = routes.find(r => r.id === routeID) ?? routes[0];
+  const done = finished(side);
+  const other = side === 'w' ? 'b' : 'w';
+  const otherRoutes = course.routes[other] ?? [];
+  const otherRoute = otherRoutes.find(r => r.id === route.id) ?? otherRoutes.find(r => !r.adjacent);
+  const following = nextRoute(side, route);
+  const practice = { ...lesson, fen: START, example: route.line, practiceSide: side, focus: route.introduction ?? 'Develop your pieces and respond to their plan.',
+    exampleNotes: route.cue && route.cuePly ? { [route.cuePly]: route.cue } : {}, conclusion: route.conclusion };
+  const openLines = () => openDialog(() => html`<${OpeningLinePicker} lesson=${lesson} course=${course} side=${side} currentID=${route.id} done=${done}
+    onChoose=${id => { closeDialog(); setRouteID(id); setRound(r => r + 1); }} />`);
+  const changeSide = () => openDialog(() => html`<div class="stack">
+    <h2>Change to ${SIDE_NAME[other]}?</h2>
+    <p class="muted">Your current practice is kept. The new side starts from the beginning.</p>
+    <div class="board-actions"><button class="btn" onClick=${closeDialog}>Cancel</button>
+      <button class="btn primary" onClick=${() => { closeDialog(); begin(other, otherRoute.id); }}>Change side</button></div>
+  </div>`);
+  const right = html`<button class="icon-btn" aria-label="Restart practice" title="Restart practice" onClick=${() => setRound(r => r + 1)}>${icons.undo}</button>
+    ${otherRoute ? html`<button class="icon-btn" aria-label=${`Change to ${SIDE_NAME[other]}`} title=${`Change to ${SIDE_NAME[other]}`} onClick=${changeSide}>${icons.flip}</button>` : null}`;
+  const context = html`<button class="card opening-context" onClick=${openLines} aria-label=${`Opening lines: ${route.title}`}>
+    <span class="grow"><span class="tiny muted">${SIDE_NAME[side]} · ${plural(done.size, 'line')} studied</span><strong>${lineName(route.title)}</strong></span>${chevron}</button>`;
+  const doneActions = ({ again, watched }) => html`<div class="board-actions">
+    <button class="btn" onClick=${again}>Again</button>
+    ${following ? html`<button class="btn primary" onClick=${() => { setRouteID(following.id); setRound(r => r + 1); }}>Next line</button>`
+      : next ? html`<a class="btn primary" href=${'#/learn/lesson/' + next.id}>Next lesson</a>` : html`<a class="btn primary" href=${'#' + backTo}>Done</a>`}
+  </div>`;
+  return html`<${LineLesson} key=${side + route.id + round} lesson=${practice} next=${next} backTo=${backTo} alternatives=${alternatives}
+    context=${context} right=${right} doneActions=${doneActions}
+    onComplete=${() => { if (route.complete) completeOpeningRoute(lesson.id, side, route.id, essentialRoutes(routes).map(r => r.id)); }} />`;
+}
+
+function OpeningStart({ lesson, course, backTo, saved, onChoose }) {
+  return html`<${BoardFrame} title=${lesson.title} backTo=${backTo}
+    board=${html`<div class="opening-start-board"><${Board} fen=${START} orientation=${saved ?? 'w'} sound=${false} label=${lesson.title + ' board'} /></div>`}
+    side=${html`<div class="card pad opening-start" data-testid="openingChooseSide">
+      <h2>Choose your side</h2>
+      <div class="side-choices">${['w', 'b'].map(color => {
+        const available = (course.routes[color] ?? []).length > 0;
+        return html`<button class=${cx('side-choice', saved === color && 'last')} disabled=${!available} aria-label=${'Learn as ' + SIDE_NAME[color]} onClick=${() => onChoose(color)}>
+          <span class="glyph" aria-hidden="true">${color === 'w' ? '♔' : '♚'}</span><strong>${SIDE_NAME[color]}</strong>
+          ${!available ? html`<span class="tiny muted">${course.unavailable?.[color] ?? 'No lines available'}</span>` : null}
+        </button>`;
+      })}</div>
+    </div>`} />`;
+}
+
+function OpeningLinePicker({ lesson, course, side, currentID, done, onChoose }) {
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
+  const library = useStore(games);
+  const all = course.routes[side] ?? [];
+  const ordered = [...all.filter(r => r.core && !r.adjacent), ...all.filter(r => !r.core && !r.adjacent), ...all.filter(r => r.adjacent)];
+  const q = query.trim().toLowerCase();
+  const items = q ? ordered.filter(r => `${r.title} ${r.group ?? ''}`.toLowerCase().includes(q)) : ordered;
+  const popularity = useMemo(() => {
+    const mine = library.list.filter(g => (g.root ?? START) === START && g.color === side);
+    return Object.fromEntries(all.filter(r => !r.adjacent).map(r => [r.id, mine.filter(g => r.line.every((m, i) => g.moves[i] === m)).length]).filter(([, n]) => n > 0));
+  }, [library.list, side]);
+  const chosen = LINE_FILTERS.find(f => f.id === filter);
+  const visible = filter === 'all' ? items : filter === 'popular'
+    ? items.filter(r => popularity[r.id]).sort((a, b) => (popularity[b.id] - popularity[a.id]) || a.title.localeCompare(b.title))
+    : items.filter(chosen.test);
+  return html`<div class="stack line-picker" data-testid="openingLinePicker">
+    <div class="spread"><h2>${lesson.title}</h2><button class="btn small quiet" onClick=${closeDialog}>Done</button></div>
+    <label class="search"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
+      <input type="search" placeholder="Find a variation" aria-label="Find a variation" value=${query} onInput=${e => setQuery(e.target.value)} /></label>
+    <div class="chips" role="group" aria-label="Variation filter">${LINE_FILTERS.map(f => html`<button class=${cx('chip', filter === f.id && 'on')} aria-pressed=${filter === f.id}
+      onClick=${() => setFilter(f.id)}>${f.id === 'all' ? `All (${items.length})` : f.title}</button>`)}</div>
+    ${chosen.detail ? html`<p class="small muted">${chosen.detail}</p>` : null}
+    ${visible.length ? html`<div class="line-grid">${visible.map(r => html`<button class=${cx('card line-card', r.id === currentID && 'on')} onClick=${() => onChoose(r.id)}
+        aria-label=${`${displayTitle(r, lesson.title)}${r.id === currentID ? ', selected' : ''}, ${done.has(r.id) ? 'studied' : 'not studied'}`}>
+        <${Thumb} fen=${replay(START, r.line).fen()} orientation=${side} lastMove=${r.line.at(-1)} />
+        <span class="tiny badge-tag">${badgeOf(r)}</span>
+        <strong>${displayTitle(r, lesson.title)}</strong>
+        ${done.has(r.id) ? html`<span class="studied" aria-hidden="true">${icons.check}</span>` : null}
+      </button>`)}</div>`
+      : html`<div class="empty stack" style="align-items:center">
+        <span>${q ? 'No matching variations' : filter === 'popular' ? 'No matching variations in your recent games.' : filter !== 'all' ? 'No variations in this category.' : course.unavailable?.[side] ?? 'No variations available'}</span>
+        ${filter !== 'all' || q ? html`<button class="btn small" onClick=${() => { setFilter('all'); setQuery(''); }}>Show all variations</button>` : null}
+      </div>`}
+  </div>`;
 }

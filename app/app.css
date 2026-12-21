@@ -719,3 +719,28 @@ html[data-theme=dark] .radar-rim { stroke: #3a4554; }
 .welcome-examples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .welcome-examples > div { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .welcome-examples .thumb { width: 100%; }
+
+/* Opening lessons: side choice and the line picker. */
+.opening-context { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 0; font: inherit; color: var(--text); text-align: left; cursor: pointer; width: 100%; }
+.opening-context .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.opening-context strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opening-start-board { filter: blur(2px); opacity: .7; pointer-events: none; }
+.opening-start { text-align: center; }
+.opening-start h2 { margin: 0 0 14px; }
+.side-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.side-choice { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 128px; justify-content: center; padding: 10px; border-radius: 20px; border: 1px solid var(--line); background: var(--card-2); font: inherit; color: var(--text); cursor: pointer; }
+.side-choice .glyph { font-size: 54px; line-height: 1; }
+.side-choice.last { border-color: var(--primary); }
+.side-choice:disabled { opacity: .55; cursor: default; }
+.line-picker h2 { margin: 0; }
+.line-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.line-card { display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 12px; border: 1.5px solid transparent; font: inherit; color: var(--text); text-align: left; cursor: pointer; position: relative; }
+.line-card.on { border-color: var(--primary); }
+.line-card .thumb { width: 100%; }
+.line-card strong { font-size: 14px; }
+.badge-tag { color: var(--muted); font-weight: 600; text-transform: none; }
+.line-card .studied { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; color: #fff; background: var(--good); border-radius: 50%; padding: 3px; box-sizing: border-box; }
+.dialog > * { min-width: 0; }
+.line-picker > .spread { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.line-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.line-picker { grid-template-columns: minmax(0, 1fr); }
