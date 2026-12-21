@@ -41,6 +41,7 @@ const ForYou = lazy('./foryou.js', 'ForYouPage');
 const Stats = lazy('./stats.js', 'StatsPage');
 const Mistakes = lazy('./foryou.js', 'MistakesPage');
 const FindAgain = lazy('./foryou.js', 'FindAgainPage');
+const TrapsMet = lazy('./foryou.js', 'TrapsMetPage');
 const OpeningsPage = lazy('./foryou.js', 'OpeningsPage');
 const Play = lazy('./play.js', 'PlayHome');
 const Computer = lazy('./play.js', 'ComputerGame');
@@ -66,6 +67,7 @@ function page({ parts, query }) {
       if (a === 'stats') return html`<${Stats} />`;
       if (a === 'mistakes') return html`<${Mistakes} id=${b} />`;
       if (a === 'review') return html`<${FindAgain} id=${b} key=${b} />`;
+      if (a === 'traps') return html`<${TrapsMet} />`;
       if (a === 'openings') return html`<${OpeningsPage} />`;
       return html`<${ForYou} />`;
     case 'play':

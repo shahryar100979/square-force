@@ -232,6 +232,11 @@ for lesson in road['lessons']:
     lessons.append(pick(lesson, ['id', 'title', 'opening', 'side', 'chapter', 'variation', 'previewFEN', 'risk', 'summary', 'temptation',
                                  'defense', 'plan']) | {'exercises': [e['id'] for e in entries]})
 sizes['road/index'] = write('road/traps.json', {'lessons': lessons})
+# Traps you meet (For you): the tempting move and the answers of each kept trap, matched against the player's games.
+kept_traps = {lesson['id'] for lesson in lessons}
+encounters = load('learning/roadmap/encounters.json')
+sizes['road/encounters'] = write('road/encounters.json', {'version': encounters['version'],
+                                                          'lines': [line for line in encounters['lines'] if line['id'] in kept_traps]})
 
 playbooks = load('learning/playbooks/index.json')['openings']
 outplay, outplay_ids = [], []
