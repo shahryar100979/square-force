@@ -103,6 +103,7 @@ function Shell() {
 }
 
 applyTheme();
+import('./music.js').then(m => m.startMusic());
 if (!location.hash) history.replaceState(null, '', '#/learn');
 render(html`<${Shell} />`, document.getElementById('app'));
 startAccount();
