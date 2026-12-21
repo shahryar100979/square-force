@@ -26,7 +26,8 @@ export function welcomeDue() {
   if (location.hash && !/^#\/?(learn)?\/?$/.test(location.hash)) return false;
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i) ?? '';
-    if (key.startsWith('sf:') && !key.startsWith('sf:device:')) return false;
+    // Anything kept by Square Force, or a signed-in account (its session, or the test account), means not new.
+    if ((key.startsWith('sf:') && !key.startsWith('sf:device:')) || /^sb-.*-auth-token$/.test(key) || key === 'sf:device:fixture') return false;
   }
   return true;
 }
