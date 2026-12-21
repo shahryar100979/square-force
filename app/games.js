@@ -26,8 +26,15 @@ async function load() {
   games.set({ list, loaded: true, reviews: byID });
   scheduleChecks();
 }
-owner.subscribe(() => load());
 export const ready = load();
+let loading = ready;
+// A new account starts with its own library and no import running.
+let shown = owner.get();
+owner.subscribe(next => {
+  if (next !== shown) importing.set(null);
+  shown = next;
+  loading = load();
+});
 
 /** What lists and cards need from a review, without the per-move evidence. */
 function summaryOf(review) {
@@ -270,18 +277,27 @@ export async function importGames(site, rawName, { scope = 'all', sync = false }
   if (!name) { importing.set({ site, name: rawName, error: `Enter a valid ${label} username.` }); return false; }
   if (importing.get()?.status === 'running') return false;
   importing.set({ site, name, status: 'running', count: 0 });
+  // An import belongs to the account that started it: after a sign-in, sign-out or switch, it stops and saves nothing more.
+  const who = owner.get();
+  const switched = new Error('Account changed');
+  const stay = () => { if (owner.get() !== who) throw switched; };
+  await loading;
+  stay();
   const { since, limit } = rangeOf(scope);
   const known = new Set(games.get().list.map(g => g.id));
   const added = [];
   const accept = async pgns => {
+    stay();
     const fresh = [];
     for (const pgn of pgns) {
       const record = recordFromPGN(pgn, site === 'chesscom' ? 'chess.com' : 'lichess', name);
       if (record && !known.has(record.id)) { known.add(record.id); fresh.push(record); }
       if (fresh.length % 25 === 0) await wait(0);
     }
+    stay();
     if (fresh.length) {
-      await records.putMany('games', fresh);
+      await records.putMany('games', fresh, who);
+      stay();
       added.push(...fresh);
       const list = [...fresh, ...games.get().list].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
       games.patch({ list });
@@ -320,11 +336,13 @@ export async function importGames(site, rawName, { scope = 'all', sync = false }
         if (done) { if (buffer.trim()) await accept([buffer]); break; }
       }
     }
+    stay();
     const before = profiles.get();
     profiles.set({ ...before, [site]: name, lastSync: Date.now(), named: before[site] === name && before.named?.[site] ? before.named : { ...before.named, [site]: new Date().toISOString() } });
     importing.set({ site, name, status: 'done', count: added.length });
     return true;
   } catch (error) {
+    if (error === switched) return false;
     const message = error.status === 404 ? `Not on ${label}. Check the name or site.` : error.message;
     importing.set({ site, name, status: 'failed', count: added.length, error: message });
     return false;

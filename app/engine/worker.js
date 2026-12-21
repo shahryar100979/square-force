@@ -84,7 +84,8 @@ async function search(request) {
   const position = `position fen ${fen}${moves.length ? ' moves ' + moves.join(' ') : ''}`;
   const go = depth > 0 ? `go depth ${depth}` : `go movetime ${Math.max(10, Math.round(movetime))}`;
   const output = run([...setup, position, go].join('\n'));
-  const turn = request.turn ?? fen.split(' ')[1];
+  // The side to move after `moves`: each move hands the turn over.
+  const turn = request.turn ?? ((fen.split(' ')[1] === 'w') === (moves.length % 2 === 0) ? 'w' : 'b');
   return parse(output, turn, multipv);
 }
 
