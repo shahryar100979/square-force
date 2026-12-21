@@ -1,7 +1,7 @@
 // Settings: the shared account, Pro, chess sites, the board, and the policy pages.
-import { html, useState, useStore, useStores, cx, plural } from './lib.js';
+import { html, useState, useEffect, useInterval, useStore, useStores, cx, plural } from './lib.js';
 import { TitleBar, icons, chevron, showToast, openDialog, closeDialog } from './ui.js';
-import { account, pro, signIn, signOut, displayName, providers, lichessName, deleteAccount, adoptGuest } from './account.js';
+import { account, pro, signIn, signOut, linkIdentity, displayName, providers, lichessName, deleteAccount, adoptGuest, sendEmailLink, signInWithPassword } from './account.js';
 import { prefs, BOARD_THEMES, FEEDBACK_STYLES, chooseFeedback } from './settings-store.js';
 import { Board } from './board.js';
 import { profiles, games, saveGame } from './games.js';
@@ -11,6 +11,7 @@ import { sync, syncNow } from './sync.js';
 export function SettingsPage({ page }) {
   if (page === 'cloud') return html`<${CloudGames} />`;
   if (page === 'copy') return html`<${CopyGames} />`;
+  if (page === 'signin') return html`<${SignInOptions} />`;
   return html`<${SettingsHome} />`;
 }
 
@@ -28,11 +29,13 @@ function SettingsHome() {
       ${!ready ? html`<div class="spinner"></div>` : user ? html`
         <div class="row"><span class="avatar">${(displayName(user)[0] ?? '?').toUpperCase()}</span>
           <div class="grow"><strong>${displayName(user)}</strong><div class="small muted">${signedInWith(user)}</div></div></div>
+        <a class="row card-link" href="#/settings/signin"><strong class="grow">Sign-in options</strong>${chevron}</a>
         <p class="small muted">${syncLine(sync.get())}</p>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" onClick=${() => syncNow()}>Sync now</button><button class="btn small" onClick=${signOut}>Sign out</button></div>`
       : html`<p class="small muted">Sign in with the account you use in the Square Force app. Your lessons, puzzles and Pro come with you.</p>
         <button class="btn wide" onClick=${() => signIn('google')}><${Google} /> Continue with Google</button>
         <button class="btn wide" onClick=${() => signIn('lichess')}><span class="lichess">♞</span> Continue with Lichess</button>
+        <button class="btn wide" onClick=${() => { account.patch({ error: null }); openDialog(() => html`<${EmailSignIn} />`); }}><span class="mail-icon" aria-hidden="true">✉</span> Continue with email</button>
         <p class="tiny muted">Signed in with Apple in the app? Add Google in the app under Settings, Account, Sign-in options, then use it here.</p>`}
       ${error ? html`<p class="small error">${error}</p>` : null}
     </div>
@@ -230,4 +233,65 @@ export function BoardStyleOptions() {
         <label class="stack" style="gap:2px"><strong class="small">Piece size</strong>
           <input class="slider" type="range" min="0.6" max="1.15" step="0.01" value=${value.pieceScale ?? 1} onInput=${e => set({ pieceScale: +e.target.value })} aria-label="Piece size" /></label>
       </div>`;
+}
+
+/** The apps' email sign-in: a sign-in link by default, or a password. */
+function EmailSignIn() {
+  const { error } = useStore(account);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [useLink, setUseLink] = useState(true);
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [resendAt, setResendAt] = useState(0);
+  const [, tick] = useState(0);
+  useInterval(() => tick(n => n + 1), sent && resendAt > Date.now() ? 1000 : null);
+  useEffect(() => { if (account.get().user) closeDialog(); }, [account.get().user]);
+  async function send() {
+    setBusy(true);
+    const ok = await sendEmailLink(email);
+    setBusy(false);
+    if (ok) { setSent(true); setResendAt(Date.now() + 60000); }
+  }
+  async function signInNow() {
+    setBusy(true);
+    const ok = await signInWithPassword(email, password);
+    setBusy(false);
+    if (ok) closeDialog();
+  }
+  const remaining = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
+  return html`<div class="stack">
+    <h2>Continue with email</h2>
+    ${sent ? html`<div class="stack" style="gap:6px">
+        <strong>Check your email</strong>
+        <span>${email.trim()}</span>
+        <span class="small muted">Open the sign-in link in this browser to return here.</span>
+      </div>
+      <button class="btn" disabled=${busy || remaining > 0} onClick=${send}>${busy ? 'Sending…' : remaining > 0 ? `Resend in ${remaining}s` : 'Send another link'}</button>
+      <button class="btn quiet" disabled=${busy} onClick=${() => { setSent(false); account.patch({ error: null }); }}>Use a different email</button>`
+    : html`<form class="stack" novalidate onSubmit=${e => { e.preventDefault(); useLink ? send() : signInNow(); }}>
+        <input class="field" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" value=${email} disabled=${busy} onInput=${e => setEmail(e.target.value)} />
+        ${useLink ? null : html`<input class="field" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" value=${password} disabled=${busy} onInput=${e => setPassword(e.target.value)} />`}
+        <button class="btn primary" disabled=${busy || !email.trim() || (!useLink && !password)}>${busy ? html`<span class="spinner"></span>` : useLink ? 'Send sign-in link' : 'Sign in'}</button>
+        <button type="button" class="btn quiet" disabled=${busy} onClick=${() => { setUseLink(!useLink); setPassword(''); account.patch({ error: null }); }}>${useLink ? 'Use a password' : 'Email me a sign-in link'}</button>
+      </form>`}
+    ${error ? html`<p class="small error">${error}</p>` : null}
+    <button class="btn" onClick=${closeDialog}>Close</button>
+  </div>`;
+}
+
+function SignInOptions() {
+  const { user, error } = useStore(account);
+  if (!user) return html`<div class="page"><${TitleBar} title="Sign-in options" backTo="/settings" /><p class="muted">Sign in first.</p></div>`;
+  const list = providers(user);
+  const row = (id, label) => list.includes(id)
+    ? html`<div class="row"><strong class="grow">${label}</strong><span class="small muted">Linked</span></div>`
+    : id === 'apple' ? null
+    : html`<button class="row" onClick=${() => linkIdentity(id === 'custom:lichess' ? 'lichess' : id)}><strong class="grow">Link ${label}</strong>${chevron}</button>`;
+  return html`<div class="page">
+    <${TitleBar} title="Sign-in options" backTo="/settings" />
+    <div class="card list">${row('apple', 'Apple')}${row('google', 'Google')}${row('custom:lichess', 'Lichess')}${list.includes('email') ? row('email', 'Email') : null}</div>
+    <p class="small muted" style="margin:10px 4px">Use any linked option to sign in to this account.</p>
+    ${error ? html`<p class="small error">${error}</p>` : null}
+  </div>`;
 }
