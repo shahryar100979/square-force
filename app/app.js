@@ -33,6 +33,8 @@ function lazy(path, name) {
 const Lesson = lazy('./lesson.js', 'LessonPage');
 const Puzzles = lazy('./puzzles.js', 'PuzzlesPage');
 const Rush = lazy('./puzzles.js', 'RushPage');
+const PuzzlesHome = lazy('./puzzles.js', 'PuzzlesHome');
+const RecentPuzzles = lazy('./puzzles.js', 'RecentPuzzles');
 const Watch = lazy('./watch.js', 'WatchPage');
 const Practice = lazy('./practice.js', 'PracticePage');
 const PracticeHome = lazy('./practice.js', 'PracticeHome');
@@ -57,7 +59,9 @@ function page({ parts, query }) {
     case 'learn':
       if (a === 'phase') return html`<${PhasePage} phase=${b} />`;
       if (a === 'lesson') return html`<${Lesson} id=${b} key=${b} />`;
-      if (a === 'puzzles') return html`<${Puzzles} theme=${query.theme} difficulty=${query.difficulty} key=${query.theme ?? ''} />`;
+      if (a === 'puzzles' && b === 'play') return html`<${Puzzles} theme=${query.theme} difficulty=${query.difficulty} key=${(query.theme ?? '') + (query.difficulty ?? '')} />`;
+      if (a === 'puzzles' && b === 'recent') return html`<${RecentPuzzles} />`;
+      if (a === 'puzzles') return html`<${PuzzlesHome} />`;
       if (a === 'rush') return html`<${Rush} />`;
       if (a === 'watch') return html`<${Watch} />`;
       if (a === 'practice') return b ? html`<${Practice} course=${b} item=${parts[3]} key=${b} />` : html`<${PracticeHome} />`;
