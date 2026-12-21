@@ -1,4 +1,4 @@
-import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait, plural } from './lib.js';
+import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait, plural, createContext, useContext } from './lib.js';
 import { Board, Thumb } from './board.js';
 import { Chess, START, replay, applyUci, sanLine, positionKey, outcome, outcomeReason, materialBalance, PIECE_NAMES, sanOf } from './chess.js';
 import { TitleBar, Coach, icons, chevron, go, openDialog, closeDialog } from './ui.js';
@@ -18,8 +18,7 @@ export function LessonPage({ id }) {
   const lesson = list?.find(l => l.id === id);
   useEffect(() => {
     if (!lesson) return;
-    const basics = lesson.phase === 'Fundamentals';
-    setAllowed(permits('lessons', lesson.id, { basics }) && openAllowance('lessons', lesson.id, { basics }));
+    setAllowed(permits('lessons', lesson.id, { basics: lesson.phase === 'Fundamentals' }));
   }, [lesson?.id]);
   if (error) return html`<div class="page"><${TitleBar} title="Lesson" backTo="/learn" /><p class="empty">This lesson couldn’t open. Check your connection and try again.</p></div>`;
   if (!list) return html`<div class="page"><${TitleBar} title="Lesson" backTo="/learn" /></div>`;
@@ -29,6 +28,14 @@ export function LessonPage({ id }) {
   const index = list.indexOf(lesson);
   const next = list.slice(index + 1).find(l => l.phase === lesson.phase) ?? null;
   const backTo = '/learn/phase/' + lesson.phase;
+  // As in the apps, opening a lesson spends nothing: the learner's first move starts it.
+  const spend = () => {
+    if (!openAllowance('lessons', lesson.id, { basics: lesson.phase === 'Fundamentals' })) { setAllowed(false); return false; }
+    startLesson(lesson.id);
+    return true;
+  };
+  return html`<${SpendContext.Provider} value=${spend}>${lessonBody()}<//>`;
+  function lessonBody() {
   if (lesson.phase === 'Opening') return html`<${OpeningLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} />`;
   const onTry = canRecall(lesson) && !lessonProgress.get().recalled?.[lesson.id] ? () => setTrying(true) : null;
   if (trying) return lesson.recall
@@ -37,6 +44,14 @@ export function LessonPage({ id }) {
   return lesson.tasks
     ? html`<${TaskLesson} key=${lesson.id + round} lesson=${lesson} next=${next} backTo=${backTo} onTry=${onTry} onRestart=${() => setRound(round + 1)} />`
     : html`<${LineLesson} key=${lesson.id + round} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} onTry=${onTry} onRestart=${() => setRound(round + 1)} />`;
+  }
+}
+const SpendContext = createContext(() => true);
+/** Spends today's lesson at the learner's first move on this board; false when today's lessons are used. */
+function useFirstMove() {
+  const spend = useContext(SpendContext);
+  const spent = useRef(false);
+  return () => { if (spent.current) return true; spent.current = spend(); return spent.current; };
 }
 
 // "Try alone", as on iPhone: once a lesson is finished the first time, the learner answers one position without
@@ -69,8 +84,9 @@ function LineRecall({ lesson, next, backTo, alternatives, onBack }) {
   const [hint, setHint] = useState(0);
   const [assisted, setAssisted] = useState(false);
   const [coach, setCoach] = useState({ title: lesson.title, text: 'Recall the next move from this lesson.' });
+  const firstMove = useFirstMove();
   async function move(uci) {
-    if (solved || shown) return;
+    if (solved || shown || !firstMove()) return;
     const after = replay(before, [uci]);
     if (uci === expected || (uci.length === 4 && expected.startsWith(uci)) || (alternatives[positionKey(before)] ?? []).includes(uci) || after.isCheckmate()) {
       setSolved(uci);
@@ -151,7 +167,7 @@ function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart, cont
   }, [ply, temp]);
   const note = p => lesson.exampleNotes?.[String(p)] ?? null;
 
-  useEffect(() => { startLesson(lesson.id); }, []);
+  const firstMove = useFirstMove();
   // The other side's moves play by themselves.
   useEffect(() => {
     if (done || learnerTurn || temp) return;
@@ -175,7 +191,7 @@ function LineLesson({ lesson, next, backTo, alternatives, onTry, onRestart, cont
   }, [playing, ply]);
 
   async function move(uci) {
-    if (!learnerTurn || temp || playing) return;
+    if (!learnerTurn || temp || playing || !firstMove()) return;
     const expected = line[ply];
     const before = replay(root, line.slice(0, ply)).fen();
     if (uci === expected || (uci.length === 4 && expected.startsWith(uci))) {
@@ -292,7 +308,7 @@ function TaskLesson({ lesson, next, backTo, onTry, onBack, onRestart, tasks = le
   const side = task.fen.split(' ')[1];
   const complete = index >= tasks.length;
 
-  useEffect(() => { if (!recall) startLesson(lesson.id); }, []);
+  const firstMove = useFirstMove();
   useEffect(() => {
     if (complete) return;
     let live = true;
@@ -327,7 +343,7 @@ function TaskLesson({ lesson, next, backTo, onTry, onBack, onRestart, tasks = le
 
   const game = history ? replay(history.root, history.moves) : new Chess(task.fen);
   async function move(uci) {
-    if (phase !== 'move') return;
+    if (phase !== 'move' || !firstMove()) return;
     const before = replay(history.root, history.moves);
     const after = replay(history.root, history.moves);
     const played = applyUci(after, uci);
