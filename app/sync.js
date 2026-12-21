@@ -12,8 +12,8 @@ import { profiles, syncProfiles } from './games.js';
 export const sync = store({ status: 'idle', last: 0 });
 const state = persisted('sync', { cursor: null, sent: {} });
 
-export const canonicalGame = id => id.replace(/^li-/, 'lichess/').replace(/^cc-/, 'chesscom/').replace(/^here-/, 'web/').replace(/^acct-/, 'account/');
-const localGame = id => id.replace(/^lichess\//, 'li-').replace(/^chesscom\//, 'cc-').replace(/^web\//, 'here-').replace(/^account\//, 'acct-');
+export const canonicalGame = id => id.replace(/^li-/, 'lichess/').replace(/^cc-/, 'chesscom/').replace(/^here-/, 'web/').replace(/^acct-/, 'account/').replace(/^pgn-/, 'pgn/');
+const localGame = id => id.replace(/^lichess\//, 'li-').replace(/^chesscom\//, 'cc-').replace(/^web\//, 'here-').replace(/^account\//, 'acct-').replace(/^pgn\//, 'pgn-');
 
 // Each domain turns its local records into rows and folds rows from other devices back in.
 const domains = [];

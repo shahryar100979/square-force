@@ -86,14 +86,16 @@ export function pieceCount(fen) {
   return [...fen.split(' ')[0]].filter(ch => /[nbrq]/i.test(ch)).length;
 }
 
-/** Parse one PGN into headers, root, UCI moves and the clock left after each move (seconds). */
+/** Parse one PGN into headers, root, UCI moves and the clock left after each move (seconds).
+ * `complete` is false when a main-line move can't be played; `result` is the result written after the moves. */
 export function parsePGN(text) {
   const headers = {};
   for (const match of text.matchAll(/\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]/g)) headers[match[1]] = match[2];
   const body = text.replace(/\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*/g, '');
-  const root = headers.SetUp === '1' && headers.FEN ? headers.FEN : START;
+  const root = headers.FEN && headers.SetUp !== '0' ? headers.FEN : START;
   const game = new Chess(root);
   const moves = [], clocks = [];
+  let complete = true, result = null;
   // Tokens: comments, variations (skipped), move numbers, results and SAN moves.
   let depth = 0;
   const tokens = body.match(/\{[^}]*\}|\(|\)|\$\d+|[^\s(){}]+/g) ?? [];
@@ -106,16 +108,17 @@ export function parsePGN(text) {
       if (clock && clocks.length === moves.length && moves.length) clocks[moves.length - 1] = +clock[1] * 3600 + +clock[2] * 60 + +clock[3];
       continue;
     }
-    if (/^\d+\.+$/.test(token) || token.startsWith('$') || /^(1-0|0-1|1\/2-1\/2|\*)$/.test(token)) continue;
+    if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(token)) { result = token; continue; }
+    if (/^\d+\.+$/.test(token) || token.startsWith('$')) continue;
     const san = token.replace(/^\d+\.+/, '').replace(/[!?]+$/, '');
     if (!san) continue;
     let move;
     try { move = game.move(san, { strict: false }); } catch { move = null; }
-    if (!move) break;
+    if (!move) { complete = false; break; }
     moves.push(uciOf(move));
     clocks.length = moves.length;
   }
-  return { headers, root, moves, clocks: clocks.map(c => c ?? null) };
+  return { headers, root, moves, clocks: clocks.map(c => c ?? null), complete, result };
 }
 
 export function toPGN({ root, moves, headers = {} }) {

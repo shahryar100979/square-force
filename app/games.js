@@ -2,7 +2,7 @@
 // in the background, newest first, while this page is open, and the check carries on next visit.
 import { store, wait } from './lib.js';
 import { owner, records, persisted } from './storage.js';
-import { parsePGN, positions } from './chess.js';
+import { parsePGN, positions, replay } from './chess.js';
 import { openingOf } from './openings.js';
 import { reviewGame, REVIEW_VERSION } from './review.js';
 import { prefs } from './settings-store.js';
@@ -87,6 +87,130 @@ export function recordFromPGN(pgn, site, name) {
   };
 }
 function hash(text) { let h = 0; for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+
+// PGN files and pasted games, as on iPhone: read them, choose whose side to learn from, then add them.
+const PGN_LIMIT = 20 * 1024 * 1024;
+const CONTENT_TAGS = ['Event', 'Site', 'Date', 'UTCDate', 'UTCTime', 'Round', 'White', 'Black', 'Result', 'TimeControl', 'GameId'];
+const NOT_GAMES = ['analysis', 'training', 'practice', 'features', 'bookmark', 'timeline'];
+
+/** Splits PGN text into games: a tag line after move text, or move text after a result, starts the next one. */
+export function splitPGN(text) {
+  const out = [];
+  let lines = [], moved = false, ended = false;
+  for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const tag = /^\s*\[\w+\s+"/.test(line), move = !tag && line.trim() && !line.startsWith('%');
+    if ((tag && moved) || (move && ended)) { out.push(lines.join('\n')); lines = []; moved = ended = false; }
+    if (move) { moved = true; ended = /(^|\s)(1-0|0-1|1\/2-1\/2|\*)\s*$/.test(line); }
+    lines.push(line);
+  }
+  if (lines.some(line => line.trim())) out.push(lines.join('\n'));
+  return out;
+}
+
+/** A Chess.com or Lichess game link in the tags gives the same id as a profile import, so the game is never added twice. */
+function siteGame(tags) {
+  for (const key of ['Link', 'Site']) {
+    const value = (tags[key] ?? '').trim();
+    const li = value.match(/^https?:\/\/(?:www\.)?lichess\.org\/(?:game\/)?([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(?:\/(?:white|black))?\/?(?:[?#].*)?$/);
+    if (li && !NOT_GAMES.includes(li[1])) return { id: 'li-' + li[1], source: 'lichess', url: 'https://lichess.org/' + li[1] };
+    const cc = value.match(/^https?:\/\/(?:www\.)?chess\.com\/game\/(live|daily)\/(\d+)\/?(?:[?#].*)?$/);
+    if (cc) return { id: 'cc-' + cc[2], source: 'chess.com', url: `https://www.chess.com/game/${cc[1]}/${cc[2]}` };
+  }
+  return null;
+}
+
+async function sha256(text) {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  return [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function pgnDate(tags) {
+  const day = [tags.UTCDate, tags.Date].find(value => /^\d{4}\.\d{2}\.\d{2}$/.test(value ?? ''));
+  if (!day) return null;
+  const time = /^\d{2}:\d{2}:\d{2}$/.test(tags.UTCTime ?? '') ? tags.UTCTime : '12:00:00';
+  const date = new Date(`${day.replace(/\./g, '-')}T${time}Z`);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+async function readOneGame(pgn, taken) {
+  let parsed;
+  const fail = (tags, error) => ({ tags, title: `${tags.White || 'White'} · ${tags.Black || 'Black'}`, error });
+  try { parsed = parsePGN(pgn); } catch { return fail({}, 'The complete game could not be read.'); }
+  const tags = parsed.headers;
+  const variant = tags.Variant;
+  if (variant && !['standard', 'chess', 'normal', 'from position'].includes(variant.toLowerCase())) return fail(tags, `${variant} is not supported. Import standard chess games.`);
+  if (tags.SetUp && !['0', '1'].includes(tags.SetUp)) return fail(tags, 'The SetUp tag must be 0 or 1.');
+  if (tags.SetUp === '1' && !tags.FEN) return fail(tags, 'This game is missing its starting FEN.');
+  if (tags.FEN && tags.SetUp === '0') return fail(tags, 'The FEN and SetUp tags conflict.');
+  const declared = tags.Result ?? parsed.result ?? '*';
+  if (!['1-0', '0-1', '1/2-1/2', '*'].includes(declared) || (parsed.result && parsed.result !== declared)) return fail(tags, 'The result tag and move text disagree.');
+  if (!parsed.complete) return fail(tags, 'The complete game could not be read.');
+  if (!parsed.moves.length) return fail(tags, 'No main-line moves found.');
+  if (parsed.moves.length > 1000) return fail(tags, 'This game exceeds the 1,000-ply archive limit.');
+  const final = replay(parsed.root, parsed.moves);
+  const mate = final.isCheckmate();
+  const ended = mate ? (final.turn() === 'w' ? '0-1' : '1-0') : final.isStalemate() || final.isInsufficientMaterial() ? '1/2-1/2' : null;
+  if (ended && declared !== '*' && declared !== ended) return fail(tags, 'The recorded result conflicts with the final legal position.');
+  tags.Result = declared;
+  const site = siteGame(tags);
+  const id = site?.id ?? 'pgn-' + await sha256([parsed.root, parsed.moves.join(' '), ...CONTENT_TAGS.map(key => `${key}=${tags[key] ?? ''}`)].join('\n'));
+  const item = { tags, title: `${tags.White || 'White'} · ${tags.Black || 'Black'}`, id };
+  if (taken.has(id)) return { ...item, duplicate: true };
+  taken.add(id);
+  const opening = openingOf(parsed.root, parsed.moves);
+  const name = key => (tags[key] ?? '').trim().slice(0, 80) || key;
+  item.record = {
+    id, source: site?.source ?? 'pgn', url: site?.url ?? '', result: declared === '*' ? ended ?? '*' : declared,
+    white: name('White'), black: name('Black'), whiteElo: +tags.WhiteElo || null, blackElo: +tags.BlackElo || null,
+    termination: tags.Termination ?? (mate ? 'Checkmate' : final.isStalemate() ? 'Stalemate' : ''), date: pgnDate(tags),
+    timeControl: tags.TimeControl ?? '', timeClass: timeClassOf(tags.TimeControl === '-' ? '' : tags.TimeControl),
+    opening: opening?.name ?? tags.Opening ?? null, eco: opening?.eco ?? tags.ECO ?? null,
+    root: parsed.root, moves: parsed.moves, clocks: parsed.clocks, rated: site ? tags.Rated !== 'false' : false,
+  };
+  return item;
+}
+
+/** Reads pasted or chosen PGN text. Each game comes back with a record, as already in the Library, or with what is wrong. */
+export async function readPGN(text) {
+  if (new Blob([text]).size > PGN_LIMIT) throw new Error('Choose a PGN smaller than 20 MB. Larger histories can be split into several files.');
+  const taken = new Set(games.get().list.map(g => g.id));
+  const chunks = splitPGN(text), items = [];
+  for (const [index, pgn] of chunks.entries()) {
+    if (index % 40 === 39) await wait(0);
+    items.push(await readOneGame(pgn, taken));
+  }
+  if (!items.length) throw new Error('No games found. Paste PGN moves or choose a .pgn file.');
+  return items;
+}
+
+/** Reads chosen files as UTF-8, or Latin-1 when they aren't. */
+export async function readPGNFiles(files) {
+  let total = 0;
+  const texts = [];
+  for (const file of files) {
+    total += file.size;
+    if (total > PGN_LIMIT) throw new Error('Choose up to 20 MB of PGN files at a time.');
+    const bytes = await file.arrayBuffer();
+    try { texts.push(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); }
+    catch { texts.push(new TextDecoder('iso-8859-1').decode(bytes)); }
+  }
+  return texts.join('\n\n');
+}
+
+/** Adds the read games with the side the player learns from. */
+export async function addPGNGames(chosen) {
+  const fresh = chosen.map(({ record, side }) => ({
+    ...record, color: side,
+    outcome: record.result === '1/2-1/2' ? 'draw' : record.result === '*' ? null : (record.result === '1-0') === (side === 'w') ? 'win' : 'loss',
+  }));
+  if (!fresh.length) return 0;
+  await records.putMany('games', fresh);
+  const ids = new Set(fresh.map(g => g.id));
+  const list = [...fresh, ...games.get().list.filter(g => !ids.has(g.id))].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  games.patch({ list });
+  scheduleChecks();
+  return fresh.length;
+}
 
 export function validName(site, text) {
   const value = text.trim().replace(/^@/, '');

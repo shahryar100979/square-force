@@ -50,6 +50,7 @@ export function localDay(date = new Date()) {
 }
 
 export function shortDate(value) {
+  if (value == null || value === '') return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   const today = localDay(), day = localDay(date);

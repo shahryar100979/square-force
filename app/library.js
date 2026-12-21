@@ -3,7 +3,7 @@ import { html, useState, useEffect, useMemo, useRef, useStore, useStores, plural
 import { Board, Thumb, GRADE_COLORS } from './board.js';
 import { replay, sanOf, sanLine, toPGN } from './chess.js';
 import { TitleBar, Coach, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
-import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGame, saveGame, syncProfiles, validName } from './games.js';
+import { games, profiles, importing, checking, importGames, gameByID, fullReview, deleteGame, saveGame, syncProfiles, validName, readPGN, readPGNFiles, addPGNGames } from './games.js';
 import { cloud } from './cloud.js';
 import { MATE, chance, reviewGame, summarize, GRADE_ORDER } from './review.js';
 import { records, owner } from './storage.js';
@@ -12,7 +12,7 @@ import { LimitPage } from './limits.js';
 import { BoardFrame, MoveStrip } from './lesson.js';
 import { pro } from './account.js';
 
-export const SITE_LABEL = { 'chess.com': 'Chess.com', lichess: 'Lichess', here: 'Played here', account: 'In your account' };
+export const SITE_LABEL = { 'chess.com': 'Chess.com', lichess: 'Lichess', here: 'Played here', account: 'In your account', pgn: 'From PGN' };
 export const opponentOf = game => (game.color === 'w' ? game.black : game.white) ?? 'Opponent';
 const opponentElo = game => (game.color === 'w' ? game.blackElo : game.whiteElo);
 export const RESULT_WORD = { win: 'Won', loss: 'Lost', draw: 'Draw' };
@@ -46,9 +46,9 @@ export function LibraryPage() {
   const sources = [...new Set(all.map(g => g.source))];
   const groups = [];
   for (const game of shown.slice(0, 300)) {
-    const day = localDay(new Date(game.date));
+    const day = game.date ? localDay(new Date(game.date)) : 'none';
     let group = groups[groups.length - 1];
-    if (!group || group.day !== day) groups.push(group = { day, label: shortDate(game.date), games: [] });
+    if (!group || group.day !== day) groups.push(group = { day, label: shortDate(game.date) || 'No date', games: [] });
     group.games.push(game);
   }
   const names = [sync.chesscom && ['Chess.com', sync.chesscom], sync.lichess && ['Lichess', sync.lichess]].filter(Boolean);
@@ -130,6 +130,7 @@ export function AddGames({ first = false }) {
   const saved = useStore(profiles);
   const [site, setSite] = useState(saved.lichess && !saved.chesscom ? 'lichess' : 'chesscom');
   const [name, setName] = useState(saved[site] ?? '');
+  const [pgn, setPGN] = useState(null);
   const running = job?.status === 'running';
   async function submit(event) {
     event.preventDefault();
@@ -137,6 +138,7 @@ export function AddGames({ first = false }) {
     const ok = await importGames(site, name);
     if (ok) { const added = importing.get().count; showToast(added ? `${plural(added, 'game')} added` : 'No new games'); if (!first) go('/library'); }
   }
+  if (pgn != null) return html`<${PGNPreview} text=${pgn} first=${first} onClose=${() => setPGN(null)} />`;
   return html`<form class="card pad stack" onSubmit=${submit}>
     ${first ? html`<h2>Add your games</h2><p class="muted">Square Force checks each game for mistakes and turns them into practice. Your games stay in this browser${''}.</p>` : null}
     <div class="segmented" role="group" aria-label="Site">
@@ -147,7 +149,143 @@ export function AddGames({ first = false }) {
     <button class="btn primary wide" disabled=${running || !name.trim()}>${running ? html`<span class="spinner"></span> Adding games… ${job.count || ''}` : 'Add games'}</button>
     ${job?.status === 'failed' && job.site === site ? html`<p class="small error">${job.error}</p>` : null}
     <p class="tiny muted">We send the username to ${site === 'chesscom' ? 'Chess.com' : 'Lichess'} to download public games. No password is needed.</p>
+    <${PGNActions} disabled=${running} onText=${setPGN} />
   </form>`;
+}
+
+/** Choose file and Paste: PGN from any site or app. Reading happens in this browser. */
+function PGNActions({ disabled, onText }) {
+  const input = useRef(null);
+  const [pasting, setPasting] = useState(false);
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  async function choose(event) {
+    const files = [...event.target.files];
+    event.target.value = '';
+    if (!files.length) return;
+    try { onText(await readPGNFiles(files)); } catch (e) { setError(e.message); }
+  }
+  async function paste() {
+    setError('');
+    try { const value = await navigator.clipboard.readText(); if (value.trim()) { onText(value); return; } } catch { /* The browser asks first or doesn't allow it: paste into the box instead. */ }
+    setPasting(true);
+  }
+  return html`<div class="stack pgn-actions-wrap">
+    <div class="pgn-actions">
+      <button type="button" class="btn" disabled=${disabled} onClick=${() => input.current.click()}>Choose file</button>
+      <button type="button" class="btn" disabled=${disabled} aria-expanded=${pasting} onClick=${paste}>Paste</button>
+    </div>
+    <input ref=${input} type="file" accept=".pgn,text/plain,application/x-chess-pgn,application/vnd.chess-pgn" multiple hidden onChange=${choose} />
+    ${pasting ? html`<textarea class="field pgn-text" placeholder="Paste PGN here" aria-label="PGN" spellcheck="false" value=${text} onInput=${e => setText(e.target.value)}></textarea>
+      <button type="button" class="btn primary wide" disabled=${!text.trim()} onClick=${() => onText(text)}>Read games</button>` : null}
+    ${error ? html`<p class="small error">${error}</p>` : null}
+  </div>`;
+}
+
+function playersOf(items) {
+  const counts = new Map();
+  for (const item of items) {
+    if (!item.record) continue;
+    for (const name of new Set([item.tags.White, item.tags.Black].map(n => n?.trim()).filter(n => n && n !== '?'))) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+function sidesFor(items, name) {
+  const lower = name.toLowerCase(), sides = {};
+  items.forEach((item, index) => {
+    if (!item.record) return;
+    const white = item.tags.White?.trim().toLowerCase() === lower, black = item.tags.Black?.trim().toLowerCase() === lower;
+    if (white !== black) sides[index] = white ? 'w' : 'b';
+  });
+  return sides;
+}
+
+/** What was read: how many games, whose side to learn from, then one button to add them. */
+function PGNPreview({ text, first, onClose }) {
+  const saved = useStore(profiles);
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState('');
+  const [player, setPlayer] = useState('');
+  const [sides, setSides] = useState({});
+  const [show, setShow] = useState('all');
+  const [limit, setLimit] = useState(50);
+  const [saving, setSaving] = useState(false);
+  const [added, setAdded] = useState(null);
+  useEffect(() => {
+    let live = true;
+    readPGN(text).then(list => {
+      if (!live) return;
+      setItems(list);
+      const known = [saved.chesscom, saved.lichess].filter(Boolean).map(n => n.toLowerCase());
+      const mine = playersOf(list).find(p => known.includes(p.name.toLowerCase()));
+      if (mine) { setPlayer(mine.name); setSides(sidesFor(list, mine.name)); }
+    }, e => live && setError(e.message));
+    return () => { live = false; };
+  }, [text]);
+  if (error) return html`<div class="card pad stack"><p class="error">${error}</p><button class="btn wide" onClick=${onClose}>Start over</button></div>`;
+  if (!items) return html`<div class="card pad row" style="gap:12px"><span class="spinner"></span><span class="muted">Reading games…</span></div>`;
+  if (added != null) return html`<div class="card pad stack">
+    <span class="done-mark" aria-hidden="true">✓</span>
+    <h2>Your history is here.</h2>
+    <p class="muted">${added === 1 ? '1 game is' : `${added.toLocaleString()} games are`} ready to replay and learn from.</p>
+    <a class="btn primary wide" href="#/library">View in Library</a>
+  </div>`;
+  const ready = items.filter(i => i.record).length;
+  const duplicates = items.filter(i => i.duplicate).length;
+  const issues = items.filter(i => i.error).length;
+  const unmatched = items.filter((item, index) => item.record && !sides[index]).length;
+  const players = playersOf(items);
+  const choose = name => { setPlayer(name); setSides(name ? sidesFor(items, name) : {}); };
+  const listed = items.map((item, index) => ({ item, index })).filter(({ item, index }) =>
+    show === 'issues' ? item.error : show === 'unmatched' ? item.record && !sides[index] : true);
+  async function save() {
+    setSaving(true);
+    const count = await addPGNGames(items.map((item, index) => ({ record: item.record, side: sides[index] })).filter(c => c.record && c.side));
+    setSaving(false);
+    if (first) { showToast(`${plural(count, 'game')} added`); return; }
+    setAdded(count);
+  }
+  return html`<div class="stack">
+    <div class="card pad stack" style="gap:6px">
+      <div class="found"><b>${items.length.toLocaleString()}</b><span class="muted">${items.length === 1 ? 'game found' : 'games found'}</span></div>
+      <div class="row small" style="gap:14px">
+        ${ready ? html`<span style="color:var(--good)">✓ ${ready.toLocaleString()} ready</span>` : null}
+        ${duplicates ? html`<span class="muted">${plural(duplicates, 'duplicate')}</span>` : null}
+      </div>
+    </div>
+    ${ready ? html`<label class="card pad learning-as">
+      <span class="small muted">Learning as</span>
+      <select class="field" value=${player} onChange=${e => choose(e.target.value)} aria-label="Learning as">
+        <option value="">Choose your player name</option>
+        ${players.map(p => html`<option value=${p.name}>${p.name} · ${plural(p.count, 'game')}</option>`)}
+      </select>
+    </label>` : null}
+    ${issues ? html`<button class="card pad attention" aria-pressed=${show === 'issues'} onClick=${() => setShow(show === 'issues' ? 'all' : 'issues')}>${issues === 1 ? '1 game needs' : `${issues.toLocaleString()} games need`} attention</button>` : null}
+    ${player && unmatched ? html`<button class="card pad attention" aria-pressed=${show === 'unmatched'} onClick=${() => setShow(show === 'unmatched' ? 'all' : 'unmatched')}>Choose a side for ${plural(unmatched, 'game')}</button>` : null}
+    <div class="section-head"><h2>${show === 'issues' ? 'Games that need attention' : show === 'unmatched' ? 'Choose your side' : 'Your games'}</h2>
+      ${show !== 'all' ? html`<button class="btn small quiet" onClick=${() => setShow('all')}>All games</button>` : null}</div>
+    <div class="card list">
+      ${listed.slice(0, limit).map(({ item, index }) => html`<div class="pgn-row" key=${index}>
+        <div class="grow" style="min-width:0">
+          <strong class="ellipsis">${item.title}</strong>
+          ${item.record ? html`<div class="small muted">${[item.record.result, shortDate(item.record.date), plural(Math.ceil(item.record.moves.length / 2), 'move')].filter(Boolean).join(' · ')}</div>` : null}
+          ${item.error ? html`<div class="small error">${item.error}</div>` : item.duplicate ? html`<div class="small muted">Already in your Library</div>` : null}
+        </div>
+        ${item.record ? html`<select class="pill" value=${sides[index] ?? ''} aria-label=${`Learn from, ${item.title}`}
+            onChange=${e => setSides({ ...sides, [index]: e.target.value || undefined })}>
+          <option value="">Choose a player</option>
+          <option value="w">${item.record.white}</option>
+          <option value="b">${item.record.black}</option>
+        </select>` : null}
+      </div>`)}
+    </div>
+    ${listed.length > limit ? html`<button class="btn quiet wide" onClick=${() => setLimit(limit + 50)}>Show 50 more games</button>` : null}
+    ${ready ? html`<button class="btn primary wide" disabled=${saving || unmatched > 0} onClick=${save}>${saving ? html`<span class="spinner"></span> Adding games…` : `Import ${plural(ready, 'game')}`}</button>`
+      : html`<div class="card pad stack" style="gap:4px"><strong>${duplicates && !issues ? 'You’re up to date.' : 'Some games need attention.'}</strong>
+        <span class="small muted">${duplicates && !issues ? 'These games are already in your Library.' : 'Some records couldn’t be imported.'}</span></div>`}
+    <button class="btn quiet wide" onClick=${onClose}>Start over</button>
+  </div>`;
 }
 
 export function ImportPage() {
