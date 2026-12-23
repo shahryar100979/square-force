@@ -33,6 +33,8 @@ export function practiceItems() {
 export function openingLesson(lessons, name) {
   return lessons?.find(l => l.phase === 'Opening' && name.toLowerCase().startsWith(l.title.toLowerCase().split(':')[0].replace(/’/g, "'")));
 }
+/** The lesson with the side they play already chosen. */
+const openingHref = (lesson, color) => `#/learn/lesson/${lesson.id}?side=${color}`;
 
 /** Unsolved positions, newest first; those without one clear lesson come last. */
 const openPositions = (items, solved) => { const open = items.filter(i => !solved[i.id]); return [...open.filter(i => i.mistake.kind !== 'betterMove'), ...open.filter(i => i.mistake.kind === 'betterMove')]; };
@@ -245,7 +247,7 @@ export function OpeningsPage() {
   const worst = openings.find(o => openingLesson(lessons, o.name)) ?? openings[0];
   const focus = slip?.name ?? worst.name, name = shortOpening(focus), lesson = openingLesson(lessons, focus);
   const words = slip && moveWords(slip.fen, slip.best);
-  const action = lesson ? { href: '#/learn/lesson/' + lesson.id, label: `Fix your ${name}` } : again ? { href: mistakeHref(again), label: 'Play the right move' } : null;
+  const action = lesson ? { href: openingHref(lesson, (slip ?? worst).color), label: `Fix your ${name}` } : again ? { href: mistakeHref(again), label: 'Play the right move' } : null;
   return html`<div class="page fy">
     <${Stage} top=${top} action=${action}
       say=${html`<${Say}>${slip ? html`${words.verb}${words.object ? html` ${b(words.object)}` : ' here'}. You missed it in ${gamesWord(slip.games)}` : html`The ${b(name)} wins you the fewest games`}<//>`}
@@ -255,7 +257,7 @@ export function OpeningsPage() {
     <section><h2>Games won</h2><div class="card rows">${openings.map(o => {
       const own = openingLesson(lessons, o.name), won = Math.round((100 * o.wins) / o.games);
       const row = html`<${CornerOf} fen=${sample(o)} orientation=${o.color} /><span class="grow">${shortOpening(o.name)}<span class="bar"><i class=${won < 40 ? 'bad' : 'good'} style=${`width:${won}%`}></i></span></span><span class="row-value">${won}%</span>`;
-      return own ? html`<a class="picture-row small" href=${'#/learn/lesson/' + own.id}>${row}</a>` : html`<div class="picture-row small">${row}</div>`;
+      return own ? html`<a class="picture-row small" href=${openingHref(own, o.color)}>${row}</a>` : html`<div class="picture-row small">${row}</div>`;
     })}</div></section>
   </div>`;
 }

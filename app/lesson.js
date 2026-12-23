@@ -1,7 +1,7 @@
 import { html, useState, useEffect, useRef, useMemo, useData, useStore, cx, wait, plural, createContext, useContext } from './lib.js';
 import { Board, Thumb } from './board.js';
 import { Chess, START, replay, applyUci, sanLine, positionKey, outcome, outcomeReason, materialBalance, PIECE_NAMES, sanOf } from './chess.js';
-import { TitleBar, Coach, icons, chevron, go, openDialog, closeDialog } from './ui.js';
+import { TitleBar, Coach, icons, chevron, go, route as page, openDialog, closeDialog } from './ui.js';
 import { lessons as lessonProgress, startLesson, finishLesson, watchedLesson, recallLesson, open as openAllowance, permits, openingRecord, chooseOpeningSide, completeOpeningRoute } from './progress.js';
 import { games } from './games.js';
 import { LimitPage } from './limits.js';
@@ -10,6 +10,8 @@ import { lessonSide, PHASES } from './learn.js';
 const REPLY_MS = 650;
 
 export function LessonPage({ id }) {
+  // An opening from the player's own games comes with the side they play.
+  const side = useStore(page).query.side;
   const { data: list, error } = useData('./data/lessons.json');
   const { data: alternatives } = useData('./data/alternatives.json');
   const [allowed, setAllowed] = useState(null);
@@ -27,7 +29,7 @@ export function LessonPage({ id }) {
   if (allowed === null) return null;
   const index = list.indexOf(lesson);
   const next = list.slice(index + 1).find(l => l.phase === lesson.phase) ?? null;
-  const backTo = '/learn/phase/' + lesson.phase;
+  const backTo = side ? '/foryou/openings' : '/learn/phase/' + lesson.phase;
   // As in the apps, opening a lesson spends nothing: the learner's first move starts it.
   const spend = () => {
     if (!openAllowance('lessons', lesson.id, { basics: lesson.phase === 'Fundamentals' })) { setAllowed(false); return false; }
@@ -36,7 +38,7 @@ export function LessonPage({ id }) {
   };
   return html`<${SpendContext.Provider} value=${spend}>${lessonBody()}<//>`;
   function lessonBody() {
-  if (lesson.phase === 'Opening') return html`<${OpeningLesson} key=${lesson.id} lesson=${lesson} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} />`;
+  if (lesson.phase === 'Opening') return html`<${OpeningLesson} key=${lesson.id} lesson=${lesson} known=${side} next=${next} backTo=${backTo} alternatives=${alternatives ?? {}} />`;
   const onTry = canRecall(lesson) && !lessonProgress.get().recalled?.[lesson.id] ? () => setTrying(true) : null;
   if (trying) return lesson.recall
     ? html`<${TaskLesson} key=${'recall-' + lesson.id} lesson=${lesson} tasks=${[lesson.recall]} recall=${true} next=${next} backTo=${backTo} onBack=${() => setTrying(false)} />`
@@ -440,13 +442,15 @@ const LINE_FILTERS = [
   { id: 'fianchetto', title: 'Fianchetto', detail: 'Variations named for a fianchetto setup.', test: r => themesOf(r.title).includes('Fianchetto') },
 ];
 
-function OpeningLesson({ lesson, next, backTo, alternatives }) {
+function OpeningLesson({ lesson, known, next, backTo, alternatives }) {
   const { data: course, error } = useData(`./data/openings/${lesson.id}.json`);
   const value = useStore(lessonProgress);
   const record = openingRecord(lesson.id, value);
   const [side, setSide] = useState(null);
   const [routeID, setRouteID] = useState(null);
   const [round, setRound] = useState(0);
+  const starts = !side && course?.routes[known]?.length > 0;
+  useEffect(() => { if (starts) begin(known); }, [starts]);
   if (error) return html`<div class="page"><${TitleBar} title=${lesson.title} backTo=${backTo} /><p class="empty">This opening course couldn’t load. Check your connection and try again.</p></div>`;
   if (!course) return html`<div class="page"><${TitleBar} title=${lesson.title} backTo=${backTo} /><div class="spinner" style="margin:40px auto"></div></div>`;
   const finished = color => new Set(record.routes.filter(k => k.startsWith(color + ':')).map(k => k.slice(2)));
@@ -455,7 +459,8 @@ function OpeningLesson({ lesson, next, backTo, alternatives }) {
     const lines = new Set(list.filter(r => done.has(r.id)).map(r => r.line.join(' ')));
     return studyOrder(list, after).find(r => !lines.has(r.line.join(' '))) ?? null;
   };
-  const begin = (color, id) => { chooseOpeningSide(lesson.id, color); setSide(color); setRouteID(id ?? (nextRoute(color) ?? course.routes[color]?.find(r => !r.adjacent) ?? course.routes[color]?.[0])?.id); setRound(r => r + 1); };
+  function begin(color, id) { chooseOpeningSide(lesson.id, color); setSide(color); setRouteID(id ?? (nextRoute(color) ?? course.routes[color]?.find(r => !r.adjacent) ?? course.routes[color]?.[0])?.id); setRound(r => r + 1); }
+  if (starts) return null;
   if (!side) return html`<${OpeningStart} lesson=${lesson} course=${course} backTo=${backTo} saved=${record.side} onChoose=${begin} />`;
   const routes = course.routes[side] ?? [];
   const route = routes.find(r => r.id === routeID) ?? routes[0];
