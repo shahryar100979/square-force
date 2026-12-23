@@ -12,9 +12,11 @@ FILES=(globals board boardio material chess attacks bitutil chessio epdrec bhash
   eco legal stats threadp threadc evaluate protocol input bench tester syzygy)
 SOURCES=("$HERE/arasan_web.cpp" "$IOS/Engines/Arasan/Sources/CArasanEmbedded/ArasanSyzygyProbe.cpp")
 for f in "${FILES[@]}"; do SOURCES+=("$SRC/$f.cpp"); done
+# USE_INTRINSICS matters: without it Arasan finds bits through a table that is still empty when its network code
+# builds its own table at start-up, and most of the network is then skipped. tools/check_engine.mjs notices that.
 em++ -O3 -std=c++17 -flto \
   -D_64BIT -DSYZYGY_TBS -DSIMD -DSSE2 -DARASAN_EMBEDDED_STREAM_INPUT -DARASAN_VERSION=26.1 \
-  -DNETWORK=arasan.nnue -DNDEBUG \
+  -DNETWORK=arasan.nnue -DNDEBUG -DUSE_INTRINSICS \
   -msimd128 -msse2 \
   -I"$SRC" -I"$SRC/nnue" -I"$SRC/syzygy/src" \
   "${SOURCES[@]}" \
@@ -25,3 +27,4 @@ em++ -O3 -std=c++17 -flto \
   -sFORCE_FILESYSTEM=1 -sEXIT_RUNTIME=0 -sDISABLE_EXCEPTION_CATCHING=0 \
   -o "$OUT/arasan.mjs"
 ls -la "$OUT"
+node "$HERE/../tools/check_engine.mjs"

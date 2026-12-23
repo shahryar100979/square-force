@@ -24,6 +24,8 @@ playing the computer and the video catalogue. Players sign in with the same Squa
 
 - Engine: Arasan 26.1 compiled to WebAssembly (`engine-src/`, built with Emscripten by
   `engine-src/build.sh` into `app/engine/`). It runs in a Web Worker in the browser.
+  `node tools/check_engine.mjs` checks that a build judges positions right. After a change to how
+  the engine judges, raise `REVIEW_VERSION` in `app/review.js`, so saved games are checked again.
 - Content: `tools/build_app_data.py` builds lessons, puzzles and openings, and
   `tools/build_practice_data.py <path to square-force-ios/iOS/SquareForce>` builds the practice
   courses and Road to 2000+ into `app/data/` from the iPhone app's catalogues. Rebuild after the

@@ -4,7 +4,7 @@ import { Chess, positions, applyUci, materialBalance, outcome, outcomeReason } f
 import { search } from './engine.js';
 import { ownMistakes, missedWin, areaFacts } from './insights.js';
 
-export const REVIEW_VERSION = 'arasan-web-v1';
+export const REVIEW_VERSION = 'arasan-web-v2';
 export const MATE = 1000000;
 
 export function chance(score) { return 100 / (1 + Math.exp(-0.00368208 * Math.max(-2000, Math.min(2000, score)))); }
