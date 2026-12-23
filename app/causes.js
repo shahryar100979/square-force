@@ -54,10 +54,27 @@ export function lossReport(list, reviews, now = Date.now()) {
 /** Enough losses to say what costs the most: three checked, and the first cause in two of them. */
 export const clearReport = report => report.losses.length >= 3 && report.causes[0]?.games >= 2;
 
-/** Whether each of the last ten games, and the ten before, had this kind of mistake: the piece it cost, or null. */
+const HAPPENED = {
+  danger: ['You left a piece in danger', 'No piece left in danger'],
+  mate: ['You allowed a checkmate', 'No checkmate allowed'],
+  slip: ['You let a win slip', 'No win slipped'],
+  free: ['You missed a free piece', 'No free piece missed'],
+};
+/** The answer above the strips: in how many of the newest games it happened, and in how many of the ten before. */
+export function recentWords(id, { last, before }) {
+  const count = last.filter(Boolean).length, was = before ? before.filter(Boolean).length : null, games = `your last ${last.length} games`;
+  const now = count ? `${HAPPENED[id][0]} in ${count} of ${games}` : `${HAPPENED[id][1]} in ${games}`;
+  if (was === null || !(was + count)) return now;
+  return now + (was === count ? ', same as before' : `, ${count > was ? 'up' : 'down'} from ${was || 'none'}`);
+}
+
+/**
+ * Whether each of the last ten games, and the ten before, had this kind of mistake: the piece it cost, or null.
+ * No win slipped in a game that was won, whatever was missed on the way.
+ */
 export function recentMarks(report, reviews, cause) {
   const marks = report.run.slice(0, 20).map(game => {
-    const found = (reviews[game.id].practice ?? []).find(m => cause.kinds.includes(m.kind));
+    const found = cause.id === 'slip' && game.outcome === 'win' ? null : (reviews[game.id].practice ?? []).find(m => cause.kinds.includes(m.kind));
     return found ? (game.color === 'w') === (cause.id !== 'free') ? 'w' + (found.piece ?? 'k') : 'b' + (found.piece ?? 'k') : null;
   });
   return { last: marks.slice(0, 10).reverse(), before: marks.length >= 20 ? marks.slice(10, 20).reverse() : null };

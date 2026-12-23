@@ -13,7 +13,7 @@ import { topOpenings } from './learn.js';
 import { ownPractice, mistakeReviews, dueReviews, answerReview, puzzles as puzzleProgress } from './progress.js';
 import { pro } from './account.js';
 import { trapEncounters, encounterShort, trapTitle } from './encounters.js';
-import { lossReport, clearReport, causeByID, recentMarks, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
+import { lossReport, clearReport, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
 import { Stage, StageTabs, StageTitle, Say, CausePicture, Piece } from './stage.js';
 import { COURSES } from './practice.js';
 
@@ -201,7 +201,7 @@ export function CausePage({ id, train }) {
   return html`<div class="page fy">
     <${Stage} top=${top} say=${html`<${Say}>${HABIT[id]}<//>`} board=${first ? html`<${OwnBoard} item=${first} />` : null}
       action=${first ? { href: `#/foryou/cause/${id}/train`, label: set.length > 1 ? `Train on ${set.length} of your positions` : 'Train on your position' } : help} />
-    ${report.run.length >= 5 ? html`<section><h2>Is it going away?</h2><div class="card pad strips">
+    ${report.run.length >= 5 ? html`<section><h2>${recentWords(id, marks)}</h2><div class="card pad strips">
       ${marks.before ? html`<${Strip} label="Before" marks=${marks.before} />` : null}
       <${Strip} label=${marks.before ? 'Last 10' : `Last ${marks.last.length}`} marks=${marks.last} /></div></section>` : null}
     ${puzzles?.length ? html`<section><h2>More like yours</h2><div class="board-grid three">${puzzles.map((puzzle, index) => html`<${PuzzleCard} puzzle=${puzzle} theme=${cause.theme} locked=${index > 0 && !isPro} />`)}</div>
@@ -213,7 +213,7 @@ function Strip({ label, marks }) {
   const count = marks.filter(Boolean).length;
   return html`<div class="strip" role="img" aria-label=${`${label}: ${count} of ${marks.length} games`}><span>${label}</span>
     <span class="squares10" style=${`grid-template-columns:repeat(${marks.length},minmax(0,1fr));max-width:${marks.length * 10}%`}>${marks.map((piece, index) => html`<i class=${cx(index % 2 && 'light', piece && 'red')}>${piece ? html`<${Piece} piece=${piece} />` : null}</i>`)}</span>
-    <b>${count}</b></div>`;
+  </div>`;
 }
 
 // ---------------------------------------------------------------- Openings
