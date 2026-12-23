@@ -163,7 +163,9 @@ function usePicks(theme, count) {
     const target = rating.value ?? 800, fresh = data.filter(p => p.themes.includes(theme) && !completed[p.id]);
     const near = fresh.filter(p => Math.abs(p.rating - target) < 200), pool = near.length >= count ? near : fresh;
     const start = dayNumber() * 7;
-    return Array.from({ length: Math.min(count, pool.length) }, (_, i) => pool[(start + i * 13) % pool.length]).filter((p, i, all) => all.indexOf(p) === i);
+    // Even steps through the pool, so no two are the same.
+    const shown = Math.min(count, pool.length), step = Math.floor(pool.length / Math.max(1, shown));
+    return Array.from({ length: shown }, (_, i) => pool[(start + i * step) % pool.length]);
   }, [data, theme, completed, count]);
 }
 function PuzzleCard({ puzzle, theme, label, locked }) {
