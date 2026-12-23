@@ -44,5 +44,5 @@ export function CausePicture({ id }) {
 
 /** A piece as an icon, in the player's own piece style. */
 export function Piece({ piece, size = 40, fallen }) {
-  return html`<img class=${cx('piece-icon', fallen && 'fallen')} src=${pieceURL(piece)} width=${size} height=${size} alt="" />`;
+  return html`<img class=${cx('piece-icon', fallen && 'fallen')} src=${pieceURL(document.documentElement.dataset.theme === 'dark' ? 'w' + piece[1] : piece)} width=${size} height=${size} alt="" />`;
 }

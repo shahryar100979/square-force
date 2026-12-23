@@ -243,7 +243,7 @@ export function OpeningsPage() {
   const worst = openings.find(o => openingLesson(lessons, o.name)) ?? openings[0];
   const focus = slip?.name ?? worst.name, name = shortOpening(focus), lesson = openingLesson(lessons, focus);
   const words = slip && moveWords(slip.fen, slip.best);
-  const action = lesson ? { href: '#/learn/lesson/' + lesson.id, label: `Fix your ${name}` } : again ? { href: mistakeHref(again), label: taskOf(again, dangerOf(again)) } : null;
+  const action = lesson ? { href: '#/learn/lesson/' + lesson.id, label: `Fix your ${name}` } : again ? { href: mistakeHref(again), label: 'Play the right move' } : null;
   return html`<div class="page fy">
     <${Stage} top=${top} action=${action}
       say=${html`<${Say}>${slip ? html`${words.verb}${words.object ? html` ${b(words.object)}` : ' here'}. You missed it in ${gamesWord(slip.games)}` : html`The ${b(name)} wins you the fewest games`}<//>`}

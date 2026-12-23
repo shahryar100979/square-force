@@ -23,7 +23,7 @@ const AREAS = [
   { id: 'openings', title: 'Openings', piece: 'bp', minimum: 8, positive: false, path: ['lesson:open-center', 'lesson:open-develop', 'lesson:open-castle'],
     say: (n, of) => html`You come out of the opening fine in <b>${n} of ${of}</b> games`, them: n => `Players at your level in ${n}` },
   { id: 'tactics', title: 'Tactics', piece: 'bn', minimum: 8, positive: false, path: ['lesson:pattern-hangingPiece', 'lesson:protect-pieces', 'lesson:pattern-fork', 'lesson:pattern-pin', 'lesson:pattern-skewer'],
-    say: (n, of) => html`You make one big mistake in <b>${of - n} of ${of}</b> games`, them: (n, of) => `Players at your level in ${of - n}` },
+    say: (n, of) => html`You make a big mistake in <b>${of - n} of ${of}</b> games`, them: (n, of) => `Players at your level in ${of - n}` },
   { id: 'endgames', title: 'Endgames', piece: 'bk', minimum: 8, positive: false, path: ['lesson:end-king', 'lesson:end-promote', 'lesson:end-opposition', 'lesson:square-rule', 'lesson:end-rook'],
     say: (n, of) => html`You play <b>${n} of ${of}</b> endgames well`, them: n => `Players at your level play ${n}` },
   { id: 'convert', title: 'Finishing', piece: 'bq', minimum: 8, positive: true, path: ['lesson:two-rooks', 'lesson:queen-king-conversion', 'lesson:rook-king-conversion', 'lesson:trade-queens'],
@@ -171,7 +171,7 @@ export function ratingLines(list, saved, now = Date.now()) {
     if (current && saved[line.site].fetchedAt > points[points.length - 1].t) points.push({ t: saved[line.site].fetchedAt, value: current });
     const value = points[points.length - 1].value, before = points.filter(p => p.t <= now - 30 * DAY).pop() ?? points[0];
     const shown = points.filter(p => p.t > now - 90 * DAY);
-    return { ...line, value, change: value - before.value, points: (shown.length >= 5 ? shown : points).slice(-60), goal: (Math.floor((value + 10) / 100) + 1) * 100 };
+    return { ...line, value, change: value - before.value, points: (shown.length >= 5 ? shown : points).slice(-60), goal: Math.floor((value + 109) / 100) * 100 };
   }).sort((a, b) => recent(b) - recent(a) || b.points.length - a.points.length).slice(0, 3);
 }
 
