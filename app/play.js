@@ -5,7 +5,7 @@ import { html, useState, useEffect, useRef, useStore, useStores, useInterval, pl
 import { Board, Thumb, GRADE_COLORS, GRADE_SYMBOLS } from './board.js';
 import { Chess, START, replay, applyUci, legalUci, outcome, outcomeReason, sanOf, sanLine } from './chess.js';
 import { Toggle, BoardStyleOptions } from './settings.js';
-import { TitleBar, Coach, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
+import { TitleBar, Coach, CoachFace, Menu, icons, chevron, go, showToast, openDialog, closeDialog } from './ui.js';
 import { persisted, owner } from './storage.js';
 import { search, newGame as engineNewGame } from './engine.js';
 import { saveGame, games, holdCheck, keepReview, fullReview } from './games.js';
@@ -63,7 +63,7 @@ export function PlayHome() {
       </div>
     </div>
     ${next ? html`<a class="card pad row section" href=${'#/foryou/mistakes/' + encodeURIComponent(next.id)} style="text-decoration:none">
-      <span class="coach-face">♞</span><div class="grow"><div class="small muted">From your games</div><strong>${mistakeWords(next.mistake, next.game).title}</strong></div>${chevron}</a>` : null}
+      <${CoachFace} size=${40} /><div class="grow"><div class="small muted">From your games</div><strong>${mistakeWords(next.mistake, next.game).title}</strong></div>${chevron}</a>` : null}
     <a class="card pad row section" href="#/settings" style="text-decoration:none">
       <span class="avatar">${user ? (displayName(user)[0] ?? '?').toUpperCase() : icons.foryou}</span>
       <div class="grow"><strong>${user ? displayName(user) : 'Guest'}</strong><div class="small muted">${user ? 'Signed in' : 'Sign in to use your Square Force account'}</div></div>${chevron}

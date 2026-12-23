@@ -1,5 +1,5 @@
 import { html, useState, useRef, useLayoutEffect, useMemo, useEffect, cx } from './lib.js';
-import { Chess, legalUci } from './chess.js';
+import { Chess, START, legalUci } from './chess.js';
 import { prefs, playSound, pieceURL } from './settings-store.js';
 
 const FILES = 'abcdefgh';
@@ -223,18 +223,73 @@ function Promotion({ to, color, orientation, onPick, onCancel }) {
   </div>`;
 }
 
-/** A small static board for cards and lists. */
-export function Thumb({ fen, orientation = 'w', lastMove, size }) {
+/** The squares and moves a still board points at: red is danger, green is the good move. */
+const MARKS = { red: 'var(--mark-bad)', green: 'var(--mark-good)' };
+function BoldArrows({ arrows, orientation }) {
+  return html`<svg class="arrows" viewBox="0 0 800 800" aria-hidden="true">${arrows.map(({ from, to, color }) => {
+    const a = squareXY(from, orientation), b = squareXY(to, orientation);
+    return html`<${BoldArrow} a=${[a.x * 100 + 50, a.y * 100 + 50]} b=${[b.x * 100 + 50, b.y * 100 + 50]} color=${color} />`;
+  })}</svg>`;
+}
+function BoldArrow({ a, b, color }) {
+  const angle = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, end = Math.hypot(b[0] - a[0], b[1] - a[1]) - 30;
+  return html`<path class="bold-arrow" transform=${`translate(${a[0]} ${a[1]}) rotate(${angle})`} fill=${MARKS[color]}
+    d=${`M30 -9H${end - 28}V-27L${end + 12} 0L${end - 28} 27V9H30Z`} />`;
+}
+
+/** A small static board for cards and lists. `marks` colors squares and `arrows` points: { from, to, color }. */
+export function Thumb({ fen, orientation = 'w', lastMove, size, marks = {}, arrows = [], label }) {
   const pieces = piecesOf(fen);
-  return html`<div class="thumb" style=${size ? `width:${size}px` : ''} aria-hidden="true">
+  return html`<div class="thumb" style=${size ? `width:${size}px` : ''} role=${label ? 'img' : null} aria-label=${label} aria-hidden=${label ? null : 'true'}>
     <div class="squares">${Array.from({ length: 64 }, (_, i) => {
       const x = i % 8, y = Math.floor(i / 8), square = squareAt(x, y, orientation);
       const last = lastMove && (lastMove.slice(0, 2) === square || lastMove.slice(2, 4) === square);
-      return html`<div class=${cx('sq', (x + y) % 2 ? 'dark' : 'light', last && 'last')}></div>`;
+      return html`<div class=${cx('sq', (x + y) % 2 ? 'dark' : 'light', last && 'last')} style=${marks[square] ? `box-shadow:inset 0 0 0 100vmax ${MARKS[marks[square]]}` : ''}></div>`;
     })}</div>
     <div class="pieces">${pieces.map(({ square, piece }) => {
       const { x, y } = squareXY(square, orientation);
       return html`<img class="piece" src=${PIECE_URL(piece)} style=${`left:${x * 12.5}%;top:${y * 12.5}%`} alt="" loading="lazy" />`;
     })}</div>
+    ${arrows.length ? html`<${BoldArrows} arrows=${arrows} orientation=${orientation} />` : null}
   </div>`;
+}
+
+/**
+ * A corner of a board as a picture: `pieces` are [x, y, piece, fallen], `red` and `green` squares are [x, y], and an
+ * arrow is { from, to, color }. `shade` is 1 where the top left square is a dark one.
+ */
+export function Corner({ cols = 4, rows = 2, pieces, red = [], green = [], arrow, shade = 0 }) {
+  const on = (list, x, y) => list.some(([a, b]) => a === x && b === y);
+  return html`<span class="corner" style=${`aspect-ratio:${cols}/${rows}`} aria-hidden="true">
+    <svg viewBox=${`0 0 ${cols * 100} ${rows * 100}`}>
+      ${Array.from({ length: cols * rows }, (_, i) => {
+        const x = i % cols, y = Math.floor(i / cols);
+        const mark = on(red, x, y) ? MARKS.red : on(green, x, y) ? MARKS.green : null;
+        const square = fill => html`<rect x=${x * 100} y=${y * 100} width="101" height="101" style=${`fill:${fill}`} />`;
+        return html`${square((x + y + shade) % 2 ? 'var(--sq-dark)' : 'var(--sq-light)')}${mark ? square(mark) : null}`;
+      })}
+      ${pieces.map(([x, y, piece, fallen]) => html`<image href=${PIECE_URL(piece)} x=${x * 100 + 3} y=${y * 100 + 3} width="94" height="94"
+        transform=${fallen ? `rotate(64 ${x * 100 + 50} ${y * 100 + 50})` : null} />`)}
+      ${arrow ? html`<${BoldArrow} a=${arrow.from.map(n => n * 100 + 50)} b=${arrow.to.map(n => n * 100 + 50)} color=${arrow.color} />` : null}
+    </svg></span>`;
+}
+
+/** The part of a position that says most: around one square, else the window with the most pieces away from home. */
+export function CornerOf({ fen, orientation = 'w', cols = 4, rows = 2, around, mark = 'red' }) {
+  const pieces = piecesOf(fen).map(p => ({ ...p, ...squareXY(p.square, orientation) }));
+  const home = new Set(piecesOf(START).map(p => p.square + p.piece));
+  let x0 = 2, y0 = 3;
+  if (around) {
+    const at = squareXY(around, orientation);
+    x0 = Math.min(8 - cols, Math.max(0, at.x - Math.floor((cols - 1) / 2))); y0 = Math.min(8 - rows, Math.max(0, at.y - Math.floor((rows - 1) / 2)));
+  } else {
+    let best = -1;
+    for (const y of [3, 4, 2]) for (const x of [2, 1, 3]) {
+      const count = pieces.filter(p => p.x >= x && p.x < x + cols && p.y >= y && p.y < y + rows && !home.has(p.square + p.piece)).length;
+      if (count > best) { best = count; x0 = x; y0 = y; }
+    }
+  }
+  const at = around && squareXY(around, orientation);
+  return html`<${Corner} cols=${cols} rows=${rows} shade=${(x0 + y0) % 2} pieces=${pieces.filter(p => p.x >= x0 && p.x < x0 + cols && p.y >= y0 && p.y < y0 + rows).map(p => [p.x - x0, p.y - y0, p.piece])}
+    ...${{ [mark]: at ? [[at.x - x0, at.y - y0]] : [] }} />`;
 }

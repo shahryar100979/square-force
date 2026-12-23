@@ -3,7 +3,7 @@ import { Thumb } from './board.js';
 import { lessons as lessonProgress, puzzlesToday, puzzles, remaining, LIMITS, streakDays, rushBest, markStudied, resetStudy } from './progress.js';
 import { pro } from './account.js';
 import { games } from './games.js';
-import { icons, chevron, TitleBar, Menu } from './ui.js';
+import { icons, chevron, CoachFace, TitleBar, Menu } from './ui.js';
 import { pieceURL } from './settings-store.js';
 import { PracticeSection, COURSES } from './practice.js';
 
@@ -54,7 +54,7 @@ export function LearnHome() {
     ${next ? html`<div class="section"><a class="card feature" href=${'#/learn/lesson/' + next.id} style="text-decoration:none">
       <${Thumb} fen=${lessonRoot(next)} orientation=${lessonSide(next)} />
       <div class="text">
-        <div class="eyebrow"><span class="coach-face">♞</span>${Object.keys(studied).length ? 'From your plan' : 'Start here'}</div>
+        <div class="eyebrow"><${CoachFace} size=${32} />${Object.keys(studied).length ? 'From your plan' : 'Start here'}</div>
         <h3>${next.title}</h3>
         <p class="small muted">${next.focus}</p>
         <span class="btn primary">Start</span>

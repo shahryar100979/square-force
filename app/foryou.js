@@ -1,19 +1,21 @@
-// For you: their week, habits, practice from the player's own games, spaced review, and their openings.
-import { html, useState, useEffect, useMemo, useStore, useStores, plural, shortDate, cx, wait, useData } from './lib.js';
-import { Board, Thumb } from './board.js';
-import { pieceURL } from './settings-store.js';
-import { Chess, replay, applyUci, sanOf } from './chess.js';
-import { TitleBar, Coach, icons, chevron, go, showToast } from './ui.js';
-import { games, gameByID } from './games.js';
+// For you: why the player loses, one board from their own games to fix it, and what Pro trains next. The fix page of
+// each cause, their openings, the traps they meet and every mistake are here too.
+import { html, useState, useEffect, useMemo, useStore, useStores, cx, wait, useData } from './lib.js';
+import { Board, Thumb, CornerOf } from './board.js';
+import { START, replay, sanOf } from './chess.js';
+import { Coach, icons, go } from './ui.js';
+import { games, checking, importing } from './games.js';
 import { mistakeWords, soundMoves, mateMoves } from './insights.js';
 import { search } from './engine.js';
-import { MATE } from './review.js';
-import { AddGames, opponentOf, RESULT_WORD } from './library.js';
+import { CheckMyGames, WhatYouGet } from './firstopen.js';
 import { BoardFrame } from './lesson.js';
-import { topOpenings, PHASES } from './learn.js';
-import { lessons as lessonProgress, ownPractice, mistakeReviews, dueReviews, answerReview, REVIEW_SESSION } from './progress.js';
+import { topOpenings } from './learn.js';
+import { ownPractice, mistakeReviews, dueReviews, answerReview, puzzles as puzzleProgress } from './progress.js';
 import { pro } from './account.js';
-import { trapEncounters, encounterMessage, encounterShort, trapTitle } from './encounters.js';
+import { trapEncounters, encounterShort, trapTitle } from './encounters.js';
+import { lossReport, clearReport, causeByID, recentMarks, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
+import { Stage, StageTabs, StageTitle, Say, CausePicture, Piece } from './stage.js';
+import { COURSES } from './practice.js';
 
 export { ownPractice };
 
@@ -27,361 +29,341 @@ export function practiceItems() {
   return items;
 }
 
-function Segments({ current }) {
-  return html`<div class="segmented" style="max-width:320px;margin:0 auto 6px" role="tablist">
-    <button role="tab" aria-pressed=${current === 'foryou'} onClick=${() => go('/foryou')}>For you</button>
-    <button role="tab" aria-pressed=${current === 'stats'} onClick=${() => go('/foryou/stats')}>Stats</button>
-  </div>`;
-}
-export { Segments };
-
-const HABIT_KINDS = ['missedMate', 'allowedMate', 'lostPiece', 'missedPiece'];
-const HABIT_TITLES = { missedMate: 'Missed checkmate', allowedMate: 'Allowed checkmate', lostPiece: 'Left a piece in danger', missedPiece: 'Missed winning a piece' };
-const HABIT_HELP = { missedMate: 'lesson:pattern-backRankMate', allowedMate: 'course:kingDefense', lostPiece: 'course:beforeYouMove', missedPiece: 'lesson:pattern-hangingPiece' };
-const OPENING_PLIES = 24;
-
 /** The Opening lesson that teaches a game's opening family, if there is one. */
 export function openingLesson(lessons, name) {
   return lessons?.find(l => l.phase === 'Opening' && name.toLowerCase().startsWith(l.title.toLowerCase().split(':')[0].replace(/’/g, "'")));
 }
 
-/** Once is no habit: at least 2 of 5 or more checked games. With 20 checked, how many of the last 10. */
-function habitOf(subject, marks) {
-  const count = marks.filter(Boolean).length;
-  if (count < 2 || marks.length < 5) return null;
-  return { ...subject, games: count, checked: marks.length, recent: marks.length >= 20 ? marks.slice(0, 10).filter(Boolean).length : null };
+/** Unsolved positions, newest first; those without one clear lesson come last. */
+const openPositions = (items, solved) => { const open = items.filter(i => !solved[i.id]); return [...open.filter(i => i.mistake.kind !== 'betterMove'), ...open.filter(i => i.mistake.kind === 'betterMove')]; };
+const TRAIN = 6;
+/** What is still to solve for a cause: positions from the losses it decided first, newest first. */
+function openFor(cause, items, solved, report) {
+  const own = items.filter(i => cause.kinds.includes(i.mistake.kind) && !solved[i.id]);
+  return [...own.filter(i => report.causeOf(i.game.id) === cause.id), ...own.filter(i => report.causeOf(i.game.id) !== cause.id)];
+}
+/** One round of training: open positions, then solved ones that are due again. The page's own board comes first. */
+function trainingFor(cause, items, solved, report) {
+  const open = openFor(cause, items, solved, report), due = dueReviews(items.filter(i => cause.kinds.includes(i.mistake.kind)));
+  return [...open.slice(1), ...open.slice(0, 1), ...due].slice(0, TRAIN);
 }
 
-/** What keeps costing games, from finished reviews only: a kind of mistake, or one opening going wrong early. At most three. */
-export function habitList(list, reviews, lessons) {
-  const checked = list.filter(g => reviews[g.id]?.complete).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
-  const mistakes = checked.map(g => reviews[g.id].practice ?? []);
-  const kinds = HABIT_KINDS.map(kind => habitOf({ id: kind, kind, title: HABIT_TITLES[kind], help: HABIT_HELP[kind] }, mistakes.map(m => m.some(x => x.kind === kind))));
-  const families = new Map();
-  checked.forEach((game, index) => {
-    if (!game.opening) return;
-    const lesson = openingLesson(lessons, game.opening);
-    if (!lesson) return;
-    const key = lesson.id + '|' + game.color;
-    const entry = families.get(key) ?? { lesson, color: game.color, sample: game, marks: [] };
-    entry.marks.push(mistakes[index].some(m => m.kind !== 'missedWin' && m.ply < OPENING_PLIES));
-    families.set(key, entry);
-  });
-  const seen = new Set();
-  const openings = [...families.values()].map(e => habitOf({ id: e.lesson.id + e.color, family: e.lesson.title, color: e.color, sample: e.sample, title: 'Early mistakes in the ' + e.lesson.title, help: 'lesson:' + e.lesson.id }, e.marks))
-    .filter(Boolean).sort((a, b) => b.games - a.games).filter(h => !seen.has(h.help) && seen.add(h.help));
-  return [...kinds.filter(Boolean), ...openings].map((h, i) => [h, i]).sort((a, b) => b[0].games - a[0].games || a[1] - b[1]).map(([h]) => h).slice(0, 3);
+/** A position from the player's own game with the danger drawn on it. */
+function OwnBoard({ item }) {
+  const danger = dangerOf(item);
+  return html`<${Thumb} fen=${fenOf(item)} orientation=${item.game.color} marks=${danger ? { [danger.to]: 'red' } : {}}
+    arrows=${danger ? [{ ...danger, color: 'red' }] : []} label=${taskOf(item, danger)} />`;
 }
-const habitCovers = (habit, item) => item.mistake.kind !== 'missedWin' && (habit.kind ? item.mistake.kind === habit.kind
-  : item.game.color === habit.color && item.mistake.ply < OPENING_PLIES && item.game.opening?.toLowerCase().startsWith(habit.family.toLowerCase().split(':')[0]));
+const mistakeHref = item => '#/foryou/mistakes/' + encodeURIComponent(item.id);
 
-/** A chess piece as a small picture, in the player's piece style: dark on the day's tints, light at night. */
-function PieceIcon({ piece }) {
-  return html`<img class="day" src=${pieceURL('b' + piece)} alt="" /><img class="night" src=${pieceURL('w' + piece)} alt="" />`;
+const b = text => html`<b>${text}</b>`;
+/** The coach's first line: the cause that decides most losses, with the player's own numbers. */
+function causeLine(cause, report) {
+  const share = b(`${cause.games} of your ${report.capped ? 'last ' : ''}${report.losses.length} losses`);
+  switch (cause.id) {
+    case 'danger': return html`${share} came from a piece left in danger`;
+    case 'mate': return html`${share} were checkmates you could stop`;
+    case 'slip': return html`${share} were games you were winning`;
+    default: return html`${share} had a free piece you didn’t take`;
+  }
 }
-/** A pawn on its own square color says which side an opening is played with. */
-function SidePawn({ color }) {
-  return html`<span class=${cx('fy-icon', color === 'w' ? 'on-dark' : 'on-light')} aria-hidden="true"><img src=${pieceURL(color + 'p')} alt="" /></span>`;
-}
-const HABIT_PIECE = { missedMate: 'k', allowedMate: 'q', lostPiece: 'r', missedPiece: 'b' };
-const share = (count, of) => Math.max(1, Math.round((count / of) * 100));
-
-/** Each habit as a piece, its name and how often it happens. Everyone opens the first; the others are part of Pro. */
-function HabitRows({ habits, open, isPro }) {
-  const done = lessonProgress.get().done;
-  return html`<div class="card fy-habits">${habits.map((habit, index) => {
-    const own = open.filter(i => habitCovers(habit, i));
-    const [type, target] = habit.help.split(':');
-    const helpHref = type === 'lesson' ? '#/learn/lesson/' + target : '#/learn/practice/' + target;
-    // The lesson that helps until it is finished; then the player's own positions.
-    const locked = index > 0 && !isPro;
-    const href = locked ? '#/pro' : type === 'lesson' && !done[target] ? helpHref : own.length ? '#/foryou/mistakes/' + encodeURIComponent(own[0].id) : helpHref;
-    const percent = share(habit.games, habit.checked);
-    const side = habit.color ? (habit.color === 'w' ? 'as White, ' : 'as Black, ') : '';
-    // A member also sees which way it goes: the last ten games against all of them, from a whole game's difference.
-    const change = isPro && habit.recent != null ? habit.recent * 10 - percent : 0, lately = Math.abs(change) >= 10 ? Math.sign(change) : 0;
-    const label = `${habit.title}, ${side}${habit.games} of ${habit.checked} checked games` + (isPro && habit.recent != null ? `, ${habit.recent} of the last 10` : '') + (locked ? ', part of Pro' : '');
-    return html`<a class=${cx('fy-habit', index === 0 && 'top')} href=${href} aria-label=${label} title=${label}>
-      ${habit.color ? html`<${SidePawn} color=${habit.color} />` : html`<span class=${cx('fy-icon', index === 0 ? 'bad' : 'plain')} aria-hidden="true"><${PieceIcon} piece=${HABIT_PIECE[habit.kind] ?? 'p'} /></span>`}
-      <span class="grow">
-        <span class="fy-habit-name"><strong>${habit.title}</strong>${locked ? html`<span class="pro-pill">Pro</span>` : null}</span>
-        <span class="fy-bar-row"><span class="fy-bar"><i style=${`width:${percent}%`}></i></span>
-          ${lately ? html`<span class=${cx('fy-trend', lately > 0 ? 'up' : 'down')}>${icons.next}</span>` : null}<b>${percent}%</b></span>
-      </span>
-    </a>`;
-  })}</div>`;
-}
+/** What to think about at the board, for each cause. */
+const HABIT = {
+  danger: html`Before you move, ask: ${b('what can they take?')}`,
+  mate: html`Before you move, look at ${b('every check they have')}`,
+  slip: html`When you’re ahead: ${b('trade pieces, take no risks')}`,
+  free: html`On every move, ask: ${b('what can I take?')}`,
+};
 
 export function ForYouPage() {
-  useStores(games, ownPractice, lessonProgress, mistakeReviews, pro);
+  useStores(games, ownPractice, mistakeReviews, pro, checking, importing);
+  const { list, loaded, reviews } = games.get();
+  const solved = ownPractice.get().solved, isPro = pro.get().pro;
+  const items = useMemo(() => practiceItems(), [list, reviews]);
+  const report = useMemo(() => lossReport(list, reviews), [list, reviews]);
+  const top = html`<${StageTabs} current="foryou" />`;
+  if (!loaded) return html`<div class="page fy"><${Stage} top=${top} /><div class="spinner" style="margin:60px auto"></div></div>`;
+  if (!list.length) return html`<${FirstOpen} top=${top} />`;
+  const clear = clearReport(report), causes = clear ? report.causes : [];
+  // Pro trains another cause each day; free training stays with the one that costs the most.
+  const training = causes.filter(c => trainingFor(c, items, solved, report).length);
+  const today = isPro && training.length ? training[dayNumber() % training.length] : causes[0] ?? null;
+  const open = openPositions(items, solved);
+  const hero = (today && (openFor(today, items, solved, report)[0] ?? dueReviews(items.filter(i => today.kinds.includes(i.mistake.kind)))[0])) ?? open[0] ?? null;
+  const reviewed = report.checked.length;
+  if (!hero && !today) return html`<div class="page fy"><${Stage} top=${top} say=${html`<${Say}>${checking.get().active || importing.get()?.status === 'running'
+      ? html`I’m checking your games to see ${b('why you lose')}` : html`No mistakes to fix yet. ${b('Play a game')} and I’ll check it`}<//>`}
+      action=${checking.get().active ? null : { href: '#/play', label: 'Play' }}>
+      ${checking.get().active ? html`<div class="stage-progress"><i style=${`width:${Math.max(4, (100 * reviewed) / list.length)}%`}></i></div>` : null}<//>
+    <${Doors} /></div>`;
+  const say = isPro && today ? html`<${Say} href=${'#/foryou/cause/' + today.id}>Today we ${b(today.plan.toLowerCase())}<//>`
+    : today ? html`<${Say} href=${'#/foryou/cause/' + today.id}>${causeLine(today, report)}<//>`
+    : html`<${Say}>Here’s a move ${b('worth fixing')} from your games<//>`;
+  return html`<div class="page fy">
+    <${Stage} top=${top} say=${say} board=${hero ? html`<${OwnBoard} item=${hero} />` : null} boardHref=${hero && mistakeHref(hero)}
+      action=${hero ? { href: mistakeHref(hero), label: taskOf(hero, dangerOf(hero)) } : { href: '#/play', label: 'Play a game' }} />
+    ${isPro ? html`<${MemberSections} report=${report} causes=${causes} today=${today} hero=${hero} open=${open} />`
+      : causes.length > 1 ? html`<${OtherCauses} causes=${causes.slice(1)} />` : null}
+    ${!today && checking.get().active ? html`<p class="finding" role="status"><span class="spinner"></span>Finding what costs you the most games</p>` : null}
+    <${Doors} />
+  </div>`;
+}
+const dayNumber = () => { const now = new Date(); return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5); };
+
+function FirstOpen({ top }) {
+  return html`<div class="page fy">
+    <${Stage} top=${top} say=${html`<${Say}>I’ll find out ${b('why you lose')}, and help you fix it<//>`}><${CheckMyGames} /><//>
+    <${WhatYouGet} />
+    <a class="quiet-link" href="#/learn">I don’t play online</a>
+  </div>`;
+}
+const gamesWord = count => `${count.toLocaleString()} ${count === 1 ? 'game' : 'games'}`;
+/** The other causes, each named with its number; training them is part of Pro. */
+function OtherCauses({ causes }) {
+  return html`<section><h2>What else cost you games</h2>
+    <div class="card rows">${causes.map(cause => html`<a class="picture-row" href=${'#/pro?from=' + cause.id}>
+        <${CausePicture} id=${cause.id} /><span class="grow">${cause.title}<small>${gamesWord(cause.games)}</small></span><span class="lock" role="img" aria-label="Pro">${icons.lock}</span></a>`)}
+      <div class="rows-action"><a class="btn pro wide" href="#/pro">${causes.length > 1 ? 'Fix these' : 'Fix this'} with Pro, 7 days free</a></div></div>
+  </section>`;
+}
+
+/** Pro: what comes after today's board, and whether each cause is going away. */
+function MemberSections({ report, causes, today, hero, open }) {
+  const puzzle = usePicks(today?.theme ?? null, 1)?.[0];
+  const next = open.find(i => i !== hero && today && !today.kinds.includes(i.mistake.kind)) ?? open.find(i => i !== hero);
+  const rows = report.month ?? causes;
+  const most = Math.max(1, ...rows.map(c => Math.max(c.before ?? 0, c.after ?? 0)));
+  return html`${next || puzzle ? html`<section><h2>Then</h2><div class="board-grid two">
+      ${next ? html`<a class="card board-card" href=${mistakeHref(next)}><${OwnBoard} item=${next} /><span>${taskOf(next, dangerOf(next))}</span></a>` : null}
+      ${puzzle ? html`<${PuzzleCard} puzzle=${puzzle} theme=${today.theme} label="A puzzle like yours" />` : null}</div></section>` : null}
+    ${rows.length ? html`<section><h2>${report.month ? 'Losses, last month and this month' : 'What cost you games'}</h2>
+      <div class="card rows">${rows.map(cause => html`<a class="picture-row small" href=${'#/foryou/cause/' + cause.id} aria-label=${report.month ? `${cause.title}, ${cause.before} to ${cause.after}` : null}>
+        <${CausePicture} id=${cause.id} />
+        <span class="grow">${cause.title}${report.month ? html`<span class="two-bars" aria-hidden="true">${cause.before ? html`<i style=${`width:${(100 * cause.before) / most}%`}></i>` : null}${cause.after ? html`<i class=${cause.after > cause.before ? 'bad' : cause.after < cause.before ? 'good' : 'same'} style=${`width:${(100 * cause.after) / most}%`}></i>` : null}</span>` : null}</span>
+        ${!report.month ? html`<span class="row-value">${gamesWord(cause.games)}</span>`
+          : cause.after ? html`<span class="row-value"><span class="muted">${cause.before} to</span> ${cause.after}</span>` : html`<span class="row-check">${icons.check}</span>`}</a>`)}</div></section>` : null}`;
+}
+
+/** Everything else from the player's own games. */
+function Doors() {
+  return html`<nav class="card doors" aria-label="All your practice">
+    <a href="#/foryou/mistakes"><${Piece} piece="bk" fallen=${true} />Mistakes</a>
+    <a href="#/foryou/openings"><${Piece} piece="wp" />Openings</a>
+    <a href="#/foryou/traps"><${Piece} piece="bn" />Traps</a></nav>`;
+}
+
+// ---------------------------------------------------------------- Puzzles like the player's own mistakes
+
+/** The day's puzzles on a theme near the player's puzzle rating: the same ones until they are solved. */
+function usePicks(theme, count) {
+  const { data } = useData(theme ? './data/puzzles.json' : null);
+  const { completed, rating } = useStore(puzzleProgress);
+  return useMemo(() => {
+    if (!data || !theme) return null;
+    const target = rating.value ?? 800, fresh = data.filter(p => p.themes.includes(theme) && !completed[p.id]);
+    const near = fresh.filter(p => Math.abs(p.rating - target) < 200), pool = near.length >= count ? near : fresh;
+    const start = dayNumber() * 7;
+    return Array.from({ length: Math.min(count, pool.length) }, (_, i) => pool[(start + i * 13) % pool.length]).filter((p, i, all) => all.indexOf(p) === i);
+  }, [data, theme, completed, count]);
+}
+function PuzzleCard({ puzzle, theme, label, locked }) {
+  const board = html`<${Thumb} fen=${puzzle.fen} orientation=${puzzle.fen.split(' ')[1]} />`;
+  return html`<a class=${cx('card board-card', locked && 'locked', !label && 'plain')} href=${locked ? '#/pro' : `#/learn/puzzles/play?theme=${theme}&id=${puzzle.id}`} aria-label=${label ?? (locked ? 'A puzzle like yours, Pro' : 'A puzzle like yours')}>
+    ${board}${locked ? html`<i class="over lock">${icons.lock}</i>` : null}${label ? html`<span>${label}</span>` : null}</a>`;
+}
+
+// ---------------------------------------------------------------- The fix for one cause
+
+export function CausePage({ id, train }) {
+  useStores(games, ownPractice, mistakeReviews, pro);
   const { list, loaded, reviews } = games.get();
   const { data: lessons } = useData('./data/lessons.json');
-  const traps = useTraps(list);
-  const solved = ownPractice.get().solved;
+  const cause = causeByID(id), isPro = pro.get().pro, solved = ownPractice.get().solved;
   const items = useMemo(() => practiceItems(), [list, reviews]);
-  const open = items.filter(i => !solved[i.id]);
-  if (!loaded) return html`<div class="page"><h1 class="page-title">For you</h1><div class="spinner" style="margin:60px auto"></div></div>`;
-  if (!list.length) return html`<div class="page">
-    <h1 class="page-title">For you</h1><${Segments} current="foryou" />
-    <div class="card pad section stack">
-      <strong>Practice from your own games</strong>
-      <p class="small muted">Add your Chess.com or Lichess games. Each one is checked for mistakes, and the positions you can fix come here.</p>
-    </div>
-    <div class="section"><${AddGames} first=${false} /></div>
-  </div>`;
-  const week = weekReport(list, reviews, solved);
-  const openings = topOpenings(list).slice(0, 3);
-  const reviewedCount = list.filter(g => reviews[g.id]?.complete).length;
-  const habits = habitList(list, reviews, lessons);
-  const due = dueReviews(items).slice(0, REVIEW_SESSION);
-  const isPro = pro.get().pro;
-  // Today's steps: the newest open mistake, one solved position that is due again, then what comes after them.
-  const steps = [open[0], due[0], ...open.slice(1), ...due.slice(1)].filter((item, index, all) => item && all.indexOf(item) === index).slice(0, 3)
-    .map(item => ({ item, review: Boolean(solved[item.id]), words: mistakeWords(item.mistake, item.game), fen: replay(item.game.root, item.game.moves.slice(0, item.mistake.ply)).fen() }));
-  const stepHref = step => (step.review ? '#/foryou/review/' : '#/foryou/mistakes/') + encodeURIComponent(step.item.id);
-  const hero = steps[0];
-  const topTraps = traps?.filter(r => r.first).slice(0, 3) ?? [];
-  return html`<div class="page">
-    <h1 class="page-title">For you</h1>
-    <${Segments} current="foryou" />
-    ${week ? html`<${WeekLine} week=${week} />` : null}
-    ${hero ? html`<div class="fy-hero section">
-      <a class="fy-hero-board" href=${stepHref(hero)} tabindex="-1" aria-hidden="true"><${Thumb} fen=${hero.fen} orientation=${hero.item.game.color} /></a>
-      <div class="fy-hero-text">
-        <div class="fy-hero-meta"><span>${resultDay(hero.item.game)}</span>
-          ${steps.length > 1 ? html`<span class="fy-count"><span class="fy-dots" aria-hidden="true">${steps.map((_, index) => html`<i class=${index === 0 ? 'on' : ''}></i>`)}</span>1 of ${steps.length}</span>` : null}</div>
-        <h2>${hero.words.headline}</h2>
-        <a class="btn fy-hero-btn" href=${stepHref(hero)}>${hero.review ? 'Find it again' : hero.item.mistake.kind === 'missedMate' ? 'Find it' : 'Try again'}</a>
-      </div>
-    </div>` : html`<div class="card pad section"><strong>${reviewedCount ? 'All caught up' : 'Checking your games'}</strong>
-      <p class="small muted">${reviewedCount ? 'New mistakes from your next games come here.' : 'Positions from your games appear here as each game is checked.'}</p></div>`}
-    ${steps.length > 1 ? html`<div class="section">
-      <div class="section-head"><h2>Up next</h2><${More} href="#/foryou/mistakes" label="All mistakes" /></div>
-      <div class="fy-next">${steps.slice(1).map((step, index) => html`<a class="card fy-next-card" href=${stepHref(step)}>
-        <${Thumb} fen=${step.fen} orientation=${step.item.game.color} />
-        <span class="fy-next-text"><span class="fy-step" aria-hidden="true">${index + 2}</span>
-          <span class="grow"><strong>${step.words.title}</strong><span>${step.review ? 'Find it again' : step.words.detail ?? shortDate(step.item.game.date)}</span></span></span>
-      </a>`)}</div>
-    </div>` : null}
-    ${habits.length ? html`<div class="section">
-      <div class="section-head"><h2>Your habits</h2><span class="fy-note">${habits.every(h => h.kind) ? `Out of ${plural(reviewedCount, 'game')}` : 'How often'}</span></div>
-      <${HabitRows} habits=${habits} open=${open} isPro=${isPro} />
-    </div>` : null}
-    ${openings.length ? html`<div class="section">
-      <div class="section-head"><h2>Your openings</h2><${More} href="#/foryou/openings" label="All" title="All your openings" /></div>
-      <div class="fy-tiles">${openings.map(o => html`<${OpeningTile} opening=${o} lessons=${lessons} />`)}</div>
-    </div>` : null}
-    ${topTraps.length ? html`<div class="section">
-      <div class="section-head"><h2>Traps you meet</h2><${More} href="#/foryou/traps" label="All" title="All traps you meet" /></div>
-      <div class="fy-tiles">${topTraps.map(row => html`<${TrapTile} row=${row} />`)}</div>
-    </div>` : null}
+  const report = useMemo(() => lossReport(list, reviews), [list, reviews]);
+  const locked = loaded && !isPro && report.causes[0]?.id !== id;
+  const puzzles = usePicks(cause && !locked ? cause.theme : null, 3);
+  const [queue, setQueue] = useState(null);
+  useEffect(() => { if (!cause) go('/foryou', true); else if (locked) go('/pro?from=' + id, true); }, [cause, locked]);
+  // A round keeps its positions while they are being solved.
+  useEffect(() => { setQueue(train && loaded && cause && !locked ? trainingFor(cause, items, solved, report) : null); }, [train, loaded, cause, locked]);
+  const top = html`<${StageTitle} title=${cause?.title ?? ''} backTo="/foryou" />`;
+  if (!cause || locked || !loaded) return html`<div class="page fy"><${Stage} top=${top} /></div>`;
+  if (train) return queue?.length ? html`<${PracticeSession} queue=${queue} title=${cause.title} backTo=${'/foryou/cause/' + id} />` : null;
+  const set = trainingFor(cause, items, solved, report), first = set[0];
+  const marks = recentMarks(report, reviews, cause);
+  const [type, target] = cause.help.split(':');
+  const help = type === 'course' ? { href: '#/learn/practice/' + target, label: COURSES[target].title } : { href: '#/learn/lesson/' + target, label: lessons?.find(l => l.id === target)?.title ?? 'Open the lesson' };
+  return html`<div class="page fy">
+    <${Stage} top=${top} say=${html`<${Say}>${HABIT[id]}<//>`} board=${first ? html`<${OwnBoard} item=${first} />` : null}
+      action=${first ? { href: `#/foryou/cause/${id}/train`, label: set.length > 1 ? `Train on ${set.length} of your positions` : 'Train on your position' } : help} />
+    ${report.run.length >= 5 ? html`<section><h2>Is it going away?</h2><div class="card pad strips">
+      ${marks.before ? html`<${Strip} label="Before" marks=${marks.before} />` : null}
+      <${Strip} label=${marks.before ? 'Last 10' : `Last ${marks.last.length}`} marks=${marks.last} /></div></section>` : null}
+    ${puzzles?.length ? html`<section><h2>More like yours</h2><div class="board-grid three">${puzzles.map((puzzle, index) => html`<${PuzzleCard} puzzle=${puzzle} theme=${cause.theme} locked=${index > 0 && !isPro} />`)}</div>
+      ${isPro ? null : html`<a class="btn pro wide" href=${'#/pro?from=' + id}>Unlimited puzzles like these</a>`}</section>` : null}
   </div>`;
 }
-
-/** A section's link to the whole list. */
-function More({ href, label, title }) {
-  return html`<a class="fy-more" href=${href} aria-label=${title ?? label}>${label}<span aria-hidden="true">${icons.chevron}</span></a>`;
+/** Ten games as ten squares: a red one lost the piece it shows. */
+function Strip({ label, marks }) {
+  const count = marks.filter(Boolean).length;
+  return html`<div class="strip" role="img" aria-label=${`${label}: ${count} of ${marks.length} games`}><span>${label}</span>
+    <span class="squares10" style=${`grid-template-columns:repeat(${marks.length},minmax(0,1fr));max-width:${marks.length * 10}%`}>${marks.map((piece, index) => html`<i class=${cx(index % 2 && 'light', piece && 'red')}>${piece ? html`<${Piece} piece=${piece} />` : null}</i>`)}</span>
+    <b>${count}</b></div>`;
 }
 
-/** The coach's one line about the week: what was fixed, a check for each, and the numbers behind it on request. */
-function WeekLine({ week }) {
-  const [shown, setShown] = useState(false);
-  const { fixed, games: played, rows } = week;
-  const headline = fixed ? `${plural(fixed, 'mistake')} fixed this week` : `${plural(played, 'game')} this week`;
-  const pips = Math.min(fixed, 8);
-  return html`<div class="fy-week">
-    <button class="fy-coach" aria-expanded=${shown} aria-controls="fy-week-table" onClick=${() => setShown(!shown)}>
-      <span class="coach-face" aria-hidden="true">♞</span>
-      <span class="grow"><strong>${headline}</strong>
-        ${pips ? html`<span class="fy-pips" aria-hidden="true">${Array.from({ length: pips }, () => html`<i>${icons.check}</i>`)}${fixed > pips ? html`<span>+${fixed - pips}</span>` : null}</span>` : null}</span>
-      <span class="fy-coach-more" aria-hidden="true">${icons.chevron}</span>
-      <span class="visually-hidden">${shown ? 'Hide your week' : 'Show your week'}</span>
-    </button>
-    ${shown ? html`<div class="card pad" id="fy-week-table"><div class="week">${rows.map(row => html`<div><span class="muted small">${row.title}</span><b>${row.value}</b>${row.last != null ? html`<span class="tiny muted">Week before ${row.last}</span>` : null}</div>`)}</div></div>` : null}
+// ---------------------------------------------------------------- Openings
+
+/** "Pirc Defense" is "Pirc" to anyone who plays it. */
+const KEEPS_GAME = /^(Center|Italian|Scotch|Vienna|Three Knights|Four Knights|Bishop.s|Queen.s Pawn|King.s Pawn) Game$/;
+export const shortOpening = name => (KEEPS_GAME.test(name) ? name : name.replace(/ (Defense|Game|Opening)$/, ''));
+
+/** Each opening with three games or more, the one that wins least first. Both sides count together; `color` is the usual one. */
+export function openingResults(list) {
+  const names = new Map();
+  for (const o of topOpenings(list)) {
+    const known = names.get(o.name);
+    names.set(o.name, known ? { ...known, games: known.games + o.games, wins: known.wins + o.wins } : o);
+  }
+  return [...names.values()].filter(o => o.games >= 3).sort((a, b) => a.wins / a.games - b.wins / b.games || b.games - a.games);
+}
+
+export function OpeningsPage() {
+  useStore(games);
+  const { list, loaded, reviews } = games.get();
+  const { data: lessons } = useData('./data/lessons.json');
+  const openings = useMemo(() => openingResults(list).slice(0, 12), [list]);
+  const slip = useMemo(() => openingSlip(list, reviews), [list, reviews]);
+  const top = html`<${StageTitle} title="Openings" backTo="/foryou" />`;
+  const sample = o => replay(o.sample.root, o.sample.moves.slice(0, 9)).fen();
+  if (!loaded || !openings.length) return html`<div class="page fy"><${Stage} top=${top} say=${loaded ? html`<${Say}>Play ${b('three games')} with an opening to see it here<//>` : null} /></div>`;
+  const worst = openings.find(o => openingLesson(lessons, o.name)) ?? openings[0];
+  const focus = slip?.name ?? worst.name, name = shortOpening(focus), lesson = openingLesson(lessons, focus);
+  const words = slip && moveWords(slip.fen, slip.best);
+  const action = lesson ? { href: '#/learn/lesson/' + lesson.id, label: `Fix your ${name}` } : null;
+  return html`<div class="page fy">
+    <${Stage} top=${top} action=${action}
+      say=${html`<${Say}>${slip ? html`${words.verb}${words.object ? html` ${b(words.object)}` : ' here'}. You missed it in ${gamesWord(slip.games)}` : html`The ${b(name)} wins you the fewest games`}<//>`}
+      board=${slip ? html`<${Thumb} fen=${slip.fen} orientation=${slip.color} marks=${{ [slip.best.slice(2, 4)]: 'green' }}
+          arrows=${[{ from: slip.played.slice(0, 2), to: slip.played.slice(2, 4), color: 'red' }, { from: slip.best.slice(0, 2), to: slip.best.slice(2, 4), color: 'green' }]} label=${`Your ${name}`} />`
+        : html`<${Thumb} fen=${sample(worst)} orientation=${worst.color} label=${`Your ${name}`} />`} />
+    <section><h2>Games won</h2><div class="card rows">${openings.map(o => {
+      const own = openingLesson(lessons, o.name), won = Math.round((100 * o.wins) / o.games);
+      const row = html`<${CornerOf} fen=${sample(o)} orientation=${o.color} /><span class="grow">${shortOpening(o.name)}<span class="bar"><i class=${won < 40 ? 'bad' : 'good'} style=${`width:${won}%`}></i></span></span><span class="row-value">${won}%</span>`;
+      return own ? html`<a class="picture-row small" href=${'#/learn/lesson/' + own.id}>${row}</a>` : html`<div class="picture-row small">${row}</div>`;
+    })}</div></section>
   </div>`;
 }
 
-/** An opening the player meets often: the side as a pawn, its name and how many games. */
-function OpeningTile({ opening, lessons }) {
-  const lesson = openingLesson(lessons, opening.name);
-  return html`<a class="card fy-tile" href=${lesson ? '#/learn/lesson/' + lesson.id : '#/library'}>
-    <span class="fy-tile-top"><${SidePawn} color=${opening.color} /><span>${opening.color === 'w' ? 'White' : 'Black'}</span></span>
-    <span class="fy-tile-text"><strong>${opening.name}</strong><span>${plural(opening.games, 'game')}</span></span>
-  </a>`;
-}
+// ---------------------------------------------------------------- Traps
 
-const TRAP_WORDS = [['knight', 'n'], ['queen', 'q'], ['bishop', 'b'], ['rook', 'r'], ['king', 'k'], ['gambit', 'p'], ['pawn', 'p']];
-/** The piece a trap is known by: the one in its name, else the one that springs it. */
-function trapPiece(title, lesson, reply) {
-  const words = title.toLowerCase().split(/[^a-z]+/);
-  const named = TRAP_WORDS.find(([word]) => words.some(w => w === word || w === word + 's'));
-  if (named) return named[1];
-  try { return new Chess(lesson.previewFEN).get(reply?.slice(0, 2))?.type ?? 'p'; } catch { return 'p'; }
-}
-
-/** A trap from the player's games: its piece, its name and how it went. Red where it keeps working on them. */
-function TrapTile({ row }) {
-  const { count, lesson, title } = row;
-  const { text, tone } = encounterShort(count);
-  return html`<a class="card fy-tile" href=${trapHref(row)} aria-label=${`${title}. ${encounterMessage(count)}`}>
-    <span class=${cx('fy-icon', tone)} aria-hidden="true"><${PieceIcon} piece=${trapPiece(title, lesson, count.reply)} /></span>
-    <span class="fy-tile-text"><strong>${title}</strong><span class=${cx('fy-result', tone)}>${text}</span></span>
-  </a>`;
-}
-const trapHref = ({ lesson, count }) => `#/learn/road/trap/${lesson.id}/${Math.max(0, lesson.exercises.indexOf(count.id))}`;
-
-/** Trap encounters with their Road to 2000+ lessons; `first` marks the first row of each name. */
+/** The traps from the player's games with their Road to 2000+ lessons, one row for each name. */
 function useTraps(list) {
   const { data: index } = useData('./data/road/traps.json');
   const [counts, setCounts] = useState(null);
   useEffect(() => {
     let live = true;
-    if (list.length) trapEncounters(list).then(found => live && setCounts(found), () => live && setCounts([]));
+    trapEncounters(list).then(found => live && setCounts(found), () => live && setCounts([]));
     return () => { live = false; };
   }, [list]);
   return useMemo(() => {
     if (!index || !counts) return null;
     const lessons = new Map(index.lessons.map(l => [l.id, l])), titles = new Set();
     return counts.map(count => {
-      const lesson = lessons.get(count.lessonID);
-      if (!lesson) return null;
-      const title = trapTitle(lesson), first = !titles.has(title);
+      const lesson = lessons.get(count.lessonID), title = lesson && trapTitle(lesson);
+      if (!lesson || titles.has(title)) return null;
       titles.add(title);
-      return { count, lesson, title, first };
+      // The one who falls for a trap plays against its side.
+      return { count, lesson, title, href: `#/learn/road/trap/${lesson.id}/${Math.max(0, lesson.exercises.indexOf(count.id))}`, side: count.role === 'trap' ? lesson.side : lesson.side === 'w' ? 'b' : 'w' };
     }).filter(Boolean);
   }, [index, counts]);
 }
 
-function TrapRow({ row }) {
-  const { count, lesson, title } = row;
-  // Shown from the player's side: the one who could punish it, or the one who could fall for it.
-  const orientation = count.role === 'trap' ? lesson.side : lesson.side === 'w' ? 'b' : 'w';
-  return html`<a href=${trapHref(row)}>
-    <div style="width:44px;flex:none"><${Thumb} fen=${lesson.previewFEN} orientation=${orientation} lastMove=${count.threat} /></div>
-    <div class="grow"><strong>${title}</strong><div class="small muted">${encounterMessage(count)}</div></div>
-    ${chevron}
-  </a>`;
+/** The wrong move and the right one, in the fewest words. */
+function trapLine(fen, wrong, right) {
+  const not = moveWords(fen, wrong), yes = moveWords(fen, right);
+  const avoid = `Don’t ${not.verb[0].toLowerCase()}${not.verb.slice(1)}${not.object ? ' ' + not.object : ''}. `;
+  if (not.verb === yes.verb && not.object === yes.object) return html`Not that way. ${yes.verb} ${b(yes.object)} here instead`;
+  return html`${avoid}${yes.verb}${yes.object ? html` ${b(yes.object)}` : null}`;
 }
 
 export function TrapsMetPage() {
   useStore(games);
-  const traps = useTraps(games.get().list);
-  const groups = [[3, 'You fell for'], [2, 'Your chances'], [1, 'You stopped']];
-  return html`<div class="page"><${TitleBar} title="Traps you meet" backTo="/foryou" />
-    ${!traps ? html`<div class="spinner" style="margin:40px auto"></div>`
-      : !traps.length ? html`<p class="empty">Opening traps from your games appear here.</p>`
-      : groups.map(([priority, title]) => {
-        const rows = traps.filter(r => r.count.priority === priority);
-        return rows.length ? html`<div class="section"><div class="section-head"><h2>${title}</h2></div>
-          <div class="card list">${rows.map(row => html`<${TrapRow} row=${row} />`)}</div></div>` : null;
-      })}
+  const { list, loaded } = games.get();
+  const traps = useTraps(list);
+  const top = html`<${StageTitle} title="Traps" backTo="/foryou" />`;
+  if (!loaded || !traps) return html`<div class="page fy"><${Stage} top=${top} /><div class="spinner" style="margin:40px auto"></div></div>`;
+  if (!traps.length) return html`<div class="page fy"><${Stage} top=${top} say=${html`<${Say}>No traps in your games yet. ${b('Learn one')} and set it<//>`} action=${{ href: '#/learn/road', label: 'See the traps' }} /></div>`;
+  const first = traps[0], fell = first.count.role === 'defense' && first.count.fell > 0, open = encounterShort(first.count) != null;
+  const { moves, punish, answer } = first.count.line, tempting = moves[moves.length - 1];
+  const fen = replay(START, first.count.role === 'defense' ? moves.slice(0, -1) : moves).fen();
+  const right = first.count.role === 'defense' ? answer : punish, words = moveWords(fen, right);
+  const at = uci => ({ from: uci.slice(0, 2), to: uci.slice(2, 4) });
+  const name = /trap$/i.test(first.title) ? first.title : first.title + ' trap';
+  return html`<div class="page fy">
+    <${Stage} top=${top} action=${{ href: first.href, label: (first.count.role === 'defense' ? 'Beat the ' : 'Set the ') + name }}
+      say=${html`<${Say}>${fell ? trapLine(fen, tempting, right) : open ? html`Your chance. ${words.verb}${words.object ? html` ${b(words.object)}` : null}` : html`You stop ${b('every trap')} you meet`}<//>`}
+      board=${html`<${Thumb} fen=${fen} orientation=${first.side} marks=${{ [right.slice(2, 4)]: 'green', ...(fell ? { [tempting.slice(2, 4)]: 'red' } : {}) }}
+        arrows=${[fell && { ...at(tempting), color: 'red' }, { ...at(right), color: 'green' }].filter(Boolean)} label=${first.title} />`} />
+    ${traps.length > 1 ? html`<div class="card rows">${traps.slice(1).map(({ count, lesson, title, href, side }) => {
+      const status = encounterShort(count);
+      return html`<a class="picture-row square" href=${href}><${CornerOf} fen=${lesson.previewFEN} orientation=${side} cols=${4} rows=${4} around=${(count.role === 'defense' ? count.line.punish : count.line.moves[count.line.moves.length - 1]).slice(2, 4)} mark=${count.fell ? 'red' : 'green'} />
+        <span class="grow">${title}</span>${status ? html`<span class=${cx('row-value', count.fell && 'bad')}>${status}</span>` : html`<span class="row-check" role="img" aria-label="You stop it">${icons.check}</span>`}</a>`;
+    })}</div>` : null}
   </div>`;
 }
 
-function resultDay(game) {
-  const day = shortDate(game.date);
-  const result = { win: 'win', loss: 'loss', draw: 'draw' }[game.outcome] ?? 'game';
-  return `Your ${result}${['Today', 'Yesterday'].includes(day) ? ' ' + day.toLowerCase() : ' on ' + day}`;
+// ---------------------------------------------------------------- Every mistake
+
+/** Open positions first, with solved ones that are due again after the newest; the solved ones close the page. */
+function practiceOrder(items, solved) {
+  const due = dueReviews(items), again = new Set(due), open = openPositions(items, solved);
+  return { open: [...open.slice(0, 1), ...due, ...open.slice(1)], solved: items.filter(i => solved[i.id] && !again.has(i)) };
 }
 
-function weekReport(list, reviews, solved) {
-  const now = Date.now(), week = 7 * 864e5;
-  const span = (from, to) => list.filter(g => { const t = Date.parse(g.date); return t > now - to && t <= now - from; });
-  const facts = set => {
-    const reviewed = set.filter(g => reviews[g.id]?.complete && reviews[g.id].accuracy[g.color] != null);
-    const accuracy = reviewed.length ? Math.round(reviewed.reduce((s, g) => s + reviews[g.id].accuracy[g.color], 0) / reviewed.length) : null;
-    const blunders = reviewed.length ? reviewed.reduce((s, g) => s + (reviews[g.id].counts[g.color]?.Blunder ?? 0), 0) / reviewed.length : null;
-    return { total: set.length, wins: set.filter(g => g.outcome === 'win').length, draws: set.filter(g => g.outcome === 'draw').length, losses: set.filter(g => g.outcome === 'loss').length, accuracy, blunders };
-  };
-  const thisWeek = facts(span(0, week)), last = facts(span(week, 2 * week));
-  const fixed = Object.values(solved).filter(d => Date.parse(d) > now - week).length;
-  const fixedBefore = Object.values(solved).filter(d => { const t = Date.parse(d); return t > now - 2 * week && t <= now - week; }).length;
-  if (!thisWeek.total && !fixed) return null;
-  const rows = [];
-  if (thisWeek.total) rows.push({ title: 'Games', value: `${thisWeek.total} · ${thisWeek.wins}–${thisWeek.draws}–${thisWeek.losses}`, last: last.total || null });
-  if (thisWeek.accuracy != null) rows.push({ title: 'Accuracy', value: thisWeek.accuracy + '%', last: last.accuracy != null ? last.accuracy + '%' : null });
-  if (thisWeek.blunders != null) rows.push({ title: 'Blunders a game', value: thisWeek.blunders.toFixed(1), last: last.blunders != null ? last.blunders.toFixed(1) : null });
-  if (fixed) rows.push({ title: 'Mistakes fixed', value: String(fixed), last: fixedBefore || null });
-  return { rows, fixed, games: thisWeek.total };
-}
-
-function OpeningRow({ opening }) {
-  const { data: lessons } = useData('./data/lessons.json');
-  const lesson = openingLesson(lessons, opening.name);
-  const href = lesson ? '#/learn/lesson/' + lesson.id : '#/library';
-  return html`<a href=${href}>
-    <div style="width:44px;flex:none"><${Thumb} fen=${replay(opening.sample.root, opening.sample.moves.slice(0, 8)).fen()} orientation=${opening.color} /></div>
-    <div class="grow"><strong>${opening.name}</strong><div class="small muted">${opening.color === 'w' ? 'White' : 'Black'} · ${plural(opening.games, 'game')} · ${Math.round((opening.wins / opening.games) * 100)}% won</div></div>
-    ${chevron}
-  </a>`;
-}
-
-export function OpeningsPage() {
-  useStore(games);
-  const openings = topOpenings(games.get().list);
-  return html`<div class="page"><${TitleBar} title="Your openings" backTo="/foryou" />
-    ${openings.length ? html`<div class="card list">${openings.map(o => html`<${OpeningRow} opening=${o} />`)}</div>` : html`<p class="empty">Your openings appear once you add games.</p>`}
-  </div>`;
-}
-
-/** One game's id or one position's id opens practice; no id lists every position. */
+/** One game's id or one position's id opens practice; no id shows every position as a board. */
 export function MistakesPage({ id }) {
-  useStores(games, ownPractice);
-  const items = practiceItems();
-  if (!games.get().loaded) return html`<div class="page"><${TitleBar} title="Your mistakes" backTo="/foryou" /></div>`;
-  if (!id) {
-    const solved = ownPractice.get().solved;
-    const groups = [['You fell for', ['allowedMate', 'lostPiece']], ['Your chances', ['missedMate', 'missedPiece', 'missedWin']], ['Better moves', ['betterMove']]];
-    return html`<div class="page"><${TitleBar} title="Your mistakes" backTo="/foryou" />
-      ${items.length ? groups.map(([title, kinds]) => {
-        const group = items.filter(i => kinds.includes(i.mistake.kind));
-        return group.length ? html`<div class="section"><div class="section-head"><h2>${title}</h2><span class="small muted">${group.filter(i => solved[i.id]).length} of ${group.length} fixed</span></div>
-          <div class="card list">${group.map(item => html`<a href=${'#/foryou/mistakes/' + encodeURIComponent(item.id)}>
-            <div style="width:44px;flex:none"><${Thumb} fen=${replay(item.game.root, item.game.moves.slice(0, item.mistake.ply)).fen()} orientation=${item.game.color} /></div>
-            <div class="grow"><strong>${mistakeWords(item.mistake, item.game).title}</strong><div class="small muted">vs ${opponentOf(item.game)} · ${shortDate(item.game.date)}</div></div>
-            ${solved[item.id] ? html`<span style="color:var(--good);width:22px;height:22px">${icons.check}</span>` : chevron}</a>`)}</div></div>` : null;
-      }) : html`<p class="empty">Mistakes worth fixing appear here once your games are checked.</p>`}
-    </div>`;
-  }
-  // A game id practises that game's positions; a position id starts with it and continues with the rest.
-  const byGame = items.filter(i => i.game.id === id);
-  const start = items.findIndex(i => i.id === id);
-  const queue = byGame.length ? byGame : start >= 0 ? [...items.slice(start), ...items.slice(0, start)].filter((x, i) => i === 0 || !ownPractice.get().solved[x.id]) : [];
-  if (!queue.length) return html`<div class="page"><${TitleBar} title="Your mistakes" backTo="/foryou" /><p class="empty">This position isn’t available any more.</p></div>`;
-  return html`<${PracticeSession} queue=${queue} />`;
-}
-
-/** Solved positions that are due again, starting with the one chosen. */
-export function FindAgainPage({ id }) {
-  useStores(games, ownPractice);
+  useStores(games, ownPractice, mistakeReviews);
+  const [shown, setShown] = useState(24);
   const [queue, setQueue] = useState(null);
+  const { list, loaded, reviews } = games.get();
+  const items = useMemo(() => practiceItems(), [list, reviews]);
   useEffect(() => {
-    if (!games.get().loaded || queue) return;
-    const due = dueReviews(practiceItems()).slice(0, REVIEW_SESSION);
-    const start = Math.max(0, due.findIndex(i => i.id === id));
-    setQueue([...due.slice(start), ...due.slice(0, start)]);
-  }, [games.get().loaded]);
-  if (!queue) return html`<div class="page"><${TitleBar} title="Find them again" backTo="/foryou" /></div>`;
-  if (!queue.length) return html`<div class="page"><${TitleBar} title="Find them again" backTo="/foryou" /><p class="empty">Nothing is due today. Solved positions come back the next day, then after 3, 7 and 30 days.</p></div>`;
-  return html`<${PracticeSession} queue=${queue} review=${true} />`;
+    if (!loaded) return;
+    if (!id) { setQueue(null); return; }
+    // A game id practises that game's positions; a position id starts with it and goes on with the open ones.
+    const byGame = items.filter(i => i.game.id === id), start = items.find(i => i.id === id);
+    setQueue(byGame.length ? byGame : start ? [start, ...practiceOrder(items, ownPractice.get().solved).open.filter(i => i !== start)] : []);
+  }, [id, loaded]);
+  const top = html`<${StageTitle} title="Find the better move" backTo="/foryou" />`;
+  if (!loaded || (id && !queue)) return html`<div class="page fy"><${Stage} top=${top} /></div>`;
+  if (id && queue.length) return html`<${PracticeSession} key=${id} queue=${queue} title="Find the better move" backTo="/foryou" />`;
+  const order = practiceOrder(items, ownPractice.get().solved), all = [...order.open.map(item => [item, false]), ...order.solved.map(item => [item, true])];
+  return html`<div class="page fy"><${Stage} top=${top} say=${all.length ? null : html`<${Say}>Your mistakes come here once ${b('a game is checked')}<//>`} />
+    <div class="board-grid">${all.slice(0, shown).map(([item, done]) => html`<a class=${cx('card board-card', done && 'done')} href=${mistakeHref(item)}>
+      <${OwnBoard} item=${item} />${done ? html`<i class="over check">${icons.check}</i>` : null}<span>${taskOf(item, dangerOf(item))}</span></a>`)}</div>
+    ${all.length > shown ? html`<button class="btn wide" onClick=${() => setShown(shown + 24)}>Show more</button>` : null}
+  </div>`;
 }
 
-function PracticeSession({ queue, review = false }) {
+function PracticeSession({ queue, title, backTo }) {
   const [index, setIndex] = useState(0);
   const item = queue[index];
-  const next = () => (index + 1 < queue.length ? setIndex(index + 1) : go('/foryou'));
-  return html`<${OwnPosition} key=${item.id} item=${item} review=${review} position=${`${index + 1} of ${queue.length}`} onNext=${next} onPrevious=${index ? () => setIndex(index - 1) : null} />`;
+  const next = () => (index + 1 < queue.length ? setIndex(index + 1) : go(backTo));
+  return html`<${OwnPosition} key=${item.id} item=${item} title=${title} backTo=${backTo} position=${`${index + 1} of ${queue.length}`} onNext=${next} onPrevious=${index ? () => setIndex(index - 1) : null} />`;
 }
 
-function OwnPosition({ item, review, position, onNext, onPrevious }) {
+function OwnPosition({ item, title, backTo, position, onNext, onPrevious }) {
   const { game, mistake, frame } = item;
   const root = game.root, before = game.moves.slice(0, mistake.ply);
   const startFen = replay(root, before).fen();
-  const words = mistakeWords(mistake, game);
+  const words = mistakeWords(mistake, game), danger = useMemo(() => dangerOf(item), [item]);
+  // A solved position that is due again is answered as a review.
+  const [review] = useState(() => dueReviews([item]).length > 0);
   const played = game.moves[mistake.ply];
   const [moves, setMoves] = useState([]);
   const [phase, setPhase] = useState('play'); // play | checking | wrong | solved
-  const [coach, setCoach] = useState({ title: words.headline, text: `You played ${sanOf(startFen, played)}. Can you find a better move?` });
+  const [coach, setCoach] = useState({ title: taskOf(item, danger), text: `You played ${sanOf(startFen, played)}. Find a better move.` });
   const [hint, setHint] = useState(0);
   const [missed, setMissed] = useState(false);
   const best = frame?.lines?.[0];
@@ -418,14 +400,14 @@ function OwnPosition({ item, review, position, onNext, onPrevious }) {
     await wait(1100);
     setMoves([]); setPhase('play');
   }
-  const arrows = hint >= 2 && phase === 'play' && best ? [{ from: best.move.slice(0, 2), to: best.move.slice(2, 4), color: 'hint' }] : [];
+  const arrows = hint >= 2 && phase === 'play' && best ? [{ from: best.move.slice(0, 2), to: best.move.slice(2, 4), color: 'hint' }]
+    : danger?.there && !hint && !moves.length && phase === 'play' ? [{ from: danger.from, to: danger.to, color: 'threat' }] : [];
   const highlights = hint === 1 && phase === 'play' && best ? { [best.move.slice(0, 2)]: 'rgba(242, 169, 59, 0.55)' } : {};
-  return html`<${BoardFrame} title=${review ? 'Find them again' : 'Your mistakes'} backTo="/foryou"
+  return html`<${BoardFrame} title=${title} backTo=${backTo}
     board=${html`<${Board} fen=${fen} orientation=${game.color} movable=${phase === 'play' ? game.color : null} onMove=${move}
       lastMove=${moves.length ? moves[moves.length - 1] : before[before.length - 1]} arrows=${arrows} highlights=${highlights} label="Practice board" />`}
     side=${html`<div class="spread row small muted"><button class="btn small quiet" onClick=${onPrevious} disabled=${!onPrevious}>Previous</button><span>${position}</span><button class="btn small quiet" onClick=${onNext}>Next</button></div>
       <${Coach} title=${coach.title} text=${coach.text} tone=${coach.tone} />
-      <p class="small muted" style="text-align:center">vs ${opponentOf(game)} · ${RESULT_WORD[game.outcome] ?? ''} · ${shortDate(game.date)}</p>
       <div class="board-actions">
         ${phase === 'solved'
           ? html`<button class="btn primary" onClick=${onNext}>Next</button>`

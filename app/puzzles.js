@@ -256,7 +256,7 @@ export function RecentPuzzles() {
   </div>`;
 }
 
-export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty }) {
+export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty, first }) {
   const { data: all, error } = useData('./data/puzzles.json');
   const [theme, setTheme] = useState(initialTheme || null);
   const [difficulty, setDifficulty] = useState(initialDifficulty || 'Adaptive');
@@ -265,7 +265,8 @@ export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty
   const today = useStore(progress, () => puzzlesToday());
   useEffect(() => { if (all) pick(); }, [all, theme, difficulty]);
   function pick() {
-    const next = nextPuzzle(all, { difficulty, theme, excluding: puzzle ? [puzzle.id] : [] });
+    // For you opens one puzzle by name; the ones after it are chosen as usual.
+    const next = (!puzzle && first && all.find(p => p.id === first)) || nextPuzzle(all, { difficulty, theme, excluding: puzzle ? [puzzle.id] : [] });
     setPuzzle(next); setResult(null);
     if (next) notePuzzle(next.id);
   }

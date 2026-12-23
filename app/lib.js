@@ -34,7 +34,11 @@ export function useStore(source, select = value => value) {
 /** Re-render whenever any of these stores change. */
 export function useStores(...sources) {
   const [, tick] = useReducer(x => x + 1, 0);
+  const drawn = useRef([]);
+  drawn.current = sources.map(source => source.get());
   useEffect(() => {
+    // A store can change after the page is drawn and before this runs.
+    if (sources.some((source, index) => source.get() !== drawn.current[index])) tick();
     const offs = sources.map(source => source.subscribe(() => tick()));
     return () => offs.forEach(off => off());
   }, sources);
@@ -82,6 +86,7 @@ export function loadJSON(path) {
 export function useData(path) {
   const [state, setState] = useState({ data: null, error: null });
   useEffect(() => {
+    if (!path) return;
     let live = true;
     loadJSON(path).then(data => live && setState({ data, error: null }), error => live && setState({ data: null, error }));
     return () => { live = false; };

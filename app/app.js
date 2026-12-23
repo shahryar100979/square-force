@@ -42,10 +42,8 @@ const PracticeHome = lazy('./practice.js', 'PracticeHome');
 const Road = lazy('./road.js', 'RoadPage');
 const ForYou = lazy('./foryou.js', 'ForYouPage');
 const Stats = lazy('./stats.js', 'StatsPage');
-const StatsGames = lazy('./stats.js', 'StatsGamesPage');
-const Trends = lazy('./stats.js', 'MoveTrendsPage');
 const Mistakes = lazy('./foryou.js', 'MistakesPage');
-const FindAgain = lazy('./foryou.js', 'FindAgainPage');
+const Cause = lazy('./foryou.js', 'CausePage');
 const TrapsMet = lazy('./foryou.js', 'TrapsMetPage');
 const OpeningsPage = lazy('./foryou.js', 'OpeningsPage');
 const Play = lazy('./play.js', 'PlayHome');
@@ -64,7 +62,7 @@ function page({ parts, query }) {
     case 'learn':
       if (a === 'phase') return html`<${PhasePage} phase=${b} />`;
       if (a === 'lesson') return html`<${Lesson} id=${b} key=${b} />`;
-      if (a === 'puzzles' && b === 'play') return html`<${Puzzles} theme=${query.theme} difficulty=${query.difficulty} key=${(query.theme ?? '') + (query.difficulty ?? '')} />`;
+      if (a === 'puzzles' && b === 'play') return html`<${Puzzles} theme=${query.theme} difficulty=${query.difficulty} first=${query.id} key=${(query.theme ?? '') + (query.difficulty ?? '') + (query.id ?? '')} />`;
       if (a === 'puzzles' && b === 'recent') return html`<${RecentPuzzles} />`;
       if (a === 'puzzles') return html`<${PuzzlesHome} />`;
       if (a === 'rush') return html`<${Rush} />`;
@@ -73,9 +71,9 @@ function page({ parts, query }) {
       if (a === 'road') return html`<${Road} parts=${parts.slice(2)} />`;
       return html`<${LearnHome} />`;
     case 'foryou':
-      if (a === 'stats') return b === 'games' ? html`<${StatsGames} />` : b === 'trends' ? html`<${Trends} period=${query.period} />` : html`<${Stats} />`;
+      if (a === 'stats') return html`<${Stats} />`;
       if (a === 'mistakes') return html`<${Mistakes} id=${b} />`;
-      if (a === 'review') return html`<${FindAgain} id=${b} key=${b} />`;
+      if (a === 'cause') return html`<${Cause} id=${b} train=${parts[3] === 'train'} key=${b} />`;
       if (a === 'traps') return html`<${TrapsMet} />`;
       if (a === 'openings') return html`<${OpeningsPage} />`;
       return html`<${ForYou} />`;
@@ -88,7 +86,7 @@ function page({ parts, query }) {
       if (a === 'storage') return html`<${Storage} />`;
       return html`<${Library} />`;
     case 'settings': return html`<${Settings} page=${a} key=${a ?? ''} />`;
-    case 'pro': return html`<${Pro} />`;
+    case 'pro': return html`<${Pro} from=${query.from} />`;
     case 'welcome': return html`<${Welcome} />`;
     default: return html`<${LearnHome} />`;
   }
@@ -100,7 +98,8 @@ function Shell() {
   // A board page uses the whole screen on a phone; the tab bar returns on the tab's home page.
   const narrow = useMedia('(max-width: 899px)');
   const welcome = current.parts[0] === 'welcome';
-  const focused = (current.parts.length > 1 && narrow) || welcome;
+  const home = current.parts.length < 2 || (tab === 'foryou' && current.parts[1] === 'stats');
+  const focused = (!home && narrow) || welcome;
   useEffect(() => { document.title = (TABS.find(t => t.id === tab)?.title ?? 'Learn') + ' · Square Force'; }, [tab]);
   return html`<div class=${'shell' + (focused ? ' focused' : '') + (welcome ? ' welcoming' : '')}>
     <nav class="tabbar" aria-label="Main">

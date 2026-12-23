@@ -57,9 +57,14 @@ export function TitleBar({ title, backTo, right }) {
   </div>`;
 }
 
-export function Coach({ title, text, tone, face = '♞', children }) {
+const coachURL = new URL('./art/coach.webp', import.meta.url).href;
+/** The coach, as in the apps. */
+export function CoachFace({ size = 60 }) {
+  return html`<img class="coach-photo" src=${coachURL} width=${size} height=${size} alt="" />`;
+}
+export function Coach({ title, text, tone, children }) {
   return html`<div class=${cx('card coach', tone)} aria-live="polite">
-    <div class="coach-face" aria-hidden="true">${face}</div>
+    <${CoachFace} size=${40} />
     <div class="says">${title ? html`<strong>${title}</strong>` : null}${text ? html`<p>${text}</p>` : null}${children}</div>
   </div>`;
 }
@@ -115,6 +120,10 @@ export const icons = {
   filter: svg(html`<path d="M3 6h18M6 12h12M10 18h4"/>`),
   sort: svg(html`<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>`),
   crown: svg(html`<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" stroke-linejoin="round"/>`),
+  sliders: svg(html`<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>`),
+  close: svg(html`<path d="M6 6l12 12M18 6L6 18"/>`),
+  lock: svg(html`<rect x="6" y="11" width="12" height="8.5" rx="2.5"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/>`),
+  bell: svg(html`<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/>`),
   chart: svg(html`<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`),
   rows: svg(html`<path d="M4 6h16M4 12h16M4 18h16"/>`),
   storage: svg(html`<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14h.01M11 14h.01"/>`),

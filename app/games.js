@@ -1,5 +1,5 @@
 // The player's games: imported from Chess.com or Lichess, or played here. Each one is checked by Arasan
-// in the background, newest first, while this page is open, and the check carries on next visit.
+// in the background, the first few losses before the rest and newest first, while this page is open, and the check carries on next visit.
 import { store, wait } from './lib.js';
 import { owner, records, persisted } from './storage.js';
 import { parsePGN, positions, replay } from './chess.js';
@@ -357,7 +357,8 @@ export async function syncProfiles({ force = false } = {}) {
   for (const site of ['chesscom', 'lichess']) if (value[site]) await importGames(site, value[site], { sync: true });
 }
 
-// Background check: one position at a time at the lowest priority, newest game first.
+// Background check: one position at a time at the lowest priority.
+const FIRST_LOSSES = 5;
 let running = false;
 let paused = false;
 // Games a screen is checking itself; the background leaves them alone.
@@ -387,7 +388,9 @@ export function scheduleChecks() {
         const pending = list.filter(g => !reviews[g.id]?.complete && g.moves.length >= 2 && !held.has(g.id));
         checking.patch({ active: pending.length > 0, total: list.length, done: list.length - pending.length });
         if (!pending.length) break;
-        const game = pending[0];
+        // Why the player loses is the first thing For you says, so the first few losses are checked first.
+        const losses = list.filter(g => g.outcome === 'loss' && reviews[g.id]?.complete).length;
+        const game = (losses < FIRST_LOSSES && pending.find(g => g.outcome === 'loss')) || pending[0];
         const who = owner.get();
         checking.patch({ current: game.id });
         let review;
