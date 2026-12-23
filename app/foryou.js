@@ -233,14 +233,17 @@ export function OpeningsPage() {
   const { list, loaded, reviews } = games.get();
   const { data: lessons } = useData('./data/lessons.json');
   const openings = useMemo(() => openingResults(list).slice(0, 12), [list]);
-  const slip = useMemo(() => openingSlip(list, reviews), [list, reviews]);
+  const found = useMemo(() => openingSlip(list, reviews), [list, reviews]);
   const top = html`<${StageTitle} title="Openings" backTo="/foryou" />`;
   const sample = o => replay(o.sample.root, o.sample.moves.slice(0, 9)).fen();
   if (!loaded || !openings.length) return html`<div class="page fy"><${Stage} top=${top} say=${loaded ? html`<${Say}>Play ${b('three games')} with an opening to see it here<//>` : null} /></div>`;
+  // The move they get wrong comes first where something fixes it: the opening's lesson, or else the position itself.
+  const again = found && !openingLesson(lessons, found.name) ? practiceItems().find(i => found.at.includes(i.id)) : null;
+  const slip = found && (again || openingLesson(lessons, found.name)) ? found : null;
   const worst = openings.find(o => openingLesson(lessons, o.name)) ?? openings[0];
   const focus = slip?.name ?? worst.name, name = shortOpening(focus), lesson = openingLesson(lessons, focus);
   const words = slip && moveWords(slip.fen, slip.best);
-  const action = lesson ? { href: '#/learn/lesson/' + lesson.id, label: `Fix your ${name}` } : null;
+  const action = lesson ? { href: '#/learn/lesson/' + lesson.id, label: `Fix your ${name}` } : again ? { href: mistakeHref(again), label: taskOf(again, dangerOf(again)) } : null;
   return html`<div class="page fy">
     <${Stage} top=${top} action=${action}
       say=${html`<${Say}>${slip ? html`${words.verb}${words.object ? html` ${b(words.object)}` : ' here'}. You missed it in ${gamesWord(slip.games)}` : html`The ${b(name)} wins you the fewest games`}<//>`}

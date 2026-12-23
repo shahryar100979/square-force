@@ -116,8 +116,8 @@ export function openingSlip(list, reviews) {
       const fen = replay(game.root, game.moves.slice(0, ply)).fen(), key = positionKey(fen);
       if (seen.has(key)) continue;
       seen.add(key);
-      const spot = spots.get(key) ?? { color: game.color, fen, ply, name: game.opening.split(':')[0], games: 0, best: {}, played: {} };
-      spot.games++; spot.best[grade.best] = (spot.best[grade.best] ?? 0) + 1; spot.played[game.moves[ply]] = (spot.played[game.moves[ply]] ?? 0) + 1;
+      const spot = spots.get(key) ?? { color: game.color, fen, ply, name: game.opening.split(':')[0], at: [], games: 0, best: {}, played: {} };
+      spot.games++; spot.at.push(`${game.id}:${ply}`); spot.best[grade.best] = (spot.best[grade.best] ?? 0) + 1; spot.played[game.moves[ply]] = (spot.played[game.moves[ply]] ?? 0) + 1;
       spots.set(key, spot);
     }
   }
