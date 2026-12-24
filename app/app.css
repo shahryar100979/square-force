@@ -301,8 +301,16 @@ html[data-theme=dark] { --stage: #1d3d32; --stage-pro: #33495f; --bad-bar: #d066
 .fy section > h2 { font-size: 20px; line-height: 26px; font-weight: 400; margin: 0 2px; }
 .fy .card { border-radius: 22px; border-color: transparent; box-shadow: none; }
 .fy b { font-weight: 700; }
-.stage { background: var(--stage); color: #fff; margin: 0 -16px; padding-top: env(safe-area-inset-top); border-radius: 0 0 28px 28px; overflow: hidden; }
-.stage.pro { background: var(--stage-pro); }
+/* The light on a page's top, the same numbers as StageLight on the phones: deep on the left, bright on the right. */
+.stage { --u: min(100vw, 500px); --l1: #0c3b2e; --l2: #14644c; --l3: #1f8f68; --glow: 79 214 160; --glow-by: .5; --shade: 10 58 58; --shade-by: .35;
+  background:
+    radial-gradient(80% calc(.8 * var(--u)) at -5% calc(.9 * var(--u)), rgb(var(--shade) / var(--shade-by)), rgb(var(--shade) / calc(.896 * var(--shade-by))) 20%, rgb(var(--shade) / calc(.648 * var(--shade-by))) 40%, rgb(var(--shade) / calc(.352 * var(--shade-by))) 60%, rgb(var(--shade) / calc(.104 * var(--shade-by))) 80%, rgb(var(--shade) / 0)),
+    radial-gradient(85% calc(.62 * var(--u)) at 102% calc(.12 * var(--u)), rgb(var(--glow) / var(--glow-by)), rgb(var(--glow) / calc(.896 * var(--glow-by))) 20%, rgb(var(--glow) / calc(.648 * var(--glow-by))) 40%, rgb(var(--glow) / calc(.352 * var(--glow-by))) 60%, rgb(var(--glow) / calc(.104 * var(--glow-by))) 80%, rgb(var(--glow) / 0)),
+    linear-gradient(127.5deg, var(--l1), var(--l2) calc(.938 * var(--u)), var(--l3) calc(1.876 * var(--u))); }
+html[data-theme=dark] .stage { --l1: #0a2c23; --l2: #0f4b39; --l3: #166b4e; --glow: 63 181 133; --glow-by: .4; --shade: 8 42 43; }
+.stage.pro { --l1: #2a3d57; --l2: #3d5b7e; --l3: #5480ab; --glow: 156 200 240; --glow-by: .36; --shade: 31 47 75; }
+html[data-theme=dark] .stage.pro { --l1: #1f2d42; --l2: #2f4763; --l3: #41658a; --glow: 127 170 210; --glow-by: .32; --shade: 23 35 56; }
+.stage { color: #fff; margin: 0 -16px; padding-top: env(safe-area-inset-top); border-radius: 0 0 28px 28px; overflow: hidden; }
 .stage a, .stage button { -webkit-tap-highlight-color: transparent; }
 .stage :focus-visible, a.stage-btn:focus-visible { outline-color: #fff; }
 .stage-top { padding: 14px 16px 0; }
