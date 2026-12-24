@@ -1,6 +1,6 @@
 import { html, useState, useMemo, useData, useStore, plural, cx } from './lib.js';
 import { Thumb } from './board.js';
-import { lessons as lessonProgress, puzzlesToday, puzzles, remaining, LIMITS, streakDays, rushBest, markStudied, resetStudy } from './progress.js';
+import { lessons as lessonProgress, puzzlesToday, puzzles, LIMITS, streakDays, rushBest, markStudied, resetStudy } from './progress.js';
 import { pro } from './account.js';
 import { games } from './games.js';
 import { icons, chevron, CoachFace, TitleBar, Menu } from './ui.js';
@@ -40,7 +40,6 @@ export function LearnHome() {
   const played = useMemo(() => topOpenings(library.list).map(o => o.name), [library.list]);
   const studied = useMemo(() => Object.fromEntries((list ?? []).filter(l => isStudied(progress, l.id)).map(l => [l.id, true])), [list, progress]);
   const next = list ? nextLesson(list, studied, played) : null;
-  const left = remaining('lessons');
   const streak = streakDays();
   // Only for someone who hasn't learned anything yet, and only when the plan card isn't already a Basics lesson.
   const offersBasics = !Object.keys(studied).length && !library.list.length && next?.phase !== 'Fundamentals';
@@ -59,7 +58,6 @@ export function LearnHome() {
         <p class="small muted">${next.focus}</p>
         <span class="btn primary">Start</span>
       </div></a>
-      ${!isPro && left > 0 && left <= LIMITS.warnAt ? html`<p class="small muted" style="text-align:center;margin-top:8px">${left === 1 ? '1 new lesson left today' : `${left} new lessons left today`}</p>` : null}
     </div>` : null}
     <div class="tiles section">
       <a class="card tile" href="#/learn/puzzles"><span class="icon">♞</span><strong>Puzzles</strong><span>${Math.min(today.solved, LIMITS.puzzleGoal)} of ${LIMITS.puzzleGoal} today</span></a>

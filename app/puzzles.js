@@ -3,7 +3,9 @@ import { html, useState, useEffect, useRef, useMemo, useStore, loadJSON, useData
 import { Board, Thumb } from './board.js';
 import { replay, applyUci, sanOf } from './chess.js';
 import { TitleBar, Coach, icons, chevron, openDialog, closeDialog, go } from './ui.js';
-import { puzzles as progress, puzzlesToday, recordPuzzle, notePuzzle, finishRush, rushRounds, rushBest, LIMITS } from './progress.js';
+import { puzzles as progress, puzzlesToday, recordPuzzle, notePuzzle, finishRush, rushRounds, rushBest, permitsNew, LIMITS } from './progress.js';
+import { pro } from './account.js';
+import { LimitPage } from './limits.js';
 import { BoardFrame } from './lesson.js';
 
 export const PATTERNS = [
@@ -262,9 +264,14 @@ export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty
   const [difficulty, setDifficulty] = useState(initialDifficulty || 'Adaptive');
   const [puzzle, setPuzzle] = useState(null);
   const [result, setResult] = useState(null);
+  // Today's free puzzles are solved: the limit page stands where the next one would.
+  const [limited, setLimited] = useState(false);
+  const isPro = useStore(pro, p => p.pro);
   const today = useStore(progress, () => puzzlesToday());
-  useEffect(() => { if (all) pick(); }, [all, theme, difficulty]);
+  useEffect(() => { if (all) pick(); }, [all, theme, difficulty, isPro]);
   function pick() {
+    if (!permitsNew('puzzles')) { setLimited(true); return; }
+    setLimited(false);
     // For you opens one puzzle by name; the ones after it are chosen as usual.
     const next = (!puzzle && first && all.find(p => p.id === first)) || nextPuzzle(all, { difficulty, theme, excluding: puzzle ? [puzzle.id] : [] });
     setPuzzle(next); setResult(null);
@@ -279,6 +286,7 @@ export function PuzzlesPage({ theme: initialTheme, difficulty: initialDifficulty
   });
   const title = sessionTitle(theme);
   if (error) return html`<div class="page"><${TitleBar} title=${title} backTo="/learn/puzzles" /><p class="empty">Puzzles couldn’t load. Check your connection and try again.</p></div>`;
+  if (limited) return html`<${LimitPage} kind="puzzles" title=${theme ? title : 'Puzzles'} onClose=${() => go('/learn/puzzles')} />`;
   if (!all || !player) return html`<div class="page"><${TitleBar} title=${title} backTo="/learn/puzzles" /><div class="spinner" style="margin:60px auto"></div></div>`;
   const intro = player.message ?? { title: `${player.side === 'w' ? 'White' : 'Black'} to move`, text: introduction(puzzle, theme) ?? 'Find the best move.' };
   const options = html`<button class="btn small quiet" onClick=${() => openDialog(() => html`<${PuzzleOptions} theme=${theme} difficulty=${difficulty}
@@ -352,11 +360,13 @@ export function RushPage() {
   const [round, setRound] = useState(null);
   const run = useRef(null);
   const [review, setReview] = useState(null);
+  const [limited, setLimited] = useState(false);
 
   const correct = entries.filter(e => e.outcome === 'Solved').length;
   const missed = entries.filter(e => e.outcome === 'Missed').length;
 
   function start() {
+    if (!permitsNew('rush')) { setLimited(true); return; }
     run.current = { deadline: 0, pausedAt: 0, seen: new Set(), solving: 0, startedAt: 0, correct: 0, entries: [], over: false };
     setEntries([]); setRound(null); setRemaining(DURATION); setCount(3); setPhase('countdown');
   }
@@ -427,6 +437,7 @@ export function RushPage() {
     },
   });
 
+  if (limited) return html`<${LimitPage} kind="rush" title="Puzzle Rush" onClose=${() => setLimited(false)} />`;
   if (review) return html`<${RushReview} all=${all} entries=${review.entries ?? review} start=${review.start ?? 0} onClose=${() => setReview(null)} />`;
   if (phase === 'ready' || phase === 'countdown') {
     const rounds = rushRounds();

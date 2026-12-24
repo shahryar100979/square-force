@@ -3,14 +3,15 @@
 import { html, useState, useEffect, useMemo, useStore, useStores, cx, wait, useData } from './lib.js';
 import { Board, Thumb, CornerOf } from './board.js';
 import { START, replay, sanOf } from './chess.js';
-import { Coach, icons, go } from './ui.js';
+import { Coach, icons, chevron, go } from './ui.js';
 import { games, checking, importing } from './games.js';
 import { mistakeWords, soundMoves, mateMoves } from './insights.js';
 import { search } from './engine.js';
 import { CheckMyGames, WhatYouGet } from './firstopen.js';
 import { BoardFrame } from './lesson.js';
+import { LimitPage } from './limits.js';
 import { topOpenings } from './learn.js';
-import { ownPractice, mistakeReviews, dueReviews, answerReview, puzzles as puzzleProgress } from './progress.js';
+import { ownPractice, mistakeReviews, dueReviews, answerReview, ledger, permits, open as openAllowance, remaining, trainable, puzzles as puzzleProgress } from './progress.js';
 import { pro } from './account.js';
 import { trapEncounters, encounterShort, trapTitle } from './encounters.js';
 import { lossReport, clearReport, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
@@ -37,7 +38,7 @@ export function openingLesson(lessons, name) {
 const openingHref = (lesson, color) => `#/learn/lesson/${lesson.id}?side=${color}`;
 
 /** Unsolved positions, newest first; those without one clear lesson come last. */
-const openPositions = (items, solved) => { const open = items.filter(i => !solved[i.id]); return [...open.filter(i => i.mistake.kind !== 'betterMove'), ...open.filter(i => i.mistake.kind === 'betterMove')]; };
+export const openPositions = (items, solved) => { const open = items.filter(i => !solved[i.id]); return [...open.filter(i => i.mistake.kind !== 'betterMove'), ...open.filter(i => i.mistake.kind === 'betterMove')]; };
 const TRAIN = 6;
 /** What is still to solve for a cause: positions from the losses it decided first, newest first. */
 function openFor(cause, items, solved, report) {
@@ -51,7 +52,7 @@ function trainingFor(cause, items, solved, report) {
 }
 
 /** A position from the player's own game with the danger drawn on it. */
-function OwnBoard({ item }) {
+export function OwnBoard({ item }) {
   const danger = dangerOf(item);
   return html`<${Thumb} fen=${fenOf(item)} orientation=${item.game.color} marks=${danger ? { [danger.to]: 'red' } : {}}
     arrows=${danger ? [{ ...danger, color: 'red' }] : []} label=${taskOf(item, danger)} />`;
@@ -78,7 +79,7 @@ const HABIT = {
 };
 
 export function ForYouPage() {
-  useStores(games, ownPractice, mistakeReviews, pro, checking, importing);
+  useStores(games, ownPractice, mistakeReviews, pro, ledger, checking, importing);
   const { list, loaded, reviews } = games.get();
   const solved = ownPractice.get().solved, isPro = pro.get().pro;
   const items = useMemo(() => practiceItems(), [list, reviews]);
@@ -120,12 +121,13 @@ function FirstOpen({ top }) {
   </div>`;
 }
 const gamesWord = count => `${count.toLocaleString()} ${count === 1 ? 'game' : 'games'}`;
-/** The other causes, each named with its number; training them is part of Pro. */
+/** The other causes, each named with its number and each with its own training. Pro is offered here only once
+ *  today's free positions are used. */
 function OtherCauses({ causes }) {
   return html`<section><h2>What else cost you games</h2>
-    <div class="card rows">${causes.map(cause => html`<a class="picture-row" href=${'#/pro?from=' + cause.id}>
-        <${CausePicture} id=${cause.id} /><span class="grow">${cause.title}<small>${gamesWord(cause.games)}</small></span><span class="lock" role="img" aria-label="Pro">${icons.lock}</span></a>`)}
-      <div class="rows-action"><a class="btn pro wide" href="#/pro">${causes.length > 1 ? 'Fix these' : 'Fix this'} with Pro, 7 days free</a></div></div>
+    <div class="card rows">${causes.map(cause => html`<a class="picture-row" href=${'#/foryou/cause/' + cause.id}>
+        <${CausePicture} id=${cause.id} /><span class="grow">${cause.title}<small>${gamesWord(cause.games)}</small></span>${chevron}</a>`)}
+      ${remaining('positions') ? null : html`<div class="rows-action"><a class="btn pro wide" href="#/pro">${causes.length > 1 ? 'Fix these' : 'Fix this'} with Pro, 7 days free</a></div>`}</div>
   </section>`;
 }
 
@@ -170,42 +172,40 @@ function usePicks(theme, count) {
     return Array.from({ length: shown }, (_, i) => pool[(start + i * step) % pool.length]);
   }, [data, theme, completed, count]);
 }
-function PuzzleCard({ puzzle, theme, label, locked }) {
+function PuzzleCard({ puzzle, theme, label }) {
   const board = html`<${Thumb} fen=${puzzle.fen} orientation=${puzzle.fen.split(' ')[1]} />`;
-  return html`<a class=${cx('card board-card', locked && 'locked', !label && 'plain')} href=${locked ? '#/pro' : `#/learn/puzzles/play?theme=${theme}&id=${puzzle.id}`} aria-label=${label ?? (locked ? 'A puzzle like yours, Pro' : 'A puzzle like yours')}>
-    ${board}${locked ? html`<i class="over lock">${icons.lock}</i>` : null}${label ? html`<span>${label}</span>` : null}</a>`;
+  return html`<a class=${cx('card board-card', !label && 'plain')} href=${`#/learn/puzzles/play?theme=${theme}&id=${puzzle.id}`} aria-label=${label ?? 'A puzzle like yours'}>
+    ${board}${label ? html`<span>${label}</span>` : null}</a>`;
 }
 
 // ---------------------------------------------------------------- The fix for one cause
 
 export function CausePage({ id, train }) {
-  useStores(games, ownPractice, mistakeReviews, pro);
+  useStores(games, ownPractice, mistakeReviews, pro, ledger);
   const { list, loaded, reviews } = games.get();
   const { data: lessons } = useData('./data/lessons.json');
-  const cause = causeByID(id), isPro = pro.get().pro, solved = ownPractice.get().solved;
+  const cause = causeByID(id), solved = ownPractice.get().solved;
   const items = useMemo(() => practiceItems(), [list, reviews]);
   const report = useMemo(() => lossReport(list, reviews), [list, reviews]);
-  const locked = loaded && !isPro && report.causes[0]?.id !== id;
-  const puzzles = usePicks(cause && !locked ? cause.theme : null, 3);
+  const puzzles = usePicks(cause?.theme ?? null, 3);
   const [queue, setQueue] = useState(null);
-  useEffect(() => { if (!cause) go('/foryou', true); else if (locked) go('/pro?from=' + id, true); }, [cause, locked]);
+  useEffect(() => { if (!cause) go('/foryou', true); }, [cause]);
   // A round keeps its positions while they are being solved.
-  useEffect(() => { setQueue(train && loaded && cause && !locked ? trainingFor(cause, items, solved, report) : null); }, [train, loaded, cause, locked]);
+  useEffect(() => { setQueue(train && loaded && cause ? trainingFor(cause, items, solved, report) : null); }, [train, loaded, cause]);
   const top = html`<${StageTitle} title=${cause?.title ?? ''} backTo="/foryou" />`;
-  if (!cause || locked || !loaded) return html`<div class="page fy"><${Stage} top=${top} /></div>`;
-  if (train) return queue?.length ? html`<${PracticeSession} queue=${queue} title=${cause.title} backTo=${'/foryou/cause/' + id} />` : null;
-  const set = trainingFor(cause, items, solved, report), first = set[0];
+  if (!cause || !loaded) return html`<div class="page fy"><${Stage} top=${top} /></div>`;
+  if (train) return queue?.length ? html`<${PracticeSession} queue=${queue} round=${true} title=${cause.title} backTo=${'/foryou/cause/' + id} />` : null;
+  const set = trainingFor(cause, items, solved, report), first = set[0], count = trainable(set.map(i => i.id));
   const marks = recentMarks(report, reviews, cause);
   const [type, target] = cause.help.split(':');
   const help = type === 'course' ? { href: '#/learn/practice/' + target, label: COURSES[target].title } : { href: '#/learn/lesson/' + target, label: lessons?.find(l => l.id === target)?.title ?? 'Open the lesson' };
   return html`<div class="page fy">
     <${Stage} top=${top} say=${html`<${Say}>${HABIT[id]}<//>`} board=${first ? html`<${OwnBoard} item=${first} />` : null}
-      action=${first ? { href: `#/foryou/cause/${id}/train`, label: set.length > 1 ? `Train on ${set.length} of your positions` : 'Train on your position' } : help} />
+      action=${first ? { href: `#/foryou/cause/${id}/train`, label: count > 1 ? `Train on ${count} of your positions` : 'Train on your position' } : help} />
     ${report.run.length >= 5 ? html`<section><h2>${recentWords(id, marks)}</h2><div class="card pad strips">
       ${marks.before ? html`<${Strip} label="Before" marks=${marks.before} />` : null}
       <${Strip} label=${marks.before ? 'Last 10' : `Last ${marks.last.length}`} marks=${marks.last} /></div></section>` : null}
-    ${puzzles?.length ? html`<section><h2>More like yours</h2><div class="board-grid three">${puzzles.map((puzzle, index) => html`<${PuzzleCard} puzzle=${puzzle} theme=${cause.theme} locked=${index > 0 && !isPro} />`)}</div>
-      ${isPro ? null : html`<a class="btn pro wide" href=${'#/pro?from=' + id}>Unlimited puzzles like these</a>`}</section>` : null}
+    ${puzzles?.length ? html`<section><h2>More like yours</h2><div class="board-grid three">${puzzles.map(puzzle => html`<${PuzzleCard} puzzle=${puzzle} theme=${cause.theme} />`)}</div></section>` : null}
   </div>`;
 }
 /** Ten games as ten squares: a red one lost the piece it shows. */
@@ -353,11 +353,16 @@ export function MistakesPage({ id }) {
   </div>`;
 }
 
-function PracticeSession({ queue, title, backTo }) {
+function PracticeSession({ queue, title, backTo, round = false }) {
   const [index, setIndex] = useState(0);
+  // A round counts the same positions as the button that started it.
+  const [count] = useState(() => (round ? trainable(queue.map(i => i.id)) : queue.length));
+  useStores(pro);
   const item = queue[index];
   const next = () => (index + 1 < queue.length ? setIndex(index + 1) : go(backTo));
-  return html`<${OwnPosition} key=${item.id} item=${item} title=${title} backTo=${backTo} position=${`${index + 1} of ${queue.length}`} onNext=${next} onPrevious=${index ? () => setIndex(index - 1) : null} />`;
+  // Looking and paging take none of today's places: the first move or the answer does.
+  if (!permits('positions', item.id)) return html`<${LimitPage} kind="positions" title="Your mistakes" onClose=${() => go(backTo)} />`;
+  return html`<${OwnPosition} key=${item.id} item=${item} title=${title} backTo=${backTo} position=${`${index + 1} of ${index < count ? count : queue.length}`} onNext=${next} onPrevious=${index ? () => setIndex(index - 1) : null} />`;
 }
 
 function OwnPosition({ item, title, backTo, position, onNext, onPrevious }) {
@@ -378,7 +383,7 @@ function OwnPosition({ item, title, backTo, position, onNext, onPrevious }) {
   const sign = game.color === 'w' ? 1 : -1;
 
   async function move(uci) {
-    if (phase !== 'play') return;
+    if (phase !== 'play' || !openAllowance('positions', item.id)) return;
     setMoves([uci]);
     let good = soundMoves(frame).includes(uci);
     if (!good && uci !== played) {
@@ -418,7 +423,7 @@ function OwnPosition({ item, title, backTo, position, onNext, onPrevious }) {
       <div class="board-actions">
         ${phase === 'solved'
           ? html`<button class="btn primary" onClick=${onNext}>Next</button>`
-          : html`<button class="btn" onClick=${async () => { if (review) answerReview(item.id, 'missed'); setHint(2); setPhase('solved'); setCoach({ title: 'Solution', text: words.solved }); const line = best.pv.slice(0, 5); for (let i = 0; i < line.length; i++) { setMoves(line.slice(0, i + 1)); await wait(700); } }} disabled=${phase !== 'play' || !best}>Solution</button>
+          : html`<button class="btn" onClick=${async () => { openAllowance('positions', item.id); if (review) answerReview(item.id, 'missed'); setHint(2); setPhase('solved'); setCoach({ title: 'Solution', text: words.solved }); const line = best.pv.slice(0, 5); for (let i = 0; i < line.length; i++) { setMoves(line.slice(0, i + 1)); await wait(700); } }} disabled=${phase !== 'play' || !best}>Solution</button>
             <button class="btn" onClick=${() => setHint(h => Math.min(2, h + 1))} disabled=${phase !== 'play' || hint >= 2}><span style="width:20px;height:20px">${icons.bulb}</span>Hint</button>
             <button class="btn" onClick=${onNext}>Skip</button>`}
       </div>

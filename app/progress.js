@@ -6,7 +6,8 @@ import { localDay } from './lib.js';
 import { persisted, readDevice, writeDevice } from './storage.js';
 import { pro } from './account.js';
 
-export const LIMITS = { lessons: 10, reviews: 2, bonusLessons: 3, bonusReviews: 1, puzzleGoal: 5, warnAt: 3 };
+// A few examples a day of everything Pro gives without a limit. No page names a limit before it is reached.
+export const LIMITS = { lessons: 5, reviews: 2, positions: 3, puzzles: 10, rush: 3, bonusLessons: 3, bonusReviews: 1, puzzleGoal: 5 };
 
 /** This browser's name in per-device counts. */
 export const DEVICE = readDevice('device', null) ?? (() => { const id = 'web-' + crypto.randomUUID().slice(0, 8); writeDevice('device', id); return id; })();
@@ -20,7 +21,7 @@ export const lessons = persisted('lessons', { done: {}, started: {}, watched: {}
  */
 export const puzzles = persisted('puzzles', { solved: {}, completed: {}, failed: {}, counts: {}, rating: { value: 800, at: '' },
   recent: [], review: [], exposed: {}, rush: { best: 0, rounds: {}, recent: [] } });
-/** opened: 'lesson:<id>' / 'review:<id>' → first opened; bonus: day → true; date guards against a clock moved back. */
+/** opened: 'lesson:<id>' / 'review:<id>' / 'position:<own position id>' → first opened; bonus: day → true; date guards against a clock moved back. */
 export const ledger = persisted('allowance', { date: '', opened: {}, bonus: {} });
 
 function guard() {
@@ -30,24 +31,41 @@ function guard() {
   // A later saved date means the clock moved back: that day's use still counts, so nothing refills.
   return record.date > day ? record.date : day;
 }
-const prefix = kind => (kind === 'lessons' ? 'lesson:' : 'review:');
-// Lessons and every practice course share the lesson allowance ('lesson:<id>', 'brilliant:<id>', 'master:<id>', …); reviews have their own.
-const ofKind = (kind, key) => (kind === 'reviews') === key.startsWith('review:');
+const PREFIX = { lessons: 'lesson:', reviews: 'review:', positions: 'position:' };
+// Lessons and every practice course share the lesson allowance ('lesson:<id>', 'brilliant:<id>', 'master:<id>', …);
+// reviews and positions from the player's own games have their own.
+const ofKind = (kind, key) => kind === (key.startsWith(PREFIX.reviews) ? 'reviews' : key.startsWith(PREFIX.positions) ? 'positions' : 'lessons');
 function usedToday(kind, day = guard()) {
   return Object.entries(ledger.get().opened).filter(([key, at]) => ofKind(kind, key) && localDay(new Date(at)) >= day).map(([key]) => key);
 }
 export function bonusToday() { return Boolean(ledger.get().bonus[guard()]); }
 
 export function limitOf(kind) {
-  return LIMITS[kind] + (bonusToday() ? (kind === 'lessons' ? LIMITS.bonusLessons : LIMITS.bonusReviews) : 0);
+  return LIMITS[kind] + (bonusToday() ? { lessons: LIMITS.bonusLessons, reviews: LIMITS.bonusReviews }[kind] ?? 0 : 0);
 }
-export function remaining(kind) { return Math.max(0, limitOf(kind) - usedToday(kind).length); }
+/** Puzzles count once they are solved, rounds once they are played to the end; both keep their own record. */
+const doneToday = kind => (kind === 'puzzles' ? puzzlesToday().solved
+  : kind === 'rush' ? rushRounds().filter(r => localDay(new Date(r.date)) === localDay()).length : usedToday(kind).length);
+export function remaining(kind) { return Math.max(0, limitOf(kind) - doneToday(kind)); }
+/** Whether one more puzzle or round can begin. */
+export const permitsNew = kind => pro.get().pro || remaining(kind) > 0;
+/** The own positions that took today's places. */
+export const positionsToday = () => usedToday('positions').map(key => key.slice(PREFIX.positions.length));
+/** Started before in its own record: a lesson, or an own position that was tried or solved. */
+const startedBefore = (kind, id) => (kind === 'lessons' ? lessons.get().started[id]
+  : kind === 'positions' ? ownPractice.get().solved[id] ?? ownPractice.get().tried[id] : null);
+/** How many own positions can be trained on now, for a button that names a number. Without any place left the
+ *  number stays whole, and the limit page explains itself after the tap. */
+export function trainable(ids) {
+  if (pro.get().pro) return ids.length;
+  const open = ids.filter(id => startedBefore('positions', id) || ledger.get().opened[PREFIX.positions + id]).length;
+  return Math.min(ids.length, open + remaining('positions')) || ids.length;
+}
 
 /** Basics, anything started before or anything already opened stays open; otherwise it needs room today. */
 export function permits(kind, id, { basics = false } = {}) {
   if (pro.get().pro || basics) return true;
-  if (ledger.get().opened[prefix(kind) + id]) return true;
-  if (kind === 'lessons' && lessons.get().started[id]) return true;
+  if (ledger.get().opened[PREFIX[kind] + id] || startedBefore(kind, id)) return true;
   return usedToday(kind).length < limitOf(kind);
 }
 
@@ -55,8 +73,8 @@ export function permits(kind, id, { basics = false } = {}) {
 export function open(kind, id, options = {}) {
   if (!permits(kind, id, options)) return false;
   if (pro.get().pro || options.basics) return true;
-  const key = prefix(kind) + id, record = ledger.get();
-  if (!record.opened[key] && !(kind === 'lessons' && lessons.get().started[id])) ledger.set({ ...record, opened: { ...record.opened, [key]: new Date().toISOString() } });
+  const key = PREFIX[kind] + id, record = ledger.get();
+  if (!record.opened[key] && !startedBefore(kind, id)) ledger.set({ ...record, opened: { ...record.opened, [key]: new Date().toISOString() } });
   return true;
 }
 

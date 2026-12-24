@@ -14,6 +14,9 @@ const state = persisted('sync', { cursor: null, sent: {} });
 
 export const canonicalGame = id => id.replace(/^li-/, 'lichess/').replace(/^cc-/, 'chesscom/').replace(/^here-/, 'web/').replace(/^acct-/, 'account/').replace(/^pgn-/, 'pgn/');
 const localGame = id => id.replace(/^lichess\//, 'li-').replace(/^chesscom\//, 'cc-').replace(/^web\//, 'here-').replace(/^account\//, 'acct-').replace(/^pgn\//, 'pgn-');
+// A position from the player's own game: '<game id>:<ply>' here, '<site>/<game id>/<ply>' on the account.
+const ownKey = id => { const at = id.lastIndexOf(':'); return canonicalGame(id.slice(0, at)) + '/' + id.slice(at + 1); };
+const ownID = id => { const at = id.lastIndexOf('/'); return localGame(id.slice(0, at)) + ':' + id.slice(at + 1); };
 
 // Each domain turns its local records into rows and folds rows from other devices back in.
 const domains = [];
@@ -82,7 +85,7 @@ register({
     const list = Object.entries(opened).map(([key, at]) => {
       const [type, ...rest] = key.split(':');
       const id = rest.join(':');
-      return { kind: 'opened', item_id: `${type}:${type === 'review' ? canonicalGame(id) : id}`, value: { first_at: at } };
+      return { kind: 'opened', item_id: `${type}:${type === 'review' ? canonicalGame(id) : type === 'position' ? ownKey(id) : id}`, value: { first_at: at } };
     });
     for (const day of Object.keys(bonus)) list.push({ kind: 'bonus', item_id: day, value: { earned: true } });
     return list;
@@ -92,7 +95,8 @@ register({
     for (const { kind, item_id: id, value: v } of rows) {
       if (kind === 'opened') {
         const [type, ...rest] = id.split(':');
-        const key = `${type}:${type === 'review' ? localGame(rest.join(':')) : rest.join(':')}`;
+        const found = rest.join(':');
+        const key = `${type}:${type === 'review' ? localGame(found) : type === 'position' ? ownID(found) : found}`;
         if (!(value.opened[key] <= v.first_at)) value.opened[key] = v.first_at;
       } else if (kind === 'bonus' && v.earned) value.bonus[id] = true;
     }
@@ -103,10 +107,9 @@ register({
 register({
   collect() {
     const { solved, tried } = ownPractice.get();
-    const key = id => { const at = id.lastIndexOf(':'); return canonicalGame(id.slice(0, at)) + '/' + id.slice(at + 1); };
     const rows = {};
-    for (const [id, at] of Object.entries(tried)) (rows[id] ??= { kind: 'mistake', item_id: key(id), value: {} }).value.last_tried = at;
-    for (const [id, at] of Object.entries(solved)) (rows[id] ??= { kind: 'mistake', item_id: key(id), value: {} }).value.solved_at = at;
+    for (const [id, at] of Object.entries(tried)) (rows[id] ??= { kind: 'mistake', item_id: ownKey(id), value: {} }).value.last_tried = at;
+    for (const [id, at] of Object.entries(solved)) (rows[id] ??= { kind: 'mistake', item_id: ownKey(id), value: {} }).value.solved_at = at;
     const list = Object.values(rows);
     const c = courses.get();
     const course = {};
@@ -127,7 +130,7 @@ register({
     let newName = false;
     for (const { kind, item_id: id, value } of rows) {
       if (kind === 'mistake') {
-        const at = id.lastIndexOf('/'), key = localGame(id.slice(0, at)) + ':' + id.slice(at + 1);
+        const key = ownID(id);
         if (value.solved_at && !(own.solved[key] <= value.solved_at)) own.solved[key] = value.solved_at;
         if (value.last_tried && !(own.tried[key] >= value.last_tried)) own.tried[key] = value.last_tried;
       } else if (kind === 'practice') {

@@ -48,7 +48,7 @@ function SettingsHome() {
 
     <div class="section-head section"><h2>Square Force Pro</h2></div>
     <a class="card pad row" href="#/pro" style="text-decoration:none">
-      <div class="grow"><strong>${state.pro ? (state.complimentary ? 'Complimentary Pro' : 'Pro') : 'Unlimited lessons and game reviews'}</strong>
+      <div class="grow"><strong>${state.pro ? (state.complimentary ? 'Complimentary Pro' : 'Pro') : 'Unlimited puzzles, lessons and reviews'}</strong>
         <div class="small muted">${state.pro ? 'Active on this account' : state.checking ? 'Checking your plan…' : user && state.unavailable ? 'Your plan couldn’t be checked. Free limits apply until it can.' : 'Get Pro in the app, then sign in here'}</div></div>${chevron}
     </a>
 

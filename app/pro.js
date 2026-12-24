@@ -8,34 +8,33 @@ import { Stage, StageTitle, CausePicture } from './stage.js';
 import { icons } from './ui.js';
 
 /** The blue Pro card. It names what Pro gives and where to get it. */
-export function proOffer(context = 'card') {
-  return html`<${ProCard} context=${context} />`;
+export function proOffer() {
+  return html`<${ProCard} />`;
 }
 
-function ProCard({ context }) {
+function ProCard() {
   const state = useStore(pro);
   if (state.pro) return null;
-  const line = context === 'limit' ? 'Keep going with Pro' : 'Square Force Pro';
-  return html`<a class="card pro-card" href="#/pro" data-testid="learningUnlockPro">
-    <strong>${line}</strong>
-    <span>Unlimited lessons and game reviews</span>
+  return html`<a class="card pro-card" href="#/pro">
+    <strong>Square Force Pro</strong>
+    <span>Unlimited puzzles, lessons and reviews</span>
     <span class="arrow">${icons.next}</span>
   </a>`;
 }
 
 const STORES = [['App Store', 'https://apps.apple.com/app/apple-store/id6816316549?pt=129452433&ct=website&mt=8'],
   ['Google Play', 'https://play.google.com/store/apps/details?id=com.squareforce.squareforce.android']];
-const PERKS = ['Training for every mistake, every day', 'Every skill compared with your level', 'Unlimited lessons and reviews'];
+const PERKS = ['Training for every mistake, every day', 'Every skill compared with your level', 'Unlimited puzzles, lessons and reviews'];
 
-/** The free week as a plan: the player's other causes first, the one just tapped at the top, then what changed. */
+/** The free week as a plan: what costs the player most games, the cause just trained at the top, then what changed. */
 function weekPlan(report, from) {
-  const others = clearReport(report) ? report.causes.slice(1) : [];
-  const own = [...others].sort((a, b) => (b.id === from) - (a.id === from));
+  const causes = clearReport(report) ? report.causes : [];
+  const own = [...causes].sort((a, b) => (b.id === from) - (a.id === from));
   const steps = own.slice(0, 3).map(c => ({ picture: html`<${CausePicture} id=${c.id} />`, title: c.plan, detail: plural(c.games, 'loss', 'losses') }));
   if (!steps.length) steps.push(...['danger', 'mate', 'free'].map(id => ({ picture: html`<${CausePicture} id=${id} />`, title: causeByID(id).plan })));
   const last = html`<span class="tint-tile change">${[30, 24, 17, 10, 6].map((h, i) => html`<i class=${i > 2 ? 'good' : ''} style=${`height:${h}px`}></i>`)}</span>`;
   const days = { 1: [1], 2: [1, 4], 3: [1, 3, 5] }[steps.length];
-  return { total: others.reduce((sum, c) => sum + c.games, 0), steps: [...steps.map((s, i) => ({ day: days[i], ...s })), { day: 7, picture: last, title: 'See what changed' }] };
+  return { total: causes.reduce((sum, c) => sum + c.games, 0), steps: [...steps.map((s, i) => ({ day: days[i], ...s })), { day: 7, picture: last, title: 'See what changed' }] };
 }
 
 /** What Pro adds to this player's own games. The web sells nothing: the week starts in the app and opens here too. */
@@ -49,7 +48,7 @@ export function ProPage({ from }) {
     <${Perks} /><a class="btn pro wide" href="#/foryou">Today’s training</a></div>`;
   return html`<div class="page fy">
     <${Stage} tone="pro" top=${html`<${StageTitle} title="" backTo=${back} close=${true} />`}>
-      <div class="pro-week"><h2>${total ? html`Your free week goes after your <b>other ${plural(total, 'loss', 'losses')}</b>` : html`A free week that fixes <b>your own mistakes</b>`}</h2>
+      <div class="pro-week"><h2>${total ? html`Your free week goes after your <b>${plural(total, 'loss', 'losses')}</b>` : html`A free week that fixes <b>your own mistakes</b>`}</h2>
         ${steps.map(s => html`<div class="pro-day"><span>Day ${s.day}</span>${s.picture}<span class="grow">${s.title}${s.detail ? html`<small>${s.detail}</small>` : null}</span></div>`)}
         <p class="pro-bell">${icons.bell}We remind you on day 5, before you pay</p></div><//>
     <${Perks} />
