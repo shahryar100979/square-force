@@ -14,7 +14,7 @@ import { topOpenings } from './learn.js';
 import { ownPractice, mistakeReviews, dueReviews, answerReview, ledger, permits, open as openAllowance, remaining, trainable, puzzles as puzzleProgress } from './progress.js';
 import { pro } from './account.js';
 import { trapEncounters, encounterShort, trapTitle } from './encounters.js';
-import { lossReport, clearReport, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
+import { lossReport, clearReport, causeWords, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
 import { Stage, StageTabs, StageTitle, Say, CausePicture, Piece } from './stage.js';
 import { COURSES } from './practice.js';
 
@@ -62,13 +62,8 @@ const mistakeHref = item => '#/foryou/mistakes/' + encodeURIComponent(item.id);
 const b = text => html`<b>${text}</b>`;
 /** The coach's first line: the cause that decides most losses, with the player's own numbers. */
 function causeLine(cause, report) {
-  const share = b(`${cause.games} of your ${report.capped ? 'last ' : ''}${report.losses.length} losses`);
-  switch (cause.id) {
-    case 'danger': return html`${share} came from a piece left in danger`;
-    case 'mate': return html`${share} were checkmates you could stop`;
-    case 'slip': return html`${share} were games you were winning`;
-    default: return html`${share} had a free piece you didn’t take`;
-  }
+  const { share, rest } = causeWords(cause, report);
+  return html`${b(share)} ${rest}`;
 }
 /** What to think about at the board, for each cause. */
 const HABIT = {

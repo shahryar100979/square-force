@@ -6,6 +6,8 @@ import { games } from './games.js';
 import { icons, chevron, CoachFace, TitleBar, Menu } from './ui.js';
 import { pieceURL } from './settings-store.js';
 import { PracticeSection, COURSES } from './practice.js';
+import { lossReport, clearReport, causeWords } from './causes.js';
+import { CausePicture } from './stage.js';
 
 export const PHASES = [
   { id: 'Fundamentals', title: 'Basics', piece: 'wp' },
@@ -41,6 +43,10 @@ export function LearnHome() {
   const studied = useMemo(() => Object.fromEntries((list ?? []).filter(l => isStudied(progress, l.id)).map(l => [l.id, true])), [list, progress]);
   const next = list ? nextLesson(list, studied, played) : null;
   const streak = streakDays();
+  // What costs the player most games, once enough losses are checked to say. For you goes on from there with its board.
+  const report = useMemo(() => lossReport(library.list, library.reviews), [library.list, library.reviews]);
+  const cause = clearReport(report) ? report.causes[0] : null;
+  const words = cause ? causeWords(cause, report) : null;
   // Only for someone who hasn't learned anything yet, and only when the plan card isn't already a Basics lesson.
   const offersBasics = !Object.keys(studied).length && !library.list.length && next?.phase !== 'Fundamentals';
   const found = query.trim() && list ? list.filter(l => [l.title, l.category, l.focus, PHASES.find(p => p.id === l.phase)?.title].join(' ').toLowerCase().includes(query.trim().toLowerCase())) : null;
@@ -50,6 +56,8 @@ export function LearnHome() {
     <label class="search"><span style="width:20px;height:20px;color:var(--muted)">${icons.search}</span>
       <input type="search" placeholder="Find a topic" value=${query} onInput=${e => setQuery(e.target.value)} aria-label="Find a topic" /></label>
     ${found ? html`<div class="card list section">${found.length ? found.slice(0, 40).map(l => html`<${LessonRow} lesson=${l} done=${studied[l.id]} />`) : html`<div class="empty">No lesson matches “${query.trim()}”.</div>`}</div>` : html`
+    ${cause ? html`<div class="section"><div class="card rows"><a class="picture-row" href="#/foryou" data-testid="learnCause">
+      <${CausePicture} id=${cause.id} /><span class="grow">${cause.plan}<small>${words.share} ${words.rest}</small></span>${chevron}</a></div></div>` : null}
     ${next ? html`<div class="section"><a class="card feature" href=${'#/learn/lesson/' + next.id} style="text-decoration:none">
       <${Thumb} fen=${lessonRoot(next)} orientation=${lessonSide(next)} />
       <div class="text">

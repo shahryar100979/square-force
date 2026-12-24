@@ -53,6 +53,12 @@ export function lossReport(list, reviews, now = Date.now()) {
 
 /** Enough losses to say what costs the most: three checked, and the first cause in two of them. */
 export const clearReport = report => report.losses.length >= 3 && report.causes[0]?.games >= 2;
+/** A cause in the player's own numbers: the count that is read first, and what it says. */
+export function causeWords(cause, report) {
+  const share = `${cause.games} of your ${report.capped ? 'last ' : ''}${report.losses.length} losses`;
+  const rest = { danger: 'came from a piece left in danger', mate: 'were checkmates you could stop', slip: 'were games you were winning' }[cause.id] ?? 'had a free piece you didn’t take';
+  return { share, rest };
+}
 
 const HAPPENED = {
   danger: ['You left a piece in danger', 'No piece left in danger'],
