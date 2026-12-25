@@ -2,6 +2,8 @@
 // A loss without one is left out and never blamed on anything. Pure functions over saved reviews.
 import { Chess, applyUci, positionKey, replay } from './chess.js';
 import { PIECE_WORD, mateMoves } from './insights.js';
+import { localDay } from './lib.js';
+import { readLocal, writeLocal } from './storage.js';
 
 /** The four causes. `kinds` are the mistakes that belong to one, in every game, also a won one. */
 export const CAUSES = [
@@ -27,18 +29,24 @@ export function causeOfLoss(game, review, onTime = false) {
 const timed = game => /time/i.test(game.termination ?? '') && !/abandon/i.test(game.termination ?? '');
 const DAY = 864e5;
 const RECENT_LOSSES = 40;
+/** What another cause has to lead by to take over from the one the coach named first today. */
+const LEAD = 2;
 
 /**
  * What costs the player games. `losses` are the newest checked ones, at most forty, and `capped` says there are more; `causes` holds each cause with
  * its count, the most frequent first; `month` compares the last thirty days with the thirty before, once both are checked.
+ * `named` is the cause the coach named first today. It stays first until another leads it by two losses: the counts move while more
+ * losses are checked, and a coach who says something else at every look isn't believed.
  */
-export function lossReport(list, reviews, now = Date.now()) {
+export function lossReport(list, reviews, now = Date.now(), named = null) {
   const own = list.filter(g => g.outcome && ['w', 'b'].includes(g.color) && g.moves.length >= 2).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const checked = own.filter(g => reviews[g.id]?.complete);
   const cause = new Map(checked.filter(g => g.outcome === 'loss').map(g => [g.id, causeOfLoss(g, reviews[g.id], timed(g))]));
   const all = checked.filter(g => cause.has(g.id)), losses = all.slice(0, RECENT_LOSSES);
   const count = (games, id) => games.filter(g => cause.get(g.id) === id).length;
-  const causes = CAUSES.map(c => ({ ...c, games: count(losses, c.id) })).filter(c => c.games).sort((a, b) => b.games - a.games);
+  const counted = CAUSES.map(c => ({ ...c, games: count(losses, c.id) })).filter(c => c.games).sort((a, b) => b.games - a.games);
+  const held = counted.find(c => c.id === named);
+  const causes = held && held.games >= 2 && counted[0].games - held.games < LEAD ? [held, ...counted.filter(c => c !== held)] : counted;
   const span = (from, to) => { const inside = g => { const t = Date.parse(g.date); return t > now - to * DAY && t <= now - from * DAY; };
     return { played: own.filter(inside).length, checked: checked.filter(inside).length, losses: all.filter(inside) }; };
   const present = span(0, 30), before = span(30, 60);
@@ -53,6 +61,18 @@ export function lossReport(list, reviews, now = Date.now()) {
 
 /** Enough losses to say what costs the most: three checked, and the first cause in two of them. */
 export const clearReport = report => report.losses.length >= 3 && report.causes[0]?.games >= 2;
+/**
+ * The report the player's pages show: what was named first today stays first, and what leads now is today's name from here on.
+ * Kept per account in this browser. An older count, in which today's cause has too few losses to lead, renames nothing.
+ */
+export function shownReport(list, reviews, now = Date.now()) {
+  const day = localDay(new Date(now)), saved = readLocal('namedCause', null), before = saved?.day === day ? saved.cause : null;
+  const report = lossReport(list, reviews, now, before), top = report.causes[0];
+  if (!clearReport(report) || top.id === before) return report;
+  const held = report.causes.find(c => c.id === before)?.games ?? 0;
+  if (!before || top.games - held >= LEAD) writeLocal('namedCause', { day, cause: top.id });
+  return report;
+}
 /** A cause in the player's own numbers: the count that is read first, and what it says. */
 export function causeWords(cause, report) {
   const share = `${cause.games} of your ${report.capped ? 'last ' : ''}${report.losses.length} losses`;

@@ -3,7 +3,7 @@
 import { html, useMemo, useStore, plural } from './lib.js';
 import { pro, account } from './account.js';
 import { games } from './games.js';
-import { lossReport, clearReport, causeByID } from './causes.js';
+import { shownReport, clearReport, causeByID } from './causes.js';
 import { Stage, StageTitle, CausePicture } from './stage.js';
 import { icons } from './ui.js';
 
@@ -40,7 +40,7 @@ function weekPlan(report, from) {
 /** What Pro adds to this player's own games. The web sells nothing: the week starts in the app and opens here too. */
 export function ProPage({ from }) {
   const state = useStore(pro), { user } = useStore(account), { list, reviews } = useStore(games);
-  const report = useMemo(() => lossReport(list, reviews), [list, reviews]);
+  const report = useMemo(() => shownReport(list, reviews), [list, reviews]);
   const { total, steps } = weekPlan(report, from);
   const back = from || list.length ? '/foryou' : '/settings';
   if (state.pro) return html`<div class="page fy"><${Stage} tone="pro" top=${html`<${StageTitle} title="" backTo="/settings" close=${true} />`}>

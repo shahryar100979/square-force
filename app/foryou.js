@@ -14,7 +14,7 @@ import { topOpenings } from './learn.js';
 import { ownPractice, mistakeReviews, dueReviews, answerReview, ledger, permits, open as openAllowance, remaining, trainable, causeRoundGiven, inCauseRound, giveCauseRound, puzzles as puzzleProgress } from './progress.js';
 import { pro } from './account.js';
 import { trapEncounters, encounterShort, trapTitle } from './encounters.js';
-import { lossReport, clearReport, causeWords, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
+import { shownReport, clearReport, causeWords, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
 import { Stage, StageTabs, StageTitle, Say, CausePicture, Piece } from './stage.js';
 import { COURSES } from './practice.js';
 
@@ -83,7 +83,7 @@ export function ForYouPage() {
   const { list, loaded, reviews } = games.get();
   const solved = ownPractice.get().solved, isPro = pro.get().pro;
   const items = useMemo(() => practiceItems(), [list, reviews]);
-  const report = useMemo(() => lossReport(list, reviews), [list, reviews]);
+  const report = useMemo(() => shownReport(list, reviews), [list, reviews]);
   const top = html`<${StageTabs} current="foryou" />`;
   if (!loaded) return html`<div class="page fy"><${Stage} top=${top} /><div class="spinner" style="margin:60px auto"></div></div>`;
   if (!list.length) return html`<${FirstOpen} top=${top} />`;
@@ -193,7 +193,7 @@ export function CausePage({ id, train }) {
   const { data: lessons } = useData('./data/lessons.json');
   const cause = causeByID(id), solved = ownPractice.get().solved;
   const items = useMemo(() => practiceItems(), [list, reviews]);
-  const report = useMemo(() => lossReport(list, reviews), [list, reviews]);
+  const report = useMemo(() => shownReport(list, reviews), [list, reviews]);
   const puzzles = usePicks(cause?.theme ?? null, 3);
   const [queue, setQueue] = useState(null);
   useEffect(() => { if (!cause) go('/foryou', true); }, [cause]);

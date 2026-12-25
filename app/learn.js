@@ -6,7 +6,7 @@ import { games } from './games.js';
 import { icons, chevron, CoachFace, TitleBar, Menu } from './ui.js';
 import { pieceURL } from './settings-store.js';
 import { PracticeSection, COURSES } from './practice.js';
-import { lossReport, clearReport, causeWords } from './causes.js';
+import { shownReport, clearReport, causeWords } from './causes.js';
 import { CausePicture } from './stage.js';
 
 export const PHASES = [
@@ -44,7 +44,7 @@ export function LearnHome() {
   const next = list ? nextLesson(list, studied, played) : null;
   const streak = streakDays();
   // What costs the player most games, once enough losses are checked to say. For you goes on from there with its board.
-  const report = useMemo(() => lossReport(library.list, library.reviews), [library.list, library.reviews]);
+  const report = useMemo(() => shownReport(library.list, library.reviews), [library.list, library.reviews]);
   const cause = clearReport(report) ? report.causes[0] : null;
   const words = cause ? causeWords(cause, report) : null;
   // Only for someone who hasn't learned anything yet, and only when the plan card isn't already a Basics lesson.
