@@ -179,8 +179,9 @@ export function ratingLines(list, saved, now = Date.now()) {
 export function softLine(at) {
   const step = at.map((p, i) => i && (p[1] - at[i - 1][1]) / (p[0] - at[i - 1][0])), n = v => v.toFixed(1);
   const lean = at.map((_, i) => {
-    const a = step[i], b = step[i + 1];
-    return !i || b === undefined ? 0 : a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+    // It leaves the first point and reaches the last one along its own direction.
+    const a = i ? step[i] : step[1] ?? 0, b = step[i + 1] ?? a;
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
   });
   return at.map((p, i) => {
     if (!i) return `M${n(p[0])} ${n(p[1])}`;
