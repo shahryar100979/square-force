@@ -146,9 +146,9 @@ function MemberSections({ report, causes, today, hero, open }) {
 /** Everything else from the player's own games. */
 function Doors() {
   return html`<nav class="card doors" aria-label="All your practice">
-    <a href="#/foryou/mistakes"><${Piece} piece="bk" fallen=${true} />Mistakes</a>
-    <a href="#/foryou/openings"><${Piece} piece="wp" />Openings</a>
-    <a href="#/foryou/traps"><${Piece} piece="bn" />Traps</a></nav>`;
+    <a href="#/foryou/mistakes"><span><${Piece} piece="bk" fallen=${true} /></span>Mistakes</a>
+    <a href="#/foryou/openings"><span><${Piece} piece="wp" /></span>Openings</a>
+    <a href="#/foryou/traps"><span><${Piece} piece="bn" /></span>Traps</a></nav>`;
 }
 
 // ---------------------------------------------------------------- Puzzles like the player's own mistakes
@@ -207,7 +207,7 @@ export function CausePage({ id, train }) {
 function Strip({ label, marks }) {
   const count = marks.filter(Boolean).length;
   return html`<div class="strip" role="img" aria-label=${`${label}: ${count} of ${marks.length} games`}><span>${label}</span>
-    <span class="squares10" style=${`grid-template-columns:repeat(${marks.length},minmax(0,1fr));max-width:${marks.length * 10}%`}>${marks.map((piece, index) => html`<i class=${cx(index % 2 && 'light', piece && 'red')}>${piece ? html`<${Piece} piece=${piece} />` : null}</i>`)}</span>
+    <span class="squares10" style=${`grid-template-columns:repeat(${marks.length},minmax(0,1fr));max-width:${marks.length * 10}%`}>${marks.map((piece, index) => html`<i class=${cx(piece && 'red')}>${piece ? html`<${Piece} piece=${piece} />` : null}</i>`)}</span>
   </div>`;
 }
 
