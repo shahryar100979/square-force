@@ -175,6 +175,20 @@ export function ratingLines(list, saved, now = Date.now()) {
   }).sort((a, b) => recent(b) - recent(a) || b.points.length - a.points.length).slice(0, 3);
 }
 
+/** A soft line through every point. It never swings past them, so it shows no rating the player didn't have. */
+export function softLine(at) {
+  const step = at.map((p, i) => i && (p[1] - at[i - 1][1]) / (p[0] - at[i - 1][0])), n = v => v.toFixed(1);
+  const lean = at.map((_, i) => {
+    const a = step[i], b = step[i + 1];
+    return !i || b === undefined ? 0 : a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+  });
+  return at.map((p, i) => {
+    if (!i) return `M${n(p[0])} ${n(p[1])}`;
+    const q = at[i - 1], third = (p[0] - q[0]) / 3;
+    return `C${n(q[0] + third)} ${n(q[1] + third * lean[i - 1])} ${n(p[0] - third)} ${n(p[1] - third * lean[i])} ${n(p[0])} ${n(p[1])}`;
+  }).join('');
+}
+
 function Rating({ lines }) {
   const [chosen, setChosen] = useState(null);
   const line = lines.find(l => l.key === chosen) ?? lines[0];
@@ -182,14 +196,16 @@ function Rating({ lines }) {
   const W = matchMedia('(min-width: 700px)').matches ? 760 : 390, H = 168, values = line.points.map(p => p.value), low = Math.min(...values) - 8;
   const y = v => H - 12 - ((v - low) / (line.goal - low)) * (H - 34);
   const at = line.points.map((p, i) => [16 + (i * (W - 72)) / Math.max(1, line.points.length - 1), y(p.value)]);
-  const path = 'M' + at.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L'), last = at[at.length - 1];
+  const path = softLine(at), last = at[at.length - 1];
   return html`<div class="rating">
     <p class="rating-now"><b>${line.value.toLocaleString()}</b>${line.change ? html`<span class=${line.change > 0 ? 'up' : ''}>${line.change > 0 ? '+' : '−'}${Math.abs(line.change)} this month</span>` : null}</p>
     ${lines.length > 1 ? html`<div class="rating-kinds" role="group" aria-label="Kind of game">${lines.map(l => html`<button aria-pressed=${l === line} onClick=${() => setChosen(l.key)}>${CLASSES[l.kind]}${twoSites ? ' ' + SITE_NAME[l.site] : ''}</button>`)}</div>` : null}
     <svg viewBox=${`0 0 ${W} ${H}`} role="img" aria-label=${`${CLASSES[line.kind]} rating ${line.value}. The next goal is ${line.goal}`}>
-      <defs><linearGradient id="ratingFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fill-top" /><stop offset="1" class="fill-end" /></linearGradient></defs>
+      <defs><linearGradient id="ratingFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fill-top" /><stop offset="1" class="fill-end" /></linearGradient>
+        <linearGradient id="ratingSides" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2=${last[0]} y2="0"><stop offset="0" stop-color="#000" /><stop offset=".16" stop-color="#fff" /><stop offset=".84" stop-color="#fff" /><stop offset="1" stop-color="#000" /></linearGradient>
+        <mask id="ratingSoft" maskUnits="userSpaceOnUse" x="0" y="0" width=${W} height=${H}><rect width=${W} height=${H} fill="url(#ratingSides)" /></mask></defs>
       <path class="goal" d=${`M16 ${y(line.goal)}H${W - 58}`} /><text x=${W - 14} y=${y(line.goal) + 5} text-anchor="end">${line.goal}</text>
-      <path d=${`${path}V${H}H16Z`} fill="url(#ratingFill)" /><path class="line" d=${path} /><circle cx=${last[0]} cy=${last[1]} r="6" />
+      <path d=${`${path}V${H}H16Z`} fill="url(#ratingFill)" mask="url(#ratingSoft)" /><path class="line" d=${path} /><circle class="halo" cx=${last[0]} cy=${last[1]} r="11" /><circle cx=${last[0]} cy=${last[1]} r="5.5" />
     </svg></div>`;
 }
 

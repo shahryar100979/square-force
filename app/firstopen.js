@@ -33,7 +33,7 @@ export function CheckMyGames({ onStart }) {
 
 /** What checking the games gives: a picture and a line each. */
 export function WhatYouGet() {
-  const strip = red => html`<span class="mini-strip">${Array.from({ length: 5 }, (_, i) => html`<i class=${cx(i % 2 && 'light', red.includes(i) && 'red')}></i>`)}</span>`;
+  const strip = red => html`<span class="mini-strip">${Array.from({ length: 5 }, (_, i) => html`<i class=${cx(red.includes(i) && 'red')}></i>`)}</span>`;
   return html`<div class="card rows">
     <div class="picture-row"><span class="tint-tile bars">${[['bn', 62, 'red'], ['bk', 40], ['bb', 22]].map(([piece, width, tone]) => html`<span><${Piece} piece=${piece} size=${21} /><i class=${tone} style=${`width:${width}%`}></i></span>`)}</span><span class="grow">What costs you the most games</span></div>
     <div class="picture-row"><span class="tint-tile"><${CausePicture} id="danger" /></span><span class="grow">Boards from your games to fix it</span></div>
