@@ -150,6 +150,7 @@ export function notePuzzle(id, { answer = false, rush = false } = {}) {
  * only a clean, unaided solve counts as solved. The fifth of the day earns the free bonus once.
  */
 export function recordPuzzle(puzzle, { clean, assisted = false, completed = true }) {
+  // One name for each result, as in the apps: help is a hint or the Solution; a wrong move alone is a retry.
   const value = puzzles.get();
   const day = localDay(), now = new Date().toISOString();
   const id = puzzle.id;
@@ -171,7 +172,7 @@ export function recordPuzzle(puzzle, { clean, assisted = false, completed = true
   if (!solvedNow) next.review = [...next.review, id].slice(-300);
   next.recent = [...value.recent.filter(x => x !== id), id].slice(-300);
   // The Puzzles page's progress and Recent puzzles (this browser only, as in the apps).
-  next.history = [...(value.history ?? []), { id, at: now, result: solvedNow ? 'Solved' : completed ? 'Solved with help' : 'Unfinished', assisted: !solvedNow, completed, rating: next.rating.value }].slice(-300);
+  next.history = [...(value.history ?? []), { id, at: now, result: solvedNow ? 'Solved' : !completed ? 'Unfinished' : assisted ? 'Solved with help' : 'Solved on a retry', assisted: !solvedNow, completed, rating: next.rating.value }].slice(-300);
   puzzles.set(next);
   let bonus = false;
   if (completed && !pro.get().pro && puzzlesToday().solved >= LIMITS.puzzleGoal && !bonusToday()) {

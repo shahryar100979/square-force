@@ -215,7 +215,7 @@ export function PuzzlesHome() {
         <div class="grow"><div class="score-big" aria-label=${'Practice score ' + (score ?? 'no unaided result')}>${score?.toLocaleString() ?? '—'}</div><span class="small muted">Practice score</span></div>
         ${attempts.length > 1 ? html`<${Trend} attempts=${attempts} />` : null}
       </div>
-      <div class="row small" style="gap:16px"><span style="color:var(--good)">✓ ${solved.toLocaleString()} solved</span>${helped ? html`<span class="muted">${helped.toLocaleString()} solved with help</span>` : null}</div>
+      <div class="row small" style="gap:16px"><span style="color:var(--good)">✓ ${solved.toLocaleString()} solved</span>${helped ? html`<span class="muted">${helped.toLocaleString()} with help or a retry</span>` : null}</div>
       <div class="week-row">${days.map((d, i) => html`<div class=${cx('day', played(d) && 'on', i === 6 && 'today')} aria-label=${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + (i === 6 ? ', today' : '') + (played(d) ? ', practiced' : ', no practice')}>
         <span class="dot">${played(d) ? '✓' : ''}</span><span class="tiny muted">${d.toLocaleDateString(undefined, { weekday: 'narrow' })}</span></div>`)}</div>
     </div>

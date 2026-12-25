@@ -385,7 +385,7 @@ function OwnPosition({ item, title, backTo, position, onNext, onPrevious }) {
   async function move(uci) {
     if (phase !== 'play' || !openAllowance('positions', item.id)) return;
     setMoves([uci]);
-    let good = soundMoves(frame).includes(uci);
+    let good = soundMoves(frame).includes(uci), better = null;
     if (!good && uci !== played) {
       // A move the review didn't compare is checked now, the same way: within 90 centipawns of the best.
       setPhase('checking');
@@ -394,12 +394,14 @@ function OwnPosition({ item, title, backTo, position, onNext, onPrevious }) {
         const found = await search({ fen: startFen, moves: [uci], movetime: 900, multipv: 1 }, { priority: 2 });
         const score = (found.lines[0]?.score ?? 0) * sign, top = frame.best * sign;
         good = top >= 999000 ? score >= 999000 && mateMoves(score) <= mateMoves(top) + 1 : top - score <= 90;
+        // Less good, but no mistake by the review's grades (up to 180): it counts, and the stronger move is named.
+        if (!good && top < 999000 && found.lines[0] && top - score <= 180 && best) { good = true; better = sanOf(startFen, best.move); }
       } catch { good = false; }
     }
     if (good) {
       const line = (frame.lines.find(l => l.move === uci)?.pv ?? [uci]).slice(0, 5);
       setPhase('solved');
-      setCoach({ title: 'Correct', text: words.solved, tone: 'good' });
+      setCoach({ title: 'Correct', text: better ? `That works too. Even better: ${better}.` : words.solved, tone: 'good' });
       if (review) answerReview(item.id, missed ? 'missed' : hint ? 'hinted' : 'clean');
       ownPractice.set({ ...ownPractice.get(), solved: { ...ownPractice.get().solved, [item.id]: ownPractice.get().solved[item.id] ?? new Date().toISOString() } });
       for (let i = 1; i < line.length; i++) { await wait(700); setMoves(line.slice(0, i + 1)); }
