@@ -54,18 +54,33 @@ export const positionsToday = () => usedToday('positions').map(key => key.slice(
 /** Started before in its own record: a lesson, or an own position that was tried or solved. */
 const startedBefore = (kind, id) => (kind === 'lessons' ? lessons.get().started[id]
   : kind === 'positions' ? ownPractice.get().solved[id] ?? ownPractice.get().tried[id] : null);
-/** How many own positions can be trained on now, for a button that names a number. Without any place left the
- *  number stays whole, and the limit page explains itself after the tap. */
+/**
+ * Once in a browser, the first round of training on the cause the coach named is free, whatever was used that day
+ * (the apps' `giveCauseRound`): a player who solved today's positions before the cause was known still trains on
+ * it. Its positions take none of today's places and stay open like ones that were tried. Null until it was given.
+ */
+let causeRound = readDevice('causeRound', null);
+export const causeRoundGiven = () => Array.isArray(causeRound);
+export const inCauseRound = id => Boolean(causeRound?.includes(id));
+/** Call when that round is started. Only the first call counts. A member needs none and keeps it for later. */
+export function giveCauseRound(ids) {
+  if (causeRound || pro.get().pro || !ids?.length) return;
+  causeRound = [...ids];
+  writeDevice('causeRound', causeRound);
+}
+/** How many own positions can be trained on now, for a button that names a number. None means that the button has
+ *  nothing to start: it names Pro instead, and never leads to the limit page. */
 export function trainable(ids) {
   if (pro.get().pro) return ids.length;
-  const open = ids.filter(id => startedBefore('positions', id) || ledger.get().opened[PREFIX.positions + id]).length;
-  return Math.min(ids.length, open + remaining('positions')) || ids.length;
+  const open = ids.filter(id => startedBefore('positions', id) || inCauseRound(id) || ledger.get().opened[PREFIX.positions + id]).length;
+  return Math.min(ids.length, open + remaining('positions'));
 }
 
 /** Basics, anything started before or anything already opened stays open; otherwise it needs room today. */
 export function permits(kind, id, { basics = false } = {}) {
   if (pro.get().pro || basics) return true;
   if (ledger.get().opened[PREFIX[kind] + id] || startedBefore(kind, id)) return true;
+  if (kind === 'positions' && inCauseRound(id)) return true;
   return usedToday(kind).length < limitOf(kind);
 }
 
@@ -73,6 +88,7 @@ export function permits(kind, id, { basics = false } = {}) {
 export function open(kind, id, options = {}) {
   if (!permits(kind, id, options)) return false;
   if (pro.get().pro || options.basics) return true;
+  if (kind === 'positions' && inCauseRound(id)) return true;
   const key = PREFIX[kind] + id, record = ledger.get();
   if (!record.opened[key] && !startedBefore(kind, id)) ledger.set({ ...record, opened: { ...record.opened, [key]: new Date().toISOString() } });
   return true;
