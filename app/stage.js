@@ -28,8 +28,8 @@ export function Stage({ top, say, board, boardHref, action, tone, children }) {
   return html`<header class=${cx('stage', board && 'has-board', tone)}>
     <div class="stage-top">${top}</div>
     ${say ? html`<div class="stage-say">${say}</div>` : null}
-    ${board ? (boardHref ? html`<a class="stage-board" href=${boardHref} tabindex="-1" aria-hidden="true">${board}</a>` : html`<div class="stage-board">${board}</div>`) : null}
-    ${action ? html`<div class="stage-action"><a class="stage-btn" href=${action.href}>${action.label}</a></div>` : null}
+    ${board ? (boardHref ? html`<a class="stage-board" href=${boardHref} onClick=${action?.onClick} tabindex="-1" aria-hidden="true">${board}</a>` : html`<div class="stage-board">${board}</div>`) : null}
+    ${action ? html`<div class="stage-action"><a class=${cx('stage-btn', action.pro && 'pro')} href=${action.href} onClick=${action.onClick} data-testid=${action.testid}>${action.label}</a></div>` : null}
     ${children}
   </header>`;
 }

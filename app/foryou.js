@@ -11,10 +11,10 @@ import { CheckMyGames, WhatYouGet } from './firstopen.js';
 import { BoardFrame } from './lesson.js';
 import { LimitPage } from './limits.js';
 import { topOpenings } from './learn.js';
-import { ownPractice, mistakeReviews, dueReviews, answerReview, ledger, permits, open as openAllowance, remaining, trainable, puzzles as puzzleProgress } from './progress.js';
+import { ownPractice, mistakeReviews, dueReviews, answerReview, ledger, permits, open as openAllowance, remaining, trainable, causeRoundGiven, inCauseRound, giveCauseRound, puzzles as puzzleProgress } from './progress.js';
 import { pro } from './account.js';
 import { trapEncounters, encounterShort, trapTitle } from './encounters.js';
-import { lossReport, clearReport, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
+import { lossReport, clearReport, causeWords, causeByID, recentMarks, recentWords, dangerOf, fenOf, taskOf, moveWords, openingSlip } from './causes.js';
 import { Stage, StageTabs, StageTitle, Say, CausePicture, Piece } from './stage.js';
 import { COURSES } from './practice.js';
 
@@ -45,6 +45,11 @@ function openFor(cause, items, solved, report) {
   const own = items.filter(i => cause.kinds.includes(i.mistake.kind) && !solved[i.id]);
   return [...own.filter(i => report.causeOf(i.game.id) === cause.id), ...own.filter(i => report.causeOf(i.game.id) !== cause.id)];
 }
+/** The first round on a cause: the page's own board and the round of the cause's page. It is free once for the cause
+ *  the coach named (`giveCauseRound`). */
+const firstRound = (cause, items, solved, report) => openFor(cause, items, solved, report).slice(0, TRAIN + 1).map(i => i.id);
+/** The blue button where nothing is left to start today. It opens the Pro page and never the limit page. */
+const FIX_WITH_PRO = { href: '#/pro', label: 'Fix this with Pro, 7 days free', pro: true, testid: 'fixThisWithPro' };
 /** One round of training: open positions, then solved ones that are due again. The page's own board comes first. */
 function trainingFor(cause, items, solved, report) {
   const open = openFor(cause, items, solved, report), due = dueReviews(items.filter(i => cause.kinds.includes(i.mistake.kind)));
@@ -62,13 +67,8 @@ const mistakeHref = item => '#/foryou/mistakes/' + encodeURIComponent(item.id);
 const b = text => html`<b>${text}</b>`;
 /** The coach's first line: the cause that decides most losses, with the player's own numbers. */
 function causeLine(cause, report) {
-  const share = b(`${cause.games} of your ${report.capped ? 'last ' : ''}${report.losses.length} losses`);
-  switch (cause.id) {
-    case 'danger': return html`${share} came from a piece left in danger`;
-    case 'mate': return html`${share} were checkmates you could stop`;
-    case 'slip': return html`${share} were games you were winning`;
-    default: return html`${share} had a free piece you didn’t take`;
-  }
+  const { share, rest } = causeWords(cause, report);
+  return html`${b(share)} ${rest}`;
 }
 /** What to think about at the board, for each cause. */
 const HABIT = {
@@ -99,14 +99,21 @@ export function ForYouPage() {
       action=${checking.get().active ? null : { href: '#/play', label: 'Play' }}>
       ${checking.get().active ? html`<div class="stage-progress"><i style=${`width:${Math.max(4, (100 * reviewed) / list.length)}%`}></i></div>` : null}<//>
     <${Doors} /></div>`;
+  // The free first round on the cause the coach named, while it is still to give and the page's board is in it.
+  const round = !isPro && today && hero && !causeRoundGiven() ? firstRound(today, items, solved, report) : null;
+  const gift = round?.includes(hero.id) ? round : null;
+  // The board's button starts its position: solved or tried before, in the free first round, or one of today's places
+  // is left. Else the button says what it opens, which is Pro and never the limit page.
+  const asksPro = Boolean(hero) && !gift && !permits('positions', hero.id);
   const say = isPro && today ? html`<${Say} href=${'#/foryou/cause/' + today.id}>Today we ${b(today.plan.toLowerCase())}<//>`
     : today ? html`<${Say} href=${'#/foryou/cause/' + today.id}>${causeLine(today, report)}<//>`
     : html`<${Say}>Here’s a move ${b('worth fixing')} from your games<//>`;
   return html`<div class="page fy">
-    <${Stage} top=${top} say=${say} board=${hero ? html`<${OwnBoard} item=${hero} />` : null} boardHref=${hero && mistakeHref(hero)}
-      action=${hero ? { href: mistakeHref(hero), label: taskOf(hero, dangerOf(hero)) } : { href: '#/play', label: 'Play a game' }} />
+    <${Stage} top=${top} say=${say} board=${hero ? html`<${OwnBoard} item=${hero} />` : null} boardHref=${hero && (asksPro ? FIX_WITH_PRO.href : mistakeHref(hero))}
+      action=${!hero ? { href: '#/play', label: 'Play a game' } : asksPro ? FIX_WITH_PRO
+        : { href: mistakeHref(hero), label: taskOf(hero, dangerOf(hero)), testid: 'forYouFindIt', onClick: gift ? () => giveCauseRound(gift) : null }} />
     ${isPro ? html`<${MemberSections} report=${report} causes=${causes} today=${today} hero=${hero} open=${open} />`
-      : causes.length > 1 ? html`<${OtherCauses} causes=${causes.slice(1)} />` : null}
+      : causes.length > 1 ? html`<${OtherCauses} causes=${causes.slice(1)} offersPro=${!asksPro} />` : null}
     ${!today && checking.get().active ? html`<p class="finding" role="status"><span class="spinner"></span>Finding what costs you the most games</p>` : null}
     <${Doors} />
   </div>`;
@@ -122,12 +129,12 @@ function FirstOpen({ top }) {
 }
 const gamesWord = count => `${count.toLocaleString()} ${count === 1 ? 'game' : 'games'}`;
 /** The other causes, each named with its number and each with its own training. Pro is offered here only once
- *  today's free positions are used. */
-function OtherCauses({ causes }) {
+ *  today's free positions are used, and not a second time when the board's button names it already. */
+function OtherCauses({ causes, offersPro }) {
   return html`<section><h2>What else cost you games</h2>
     <div class="card rows">${causes.map(cause => html`<a class="picture-row" href=${'#/foryou/cause/' + cause.id}>
         <${CausePicture} id=${cause.id} /><span class="grow">${cause.title}<small>${gamesWord(cause.games)}</small></span>${chevron}</a>`)}
-      ${remaining('positions') ? null : html`<div class="rows-action"><a class="btn pro wide" href="#/pro">${causes.length > 1 ? 'Fix these' : 'Fix this'} with Pro, 7 days free</a></div>`}</div>
+      ${!offersPro || remaining('positions') ? null : html`<div class="rows-action"><a class="btn pro wide" href="#/pro" data-testid="fixWithPro">${causes.length > 1 ? 'Fix these' : 'Fix this'} with Pro, 7 days free</a></div>`}</div>
   </section>`;
 }
 
@@ -191,17 +198,29 @@ export function CausePage({ id, train }) {
   const [queue, setQueue] = useState(null);
   useEffect(() => { if (!cause) go('/foryou', true); }, [cause]);
   // A round keeps its positions while they are being solved.
-  useEffect(() => { setQueue(train && loaded && cause ? trainingFor(cause, items, solved, report) : null); }, [train, loaded, cause]);
+  // It starts with the positions that are open to the player, so the limit page never comes first.
+  useEffect(() => {
+    const round = train && loaded && cause ? trainingFor(cause, items, solved, report) : null;
+    setQueue(round && [...round.filter(i => permits('positions', i.id)), ...round.filter(i => !permits('positions', i.id))]);
+  }, [train, loaded, cause]);
   const top = html`<${StageTitle} title=${cause?.title ?? ''} backTo="/foryou" />`;
   if (!cause || !loaded) return html`<div class="page fy"><${Stage} top=${top} /></div>`;
   if (train) return queue?.length ? html`<${PracticeSession} queue=${queue} round=${true} title=${cause.title} backTo=${'/foryou/cause/' + id} />` : null;
-  const set = trainingFor(cause, items, solved, report), first = set[0], count = trainable(set.map(i => i.id));
+  const set = trainingFor(cause, items, solved, report), first = set[0];
+  // The cause the coach named: its first round is free once, whatever was used today.
+  const named = clearReport(report) && report.causes[0]?.id === cause.id;
+  const gift = named && !pro.get().pro && !causeRoundGiven() && openFor(cause, items, solved, report).length ? firstRound(cause, items, solved, report) : null;
+  // The round starts with a position that is open to the player. With none, the button says what it opens, which is
+  // Pro and never the limit page.
+  const start = gift ? first : set.find(i => permits('positions', i.id));
+  const count = gift ? set.length : trainable(set.map(i => i.id));
   const marks = recentMarks(report, reviews, cause);
   const [type, target] = cause.help.split(':');
   const help = type === 'course' ? { href: '#/learn/practice/' + target, label: COURSES[target].title } : { href: '#/learn/lesson/' + target, label: lessons?.find(l => l.id === target)?.title ?? 'Open the lesson' };
   return html`<div class="page fy">
-    <${Stage} top=${top} say=${html`<${Say}>${HABIT[id]}<//>`} board=${first ? html`<${OwnBoard} item=${first} />` : null}
-      action=${first ? { href: `#/foryou/cause/${id}/train`, label: count > 1 ? `Train on ${count} of your positions` : 'Train on your position' } : help} />
+    <${Stage} top=${top} say=${html`<${Say}>${HABIT[id]}<//>`} board=${first ? html`<${OwnBoard} item=${start ?? first} />` : null}
+      action=${!first ? help : !start ? FIX_WITH_PRO
+        : { href: `#/foryou/cause/${id}/train`, label: count > 1 ? `Train on ${count} of your positions` : 'Train on your position', testid: 'causeTrain', onClick: gift ? () => giveCauseRound(gift) : null }} />
     ${report.run.length >= 5 ? html`<section><h2>${recentWords(id, marks)}</h2><div class="card pad strips">
       ${marks.before ? html`<${Strip} label="Before" marks=${marks.before} />` : null}
       <${Strip} label=${marks.before ? 'Last 10' : `Last ${marks.last.length}`} marks=${marks.last} /></div></section>` : null}
@@ -340,7 +359,9 @@ export function MistakesPage({ id }) {
     if (!id) { setQueue(null); return; }
     // A game id practises that game's positions; a position id starts with it and goes on with the open ones.
     const byGame = items.filter(i => i.game.id === id), start = items.find(i => i.id === id);
-    setQueue(byGame.length ? byGame : start ? [start, ...practiceOrder(items, ownPractice.get().solved).open.filter(i => i !== start)] : []);
+    // The free first round on the named cause is trained as one round, not mixed with other positions.
+    const given = start && inCauseRound(start.id) ? items.filter(i => inCauseRound(i.id) && !ownPractice.get().solved[i.id] && i !== start) : null;
+    setQueue(byGame.length ? byGame : start ? [start, ...(given ?? practiceOrder(items, ownPractice.get().solved).open.filter(i => i !== start))] : []);
   }, [id, loaded]);
   const top = html`<${StageTitle} title="Find the better move" backTo="/foryou" />`;
   if (!loaded || (id && !queue)) return html`<div class="page fy"><${Stage} top=${top} /></div>`;

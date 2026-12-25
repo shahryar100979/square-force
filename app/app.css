@@ -348,6 +348,8 @@ html[data-theme=dark] .stage.pro { --l1: #1f2d42; --l2: #2f4763; --l3: #41658a; 
 .stage-action { padding: 16px 16px 20px; }
 .stage-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 18px; border: 0; border-radius: 17px; background: linear-gradient(#fdf9f0, #f3ebdb); box-shadow: inset 0 1px 0 #fff, 0 6px 18px -4px rgba(4, 30, 22, .38); color: var(--cream-text); font-size: 17px; font-weight: 600; letter-spacing: -.2px; text-decoration: none; }
 .stage-btn:active { transform: scale(.985); }
+/* It opens the Pro page and looks like it: blue, in the words of every way to Pro. */
+.stage-btn.pro { background: var(--sky); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 18px -4px rgba(4, 30, 22, .45); color: #fff; }
 .stage-btn:disabled { opacity: .6; }
 .finding { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 16px 0; color: var(--muted); }
 .finding .spinner { width: 18px; height: 18px; flex: none; }
