@@ -95,7 +95,7 @@ export function ForYouPage() {
   const hero = (today && (openFor(today, items, solved, report)[0] ?? dueReviews(items.filter(i => today.kinds.includes(i.mistake.kind)))[0])) ?? open[0] ?? null;
   const reviewed = report.checked.length;
   if (!hero && !today) return html`<div class="page fy"><${Stage} top=${top} say=${html`<${Say}>${checking.get().active || importing.get()?.status === 'running'
-      ? html`I’m checking your games to see ${b('why you lose')}` : html`No mistakes to fix yet. ${b('Play a game')} and I’ll check it`}<//>`}
+      ? html`I’m checking your games to see ${b('why you lose')}` : html`${items.length ? 'All your mistakes are fixed' : 'No mistakes to fix yet'}. ${b('Play a game')} and I’ll check it`}<//>`}
       action=${checking.get().active ? null : { href: '#/play', label: 'Play' }}>
       ${checking.get().active ? html`<div class="stage-progress"><i style=${`width:${Math.max(4, (100 * reviewed) / list.length)}%`}></i></div>` : null}<//>
     <${Doors} /></div>`;
